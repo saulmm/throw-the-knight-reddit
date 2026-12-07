@@ -505,7 +505,8 @@
   display: grid;
   grid-template-columns: 34px auto 1fr auto 44px;
   align-items: center;
-  gap: 6px;
+  /* 4px, not 6px: the solid ink distances are a little wider than the outlined ones were (REVIEW-15 #10). */
+  gap: 4px;
   min-height: 44px;
   padding: 0 0 0 4px;
   border-radius: 6px;

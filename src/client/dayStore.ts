@@ -125,6 +125,16 @@ export class DayStore {
   }
 }
 
+/**
+ * What a replay of a board row's best throw needs to end where the server scored it: the throw's index in its
+ * player's day (it flew on throwField(field, index)) and the craters their `earlier` scored throws dug, each on its
+ * own field. `field`: the day's base field. The same replay as the player's own day (DayStore), with no gold band.
+ */
+export function replaySetup(field: Field, earlier: readonly ThrowRecord[]): { index: number; craters: Crater[] } {
+  const day = new DayStore(field, false, () => null, earlier);
+  return { index: day.scored.length, craters: day.craters };
+}
+
 /** The personal record across days on this device, or null. */
 export function readRecord(): { distance: number; day: string } | null {
   try {

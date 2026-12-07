@@ -8,7 +8,7 @@
  *
  * REVIEW-12 #1 (the set pieces' arm, sim ARMED.plain: unarmed, a set piece or creature kicks at half): flight.ts draws a
  * gold glint trail behind him while armed; an armed set piece's kick says a small "FULL POWER!" and, on the first
- * throws, an unarmed one says once "BOOST, then hit it: full power!". Both are small sub-words under the big word in the lane
+ * throws, an unarmed one says once "BOOST first: next hit full power!". Both are small sub-words under the big word in the lane
  * (hudStack.ts laneSubAlpha): they leave when a later big word takes the lane. "AIMED!" is a big word in the lane of its
  * own (laneAlpha), the lowest rank: one big word at a time, the newest wins.
  */
@@ -73,7 +73,7 @@ type View = {
   shown: boolean;
   /** The arm at the end of the last frame's steps: the walk through the next frame's events starts from it. */
   armedBefore: boolean;
-  /** "FULL POWER!" (full) or "BOOST, then hit it: full power!" (hint): the word, when it began, and which. */
+  /** "FULL POWER!" (full) or "BOOST first: next hit full power!" (hint): the word, when it began, and which. */
   kick: Phaser.GameObjects.Text;
   kickAt: number;
   kickHint: boolean;
@@ -89,7 +89,7 @@ type View = {
 const views = new WeakMap<GameScene, View>();
 /** "AIMED!" words shown this session (page). */
 let wordsShown = 0;
-/** "BOOST, then hit it: full power!" hints shown this session (page). */
+/** "BOOST first: next hit full power!" hints shown this session (page). */
 let hintsShown = 0;
 
 function viewOf(gs: GameScene): View {
@@ -185,7 +185,7 @@ function drawKick(gs: GameScene, v: View): void {
     w.setVisible(false);
     return;
   }
-  const text = v.kickHint ? 'BOOST, then hit it: full power!' : v.kickPerfect ? 'PERFECT! FULL POWER!' : 'FULL POWER!';
+  const text = v.kickHint ? 'BOOST first: next hit full power!' : v.kickPerfect ? 'PERFECT! FULL POWER!' : 'FULL POWER!';
   if (w.text !== text) w.setText(text).setColor(v.kickHint ? '#fffae6' : '#ffd75a');
   const H = gs.hudT();
   const W = gs.scale.width;

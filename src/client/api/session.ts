@@ -17,7 +17,7 @@ import type {
   ApiErrorCode,
   GameApi,
   InitResponse,
-  LeaderRowWithRecord,
+  BoardRow,
   PlacementInput,
   PlacementView,
   PublicPlacement,
@@ -423,7 +423,7 @@ export class GameSession {
       const board = await this.active.leaderboard();
       const me = this.startState?.init.user.name;
       return board.rows
-        .filter((r: LeaderRowWithRecord) => r.name !== me)
+        .filter((r: BoardRow) => r.name !== me)
         .slice(0, limit)
         .map((r) => ({
           name: r.name,

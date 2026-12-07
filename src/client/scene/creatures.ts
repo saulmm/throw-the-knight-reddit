@@ -317,6 +317,7 @@ export function drawCreatures(gs: GameScene, runner: ThrowRunner | null): void {
     const sy = c.sy(gs.groundH(cr.x) + lp.lift) + gs.shake.y;
     img
       .setVisible(true)
+      .setAlpha(1)
       .setTexture(gs.art.texture(sheet), key)
       .setScale((T / gs.art.upscaleOf(sheet)) * lp.sx, (T / gs.art.upscaleOf(sheet)) * lp.sy)
       .setOrigin(midX / sz.w, (feet + 1) / sz.h)

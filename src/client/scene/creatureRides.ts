@@ -11,6 +11,7 @@ import type { GameScene } from './GameScene';
 import type { ThrowRunner } from './runner';
 import { spawnDust } from './pickups';
 import { leapLift } from './creatures';
+import { setMountBox } from './hudStack';
 import { rideFeetY, type RideKind } from '../../shared/sim/rides';
 import { ART_PX_PER_M, CRIDES, FLIER_RADIUS } from '../../shared/sim/tuning';
 
@@ -80,6 +81,9 @@ let seatAt: { x: number; y: number } | null = null;
 export function rideSeat(): { x: number; y: number } | null {
   return seatAt;
 }
+/** The ridden creature's alpha while the dragon is under him too (1 shown, 0 hidden), and its fade time (ms). */
+let showK = 1;
+const HIDE_MS = 300;
 let imgScene: GameScene | null = null;
 let mountAt = -1e9;
 let actAt = -1e9;
@@ -122,9 +126,24 @@ export function drawCreatureRide(gs: GameScene, runner: ThrowRunner | null): voi
   const p = gs.phase;
   const s = runner?.state.cride;
   const now = gs.time.now;
-  const riding = p.kind === 'flight' && runner !== null && s !== undefined && s.left > 0 && s.kind !== null;
-  const tossing = !riding && tossKind !== null && now - tossAt < 450 && (p.kind === 'flight' || p.kind === 'landed');
+  const ridingSim = p.kind === 'flight' && runner !== null && s !== undefined && s.left > 0 && s.kind !== null;
+  // Both rides on in the sim (a day before RIDE_SINCE could board the dragon on a creature ride): one mount is drawn,
+  // the dragon with him on it (dragonRide.ts). The creature fades out calmly and comes back if its ride outlasts it.
+  const onDragon = runner !== null && runner.state.mount > 0;
+  const dt = gs.game.loop.delta;
+  showK = gs.fx.reducedMotion ? (onDragon ? 0 : 1) : Math.max(0, Math.min(1, showK + (onDragon ? -dt : dt) / HIDE_MS));
+  if (!ridingSim) showK = onDragon ? 0 : 1;
+  const riding = ridingSim && showK > 0;
+  // A toss while on the dragon (the creature ride ran out under it) is not drawn: the dragon carries him.
+  if (onDragon) tossKind = null;
+  const tossing = !riding && !ridingSim && tossKind !== null && now - tossAt < 450 && (p.kind === 'flight' || p.kind === 'landed');
   seatAt = null;
+  // Last frame's ride box, for the big words (hudStack.ts laneTop): the creature under him, not the toss.
+  if (!riding || onDragon || !img.visible) setMountBox('creature', null);
+  else {
+    const b = img.getBounds();
+    setMountBox('creature', { l: b.left, t: b.top, b: b.bottom, r: b.right });
+  }
   if (!riding && !tossing) {
     img.setVisible(false);
     return;
@@ -141,7 +160,7 @@ export function drawCreatureRide(gs: GameScene, runner: ThrowRunner | null): voi
   const groundRide = !CRIDES.kinds[kind].glide;
   const airborne = riding && groundRide && lift0 > AIR_LIFT;
   if (airborne && !wasAirborne) airAt = now;
-  if (riding && groundRide && airborne !== wasAirborne && kind === 'whale') splashes.push({ x: pos0.x, at: now });
+  if (riding && !onDragon && groundRide && airborne !== wasAirborne && kind === 'whale') splashes.push({ x: pos0.x, at: now });
   wasAirborne = airborne;
   let anim: string;
   let t = tick(now);
@@ -195,16 +214,16 @@ export function drawCreatureRide(gs: GameScene, runner: ThrowRunner | null): voi
   const yGround = c.sy(gH(pos.x) + mountLift) + gs.shake.y + sink;
   const yFeet = yGround + (yStand - yGround) * ru;
   // Trails that make the ground rides read at phone size: the worm throws up dirt as it tunnels, the whale a spray wake.
-  if (riding && lift < 0.3 && (kind === 'worm' || kind === 'whale') && now - trailAt > TRAIL_MS) {
+  if (riding && !onDragon && lift < 0.3 && (kind === 'worm' || kind === 'whale') && now - trailAt > TRAIL_MS) {
     trailAt = now;
     if (kind === 'worm') spawnDust(gs, pos.x - 1.4, 1.2);
     else for (let i = 0; i < 2; i++) gs.puffs.push({ x: pos.x - 2.2 - i * 0.7, y: gH(pos.x) + 0.6 + i * 0.5, t0: now - i * 30, vx: -4 - i * 2 });
   }
   // zones5a: the turtle leaves a wake of bubbles behind its flippers as it swims; the beetle's wheels kick up sparks.
-  if (riding && kind === 'turtle' && now - trailAt > TRAIL_MS * 2) {
+  if (riding && !onDragon && kind === 'turtle' && now - trailAt > TRAIL_MS * 2) {
     trailAt = now;
     gs.puffs.push({ x: pos.x - 2.6, y: pos.y - 0.6, t0: now, vx: -3 });
-  } else if (riding && kind === 'beetle' && lift < 0.3 && now - trailAt > TRAIL_MS) {
+  } else if (riding && !onDragon && kind === 'beetle' && lift < 0.3 && now - trailAt > TRAIL_MS) {
     trailAt = now;
     spawnDust(gs, pos.x - 1.6, 0.8);
   }
@@ -212,18 +231,18 @@ export function drawCreatureRide(gs: GameScene, runner: ThrowRunner | null): voi
   // turn clockwise (y down): uphill to the right turns it anticlockwise, the seat leans back.
   const d = (feet - seat[1]) * T;
   const a = -tilt;
-  if (riding && !rising) seatAt = { x: x + Math.sin(a) * d, y: yFeet - Math.cos(a) * d };
+  if (riding && !rising && !onDragon) seatAt = { x: x + Math.sin(a) * d, y: yFeet - Math.cos(a) * d };
   img
     .setVisible(true)
     .setTexture(gs.art.texture(sheet), key)
     .setScale(T / gs.art.upscaleOf(sheet))
     .setRotation(a)
     .setOrigin(seat[0] / sz.w, feet / sz.h)
-    .setAlpha(tossing ? Math.max(0, 1 - (now - tossAt) / 450) : 1)
+    .setAlpha(tossing ? Math.max(0, 1 - (now - tossAt) / 450) : showK)
     .setPosition(Math.round(x - (tossing ? (now - tossAt) * 0.02 * T : 0)), Math.round(yFeet));
   // The monkey swings on a vine: from its gripping hand straight up out of the view, swaying, with leaves.
   const vine = (pts.vine as Record<string, [number, number][]> | undefined)?.[anim];
-  if (riding && kind === 'monkey' && vine !== undefined) {
+  if (riding && !onDragon && kind === 'monkey' && vine !== undefined) {
     const hand = vine[Number.isFinite(idx) ? idx : 0] ?? vine[0];
     if (hand !== undefined) {
       const hx = x + (hand[0] - seat[0]) * T;

@@ -100,7 +100,7 @@ const GROUPS: [string, Entry[]][] = [
       extra: ['with flap', () => { sfx.play('flap'); sfx.play('armGlint'); }] },
     { name: 'fullPower', what: 'FULL POWER!: an armed set piece kicks at full',
       extra: ['plain vs armed', () => { sfx.play('ventBlow'); at(1400, () => { sfx.play('flap'); sfx.play('armGlint'); }); at(1900, () => { sfx.play('ventBlow'); sfx.play('fullPower'); }); }] },
-    { name: 'kickHint', what: '"BOOST, then hit it: full power!" hint (first throws)' },
+    { name: 'kickHint', what: '"BOOST first: next hit full power!" hint (first throws)' },
     { name: 'boostFull', what: 'Gem taken with charges full ("BOOSTS FULL")',
       extra: ['gem +1 vs full', () => { const gem = (): void => { sfx.play('star', { combo: 9 }); at(70, () => sfx.play('star', { combo: 12 })); }; gem(); at(420, () => sfx.play('chargeGain')); at(1200, gem); at(1360, () => sfx.play('boostFull')); }] },
     { name: 'tapCall', what: 'Ending: TAP! with the pulsing BOOST button (not muffled)',

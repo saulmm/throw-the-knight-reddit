@@ -35,7 +35,7 @@ import { publicPlacements } from '../../shared/placements';
 import { isValidDay } from '../../shared/sim/rng';
 import { ZONE_COUNT, zoneName, zoneOfTier } from '../../shared/sim/zones';
 import { DAY_TTL_S, keys, LOCK_TTL_S, USER_TTL_S } from './keys';
-import { bestEntry, ownRow, rankOf, rankOfScore, refreshSummary, topRows, withoutRecords } from './leaderboard';
+import { bestEntry, boardRows, ownBoardRow, rankOf, rankOfScore, refreshSummary, topRows, withoutRecords } from './leaderboard';
 import { builderStats, countLaunches, ensureFrozen, loadField, placementsWithAvatars, publicFrozen, readFrozen } from './placements';
 import { avatarsFor, pinnedComment, recordDayStats, scoreFlairText, withAvatars } from './community';
 import type { Deps, RequestContext } from './ports';
@@ -463,13 +463,13 @@ export async function leaderboard(deps: Deps, dayParam: string | undefined): Pro
   if (!isValidDay(day)) return fail(400, 'bad_request', 'day must be YYYY-MM-DD');
   if (day > utcDay(now)) return fail(400, 'wrong_day', 'this day has not started');
   const [rows, players, placements] = await Promise.all([
-    topRows(deps.redis, day, TOP_BOARD),
+    boardRows(deps.redis, day, TOP_BOARD),
     deps.redis.zCard(keys.board(day)),
     publicFrozen(deps.redis, day),
   ]);
   const out: LeaderboardResponse = { day, players, rows: await withAvatars(deps, rows), placements };
   if (ctx.userId !== undefined) {
-    const me = await ownRow(deps.redis, day, ctx.userId);
+    const me = await ownBoardRow(deps.redis, day, ctx.userId);
     if (me !== undefined) out.me = (await withAvatars(deps, [me]))[0] ?? me;
   }
   return ok(out);

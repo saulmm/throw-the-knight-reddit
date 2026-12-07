@@ -181,6 +181,77 @@ function digitSource(colours: readonly string[] | null, done: (src: CanvasImageS
   });
 }
 
+/** Each glyph's inked columns and rows in the solid-ink sheet (its frame trimmed), by frame name. */
+const inkBounds = new Map<string, { x0: number; x1: number; y0: number; y1: number }>();
+function inkBox(src: HTMLCanvasElement, name: string, r: { x: number; y: number; w: number; h: number }): { x0: number; x1: number; y0: number; y1: number } {
+  const hit = inkBounds.get(name);
+  if (hit !== undefined) return hit;
+  const box = { x0: r.w, x1: -1, y0: r.h, y1: -1 };
+  const data = src.getContext('2d')?.getImageData(r.x, r.y, r.w, r.h).data;
+  if (data !== undefined)
+    for (let y = 0; y < r.h; y++)
+      for (let x = 0; x < r.w; x++)
+        if ((data[(y * r.w + x) * 4 + 3] ?? 0) > 0) {
+          box.x0 = Math.min(box.x0, x);
+          box.x1 = Math.max(box.x1, x);
+          box.y0 = Math.min(box.y0, y);
+          box.y1 = Math.max(box.y1, y);
+        }
+  if (box.x1 < 0) Object.assign(box, { x0: 0, x1: r.w - 1, y0: 0, y1: r.h - 1 });
+  inkBounds.set(name, box);
+  return box;
+}
+
+/**
+ * A number in solid ink packed tight for a narrow column (REVIEW-15 #10, the board): each small glyph trimmed to its
+ * ink with one clear art pixel between glyphs, `px` CSS px per art pixel, and an optional smaller `unit` ("m") at
+ * `unitPx`. Each art pixel is a whole number of device pixels (the largest at most `px`), so it stays sharp at any
+ * device ratio. All glyphs sit on one baseline; a comma may hang under it.
+ */
+export function drawTightInk(cv: HTMLCanvasElement, text: string, px: number, unit = '', unitPx = px): void {
+  const ratio = window.devicePixelRatio || 1;
+  const k = Math.max(1, Math.floor(px * ratio + 0.01));
+  const ku = Math.max(1, Math.floor(unitPx * ratio + 0.01));
+  const chars = String(DIGIT_JSON.points.chars ?? '');
+  const anim = DIGIT_JSON.anims.small;
+  if (anim === undefined) return;
+  const pick = (ch: string): { name: string; r: { x: number; y: number; w: number; h: number } } | null => {
+    const name = anim.frames[chars.indexOf(ch)] ?? '';
+    const r = DIGIT_JSON.frames[name];
+    return r === undefined ? null : { name, r };
+  };
+  const glyphs = [...text].map((ch) => ({ g: pick(ch), k, digit: ch >= '0' && ch <= '9' })).concat([...unit].map((ch) => ({ g: pick(ch), k: ku, digit: false })));
+  digitSource(INK, (src) => {
+    if (!(src instanceof HTMLCanvasElement)) return;
+    const parts = glyphs.flatMap((p) => (p.g === null ? [] : [{ k: p.k, r: p.g.r, b: inkBox(src, p.g.name, p.g.r), digit: p.digit }]));
+    if (parts.length === 0) return;
+    // The baseline row: the lowest inked row of the digits; a comma may hang under it, the unit sits on it.
+    const base = Math.max(...parts.filter((p) => p.digit).map((p) => p.b.y1), ...(parts.some((p) => p.digit) ? [] : parts.map((p) => p.b.y1)));
+    const ascent = Math.max(...parts.map((p) => (base - p.b.y0 + 1) * p.k));
+    const descent = Math.max(0, ...parts.map((p) => (p.b.y1 - base) * p.k));
+    const h = ascent + descent;
+    const w = parts.reduce((sum, p, i) => sum + (p.b.x1 - p.b.x0 + 1) * p.k + (i > 0 ? k : 0), 0);
+    if (cv.width !== w || cv.height !== h) {
+      cv.width = w;
+      cv.height = h;
+    }
+    cv.style.width = `${w / ratio}px`;
+    cv.style.height = `${h / ratio}px`;
+    const ctx = cv.getContext('2d');
+    if (ctx === null) return;
+    ctx.imageSmoothingEnabled = false;
+    ctx.clearRect(0, 0, w, h);
+    let x = 0;
+    for (const [i, p] of parts.entries()) {
+      if (i > 0) x += k;
+      const gw = p.b.x1 - p.b.x0 + 1;
+      const gh = p.b.y1 - p.b.y0 + 1;
+      ctx.drawImage(src, p.r.x + p.b.x0, p.r.y + p.b.y0, gw, gh, x, ascent - (base - p.b.y0 + 1) * p.k, gw * p.k, gh * p.k);
+      x += gw * p.k;
+    }
+  });
+}
+
 /** Ink for numbers on the cream card: `drawDigits(..., INK)` draws a solid fill with no outline, spaced apart. */
 export const INK: readonly string[] = ['#1b192e'];
 

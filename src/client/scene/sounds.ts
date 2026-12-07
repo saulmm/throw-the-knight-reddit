@@ -510,7 +510,7 @@ export class SceneSound {
     this.sfx.play('fullPower');
   }
 
-  /** "BOOST, then hit it: full power!" (armed.ts, first throws): a soft tip. */
+  /** "BOOST first: next hit full power!" (armed.ts, first throws): a soft tip. */
   kickHint(): void {
     this.sfx.play('kickHint');
   }

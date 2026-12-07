@@ -133,7 +133,7 @@ Options. The engine clamps every value to its range, so out-of-range or `NaN` va
 | `star` x2 + `chargeGain` / `boostFull` | A gem is taken (sim `gem`): two chimes (combo 9, then 12 at 70 ms), then `chargeGain` at 420 ms ("+1 BOOST"); with no charge gained ("BOOST FULL") `boostFull` at 160 ms instead: two soft taps on one note | `pan` on the first chime |
 | `armGlint` | A BOOST arms him and the gold trail starts (`armed.ts`, a sim `tap` while unarmed; not in FRENZY or the demo): a faint high glint after the flap, 160 ms | none |
 | `fullPower` | FULL POWER!: an armed set piece kicks at full (`armed.ts`, with the word), over the set piece's own sound: a soft punch, an octave slide up, a held G major chord and a gold sparkle, 440 ms. An unarmed kick has none | none |
-| `kickHint` | "BOOST, then hit it: full power!" shows (`armed.ts`, an unarmed set piece on the first throws, at most twice a session): a soft two-note tip, 250 ms | none |
+| `kickHint` | "BOOST first: next hit full power!" shows (`armed.ts`, an unarmed set piece on the first throws, at most twice a session): a soft two-note tip, 250 ms | none |
 | `tapCall` | The ending's TAP! (`finale.ts`): each time the BOOST button lights up with charges left, with its ring pulse. It skips the muffle (DRY), 200 ms | none |
 | `zap` | The knight hits a storm cloud (sky bomb) | `combo`, `pan` |
 | `squawk` | A gull's bomb blasts (90 ms after the boom), or a gull wakes as he nears | `pan` |

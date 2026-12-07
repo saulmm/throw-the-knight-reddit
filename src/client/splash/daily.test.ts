@@ -105,7 +105,9 @@ describe('splash daily look', () => {
       seen.push(z);
       count[z] = (count[z] ?? 0) + 1;
     }
-    for (const z of ['reef', 'forge', 'banquet', 'temple']) expect(count[z] ?? 0).toBeGreaterThanOrEqual(3);
+    for (const z of ['reef', 'forge', 'temple']) expect(count[z] ?? 0).toBeGreaterThanOrEqual(3);
+    // The indoor Banquet never leads the splash (user, 2026-12-07).
+    expect(count['banquet'] ?? 0).toBe(0);
     expect(Object.keys(count).length).toBeGreaterThanOrEqual(12);
   });
 });

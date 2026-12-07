@@ -146,6 +146,43 @@ export class ThrowRunner {
     return true;
   }
 
+  /** One tick: the replay's input booked for it (or the player's), kept in the record only if it acted. */
+  private tick(): void {
+    this.prevX = this.state.x;
+    this.prevY = this.state.y;
+    const next = this.replay[this.replayCursor];
+    if (next !== undefined && next.tick === this.state.tick + 1) {
+      this.pending = next.kind;
+      this.replayCursor++;
+    }
+    const input = this.pending;
+    this.pending = null;
+    const before = this.state.events.length;
+    step(this.state, { input });
+    if (input !== null) {
+      // Keep the input only if it acted in this tick.
+      const type = input === 'flap' ? 'tap' : input;
+      if (this.state.events.slice(before).some((e) => e.type === type)) {
+        this.record.inputs.push({ tick: this.state.tick, kind: input });
+        this.forecastCache = null;
+        this.ahead = null;
+      }
+    }
+  }
+
+  /**
+   * Watch mode's Skip (replayUi.ts): the rest of the throw at once, with the replay's inputs at their ticks, so the
+   * stop and the distance are the real ones. The skipped ticks' events are not handed out (no effects, no sounds).
+   */
+  finishNow(): void {
+    this.pending = null;
+    while (!this.state.atRest) this.tick();
+    this.acc = 0;
+    this.eventCursor = this.state.events.length;
+    this.forecastCache = null;
+    this.ahead = null;
+  }
+
   /**
    * Advances by `simSeconds` of simulation time (real time multiplied by the
    * time scale) and returns the events of the new ticks.
@@ -154,26 +191,7 @@ export class ThrowRunner {
     this.acc += simSeconds;
     while (this.acc >= DT && !this.state.atRest) {
       this.acc -= DT;
-      this.prevX = this.state.x;
-      this.prevY = this.state.y;
-      const next = this.replay[this.replayCursor];
-      if (next !== undefined && next.tick === this.state.tick + 1) {
-        this.pending = next.kind;
-        this.replayCursor++;
-      }
-      const input = this.pending;
-      this.pending = null;
-      const before = this.state.events.length;
-      step(this.state, { input });
-      if (input !== null) {
-        // Keep the input only if it acted in this tick.
-        const type = input === 'flap' ? 'tap' : input;
-        if (this.state.events.slice(before).some((e) => e.type === type)) {
-          this.record.inputs.push({ tick: this.state.tick, kind: input });
-          this.forecastCache = null;
-          this.ahead = null;
-        }
-      }
+      this.tick();
     }
     if (this.state.atRest) this.acc = 0;
     const fresh = this.state.events.slice(this.eventCursor);

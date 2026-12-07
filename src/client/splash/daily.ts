@@ -134,6 +134,11 @@ const LANDS = BIOMES.filter((b) => b.id !== 'beyond');
 const NEW_LANDS: ReadonlySet<BiomeId> = new Set<BiomeId>(['reef', 'forge', 'banquet', 'temple']);
 /** How many days from ZONES6_SINCE the new lands come first on the splash when the day's order has one. */
 const NEW_LAND_DAYS = 21;
+/**
+ * Lands the splash never features (user, 2026-12-07, on the Banquet splash: "the splash is wrong"): an indoor land's
+ * wall and window do not read as a place behind the castle and the catapult. The land still plays in the day's field.
+ */
+const INDOOR_LANDS: ReadonlySet<BiomeId> = new Set<BiomeId>(['banquet']);
 const featuredMemo: BiomeId[] = [];
 
 /**
@@ -150,7 +155,7 @@ function featuredLand(day: string): BiomeId {
     const recent = [featuredMemo[i - 1] ?? oldLand(shiftDay(d, -1)), featuredMemo[i - 2] ?? oldLand(shiftDay(d, -2))];
     const cands = zoneOrder(d)
       .slice(1, BEYOND_TIER)
-      .filter((b) => !recent.includes(b));
+      .filter((b) => !recent.includes(b) && !INDOOR_LANDS.has(b));
     const lastSeen = (b: BiomeId): number => featuredMemo.lastIndexOf(b);
     const fresh = (b: BiomeId): number => (i < NEW_LAND_DAYS && NEW_LANDS.has(b) ? 0 : 1);
     const rot = nextInt(dailyRng(d, 'splash-land6'), 0, cands.length - 1);

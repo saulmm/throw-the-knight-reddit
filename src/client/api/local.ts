@@ -9,7 +9,7 @@
  * (SAMPLE_PLACEMENTS) plus the player's own placement for that day, with the
  * shared selection, so local play shows name tags and counts launches.
  */
-import { THROWS_PER_DAY, checkPractice, checkThrow, decodeRecord, encodeRecord, sameRecord } from '../../shared/api';
+import { THROWS_PER_DAY, checkPractice, checkThrow, decodeRecord, earlierThan, encodeRecord, sameRecord } from '../../shared/api';
 import { applyThrow, buyItem, equip, factsOf, openChest, parseWardrobe, viewOf, WARDROBE_ON, type WardrobeState } from '../../shared/wardrobe';
 import type {
   ApiErrorCode,
@@ -318,9 +318,16 @@ export function createLocalApi(opts: LocalApiOptions = {}): GameApi & { throwsOf
 
   const streakOf = (s: Stored): number => countStreak(today(), (d) => (s.days[d]?.t.length ?? 0) > 0);
 
-  function ownRow(throws: readonly ScoredThrow[]): LeaderRowWithRecord | undefined {
+  /** The player's row, with the throws before the best one (BoardRow.earlier), as the server's board sends it. */
+  function ownRow(throws: readonly ScoredThrow[]): (LeaderRowWithRecord & { earlier: ThrowRecord[] }) | undefined {
     const b = bestOf(throws);
-    return b === undefined ? undefined : { rank: 1, name: LOCAL_NAME, distance: b.result.distance, flier: b.record.flier, record: b.record };
+    if (b === undefined) return undefined;
+    const earlier =
+      earlierThan(
+        throws.map((t) => t.record),
+        b.record
+      ) ?? [];
+    return { rank: 1, name: LOCAL_NAME, distance: b.result.distance, flier: b.record.flier, record: b.record, earlier };
   }
 
   const loadWardrobe = (): WardrobeState => parseWardrobe(storage.getItem(WARDROBE_KEY));

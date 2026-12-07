@@ -117,3 +117,29 @@ describe('ThrowRunner re-runs', () => {
     }
   });
 });
+
+describe('ThrowRunner finishNow (watch mode Skip)', () => {
+  it('stops where the scored record stops, from any point of the replay, and hands out no skipped events', { timeout: 120_000 }, () => {
+    const field = generateField(DAY);
+    // A record with real boosts: a live throw with a push each second.
+    const live = new ThrowRunner({ day: DAY, flier: 'knight', power: 960, angle: 420, inputs: [] }, field);
+    for (let i = 0; i < 40000 && !live.done; i++) {
+      live.advance(1 / 120);
+      if (i % 120 === 119) live.request('flap');
+    }
+    const rec = live.finalRecord;
+    expect(rec.inputs.length).toBeGreaterThan(0);
+    const scored = simulate(rec, field).distance;
+    expect(live.distance()).toBe(scored);
+    for (const played of [0, 1, 3.5, 9]) {
+      const r = new ThrowRunner({ ...rec, inputs: [] }, field, [], rec.inputs);
+      r.advance(played);
+      r.finishNow();
+      expect(r.done).toBe(true);
+      expect(r.distance()).toBe(scored);
+      expect(r.finalRecord.inputs).toEqual(rec.inputs);
+      expect(r.advance(1)).toEqual([]);
+      expect(r.position()).toEqual({ x: r.state.x, y: r.state.y });
+    }
+  });
+});

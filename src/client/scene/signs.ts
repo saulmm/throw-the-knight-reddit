@@ -437,6 +437,8 @@ export function drawSigns(gs: GameScene, shake: { x: number; y: number }, ownBes
   const margin = SIGN.w / ART_PX_PER_M;
   const all = specs(gs, ownBest);
   signBoxes.length = 0;
+  ownSignBox = null;
+  const drawnBoxes: { img: Phaser.GameObjects.Image; box: Box }[] = [];
   if (runner !== null && gs.phase.kind === 'flight') bakeAhead(gs, all, right, right + 1.5 * (right - left), k);
   // Knocks and sways need every sign, on screen or not: the knight reaches a sign before the camera shows it.
   const heightM = (SIGN.post + SIGN.h) / ART_PX_PER_M;
@@ -465,14 +467,18 @@ export function drawSigns(gs: GameScene, shake: { x: number; y: number }, ownBes
   // earlier boards' final heights (after their climb over a bomb), with the boards' own widths (the leader's is
   // larger): REVIEW-9 #6 found boards over one another when one had climbed clear of a bomb.
   const lifts: number[] = [];
+  // On the end card the player's own sign at his stop comes first (REVIEW-15 #5): it never climbs over the other boards
+  // (12-10: stacked over two near signs, it rose under the top HUD), and the boards it meets step back instead.
+  const ownFirst = gs.phase.kind === 'landed' && kx !== null && all.some((s) => s.id === 'own' && Math.abs(kx - (LAUNCH.x + s.dist)) * ART_PX_PER_M < (SIGN.w / 2) * s.scale + 14);
   const stackLift = (i: number): number => {
     const s = shown[i];
     if (s === undefined) return 0;
+    if (ownFirst && s.id === 'own') return 0;
     let lift = 0;
     for (let j = 0; j < i; j++) {
       const o = shown[j];
       const l = lifts[j];
-      if (o === undefined || l === undefined) continue;
+      if (o === undefined || l === undefined || (ownFirst && o.id === 'own')) continue;
       const gap = (SIGN.w * (s.scale + o.scale)) / 2 + (STACK_GAP - SIGN.w);
       if (Math.abs(s.dist - o.dist) * ART_PX_PER_M < gap && lift < l + (SIGN.h + SIGN.orn) * o.scale + 3) lift = l + (SIGN.h + SIGN.orn) * o.scale + 3;
     }
@@ -564,7 +570,8 @@ export function drawSigns(gs: GameScene, shake: { x: number; y: number }, ownBes
     const sxp = c.sx(wx) + shake.x;
     const halfPx = (SIGN.w / 2) * T * s.scale;
     const foot0y = c.sy(gs.groundH(wx)) + shake.y;
-    if (clear !== null && sxp + halfPx > clear.l && sxp - halfPx < clear.r) alpha = Math.min(alpha, 0.3);
+    // Not the own sign on the end card (REVIEW-15 #5: "You 1,149.1 m" read as a pale box behind a bomb).
+    if (clear !== null && !(ownFirst && s.id === 'own') && sxp + halfPx > clear.l && sxp - halfPx < clear.r) alpha = Math.min(alpha, 0.3);
     // The knight (and what he rides) always draws in front of a board (depth); while he passes over one, the board
     // also steps back to half, so he reads clearly and the name does not fight him (REVIEW-9 #6). Under a word in the
     // top band (a ribbon, the combo word, the zone title) it steps back the same way.
@@ -619,14 +626,23 @@ export function drawSigns(gs: GameScene, shake: { x: number; y: number }, ownBes
       .setScale(sc, sc * grow)
       .setRotation(lean)
       .setPosition(Math.round(foot.x), Math.round(foot.y))
-      .setDepth(front ? FRONT_DEPTH : DEPTH - lift * 0.0001)
+      .setDepth(ownFirst && s.id === 'own' ? OWN_END_DEPTH : front ? FRONT_DEPTH : DEPTH - lift * 0.0001)
       .setAlpha(alpha)
       .setVisible(grow > 0.05);
     // The board's box, for the placed bombs' name tags to step over (tags.ts).
     const bTop = foot.y - (postH + (SIGN.h + SIGN.orn) * s.scale * grow) * T;
+    const box = { l: sxp - halfPx, r: sxp + halfPx, t: bTop, b: foot.y - postH * T };
+    if (ownFirst && s.id === 'own' && grow > 0.05) ownSignBox = box;
+    else drawnBoxes.push({ img: l.img, box });
     gs.signRects.push({ l: sxp - halfPx, r: sxp + halfPx, t: bTop, b: foot.y - postH * T });
     if (grow > 0.05 && alpha > 0.05) signBoxes.push({ l: sxp - halfPx, r: sxp + halfPx, t: bTop, b: foot.y - postH * T, edge: bTop + SIGN.orn * s.scale * grow * T });
   });
+  // The other boards under the own one on the end card step back, eased (REVIEW-15 #5).
+  const own = ownSignBox;
+  if (own !== null) {
+    const k2 = endFade(gs);
+    for (const d of drawnBoxes) if (overlaps(d.box, own)) d.img.setAlpha(d.img.alpha * k2);
+  }
   drawTabs(gs, tabbed, boost, k);
   for (const [id, l] of live) {
     if (used.has(id)) continue;
@@ -643,6 +659,49 @@ export function drawSigns(gs: GameScene, shake: { x: number; y: number }, ownBes
 const INK_N = 0x1b192e;
 const WOOD_N = 0x854032;
 const WOOD_LIGHT_N = 0xb87240;
+
+type Box = { l: number; r: number; t: number; b: number };
+function overlaps(a: Box, b: Box): boolean {
+  return a.r > b.l && a.l < b.r && a.b > b.t && a.t < b.b;
+}
+
+/** The own sign's depth on the end card: over the field's bombs, balloons and creatures, under the knight. */
+const OWN_END_DEPTH = 1.19;
+/** The opacity a thing over the own sign steps back to on the end card, and how long that takes (ms). */
+const END_FADE_TO = 0.25;
+const END_FADE_MS = 250;
+
+/** The own sign's board on the end card (canvas px), set each frame by drawSigns; null when it is not at his stop. */
+let ownSignBox: Box | null = null;
+
+/** Seconds until the end card shows (0 once it shows), as clearOwnSign last heard it. */
+let cardIn = Infinity;
+
+/**
+ * The factor for things under or over the own sign: 1 through the stop's gag (the laughing bomb), easing to
+ * END_FADE_TO over the END_FADE_MS before the end card comes.
+ */
+function endFade(gs: GameScene): number {
+  if (gs.phase.kind !== 'landed') return 1;
+  const u = gs.fx.reducedMotion ? (cardIn <= 0 ? 1 : 0) : Math.max(0, Math.min(1, 1 - (cardIn * 1000) / END_FADE_MS));
+  return 1 - (1 - END_FADE_TO) * u * (2 - u);
+}
+
+/**
+ * As the end card comes the field's things over the own sign (a hanging bomb and its balloon, a creature) step back, so
+ * "You" and the distance read (REVIEW-15 #5: a balloon bomb covered "1,149.1 m"). Called after they are drawn.
+ */
+export function clearOwnSign(gs: GameScene, imgs: Iterable<Phaser.GameObjects.Image>, endCardIn: number): void {
+  cardIn = endCardIn;
+  const own = ownSignBox;
+  if (own === null || gs.phase.kind !== 'landed') return;
+  const k = endFade(gs);
+  for (const img of imgs) {
+    if (!img.visible || img.alpha < 0.05) continue;
+    const bb = img.getBounds();
+    if (overlaps({ l: bb.left, r: bb.right, t: bb.top, b: bb.bottom }, own)) img.setAlpha(img.alpha * k);
+  }
+}
 
 /** The boards drawn this frame, in canvas pixels: the Today toast lets a sign show through (todayToast.ts). */
 export const signBoxes: { l: number; r: number; t: number; b: number; edge: number }[] = [];

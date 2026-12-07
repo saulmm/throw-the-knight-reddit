@@ -23,7 +23,8 @@ import type { SimEvent } from '../../shared/sim/types';
 import type { GameScene } from './GameScene';
 import type { ThrowRunner } from './runner';
 import { PIVOT_X } from './shared';
-import { stackLastFrame } from './hudStack';
+import { setKeepBox, setLessonHold, stackLastFrame } from './hudStack';
+import { heroScreenBoxes } from './heroes';
 import { liftOverBoards } from './signs';
 import { stx, sty } from './stage';
 import { uiIcon } from './uiArt';
@@ -64,6 +65,14 @@ const KEY = 'moe:tutorial';
 /** The one BOOST lesson (REVIEW-8, R8-3): the tutorial, the first throws' label and the end card's tip use these words. */
 export function boostWords(keyboard: boolean): string {
   return keyboard ? 'Falling? Press SPACE!' : 'Falling? Tap BOOST!';
+}
+/** A hop under this height (m) over the ground, rising or falling slower than HOP_SKIM_VY (m/s), is a skim: "Tap: hop!". */
+export const HOP_SKIM_M = 4;
+export const HOP_SKIM_VY = 8;
+
+/** What BOOST does on the ground (and in a low skim over it): the words finale.ts also uses. */
+export function hopWords(keyboard: boolean): string {
+  return keyboard ? 'Space: hop!' : 'Tap: hop!';
 }
 /**
  * Every launch the lesson can meet first (REVIEW-14 #6: on a field with creatures first, "Bombs launch you further!"
@@ -239,7 +248,7 @@ class Tutorial {
   }
 
   private onSim(e: SimEvent): void {
-    if (this.step === 'bomb' && LAUNCHES.has(e.type)) {
+    if (this.step === 'bomb' && LAUNCHES.has(e.type) && e.type !== 'hero') {
       this.bombDone = true;
       this.bombLingerUntil = this.gs.time.now + TUTORIAL.bombLinger;
       // The step ends but its label stays (no hide and pop again): flight() keeps it until bombLingerUntil.
@@ -249,6 +258,9 @@ class Tutorial {
 
   private update(dt: number): void {
     const gs = this.gs;
+    setKeepBox('tutorial', null);
+    // The bomb lesson (its step and the label's linger after the blast) holds the other words (hudStack.ts).
+    setLessonHold(this.on && (this.step === 'bomb' || (this.bombAt !== null && gs.time.now < this.bombLingerUntil)));
     const p = gs.phase;
     const aiming = p.kind === 'angle' || p.kind === 'lock' || p.kind === 'power' || p.kind === 'fire';
     // A new throw: arm the run at its aim; a throw that is not the tutorial's ends it.
@@ -328,11 +340,18 @@ class Tutorial {
     const lesson = next !== null && (next.bomb || (t > TUTORIAL.otherAfter && (next.bombIn === null || next.bombIn - next.in > TUTORIAL.otherWait)));
     if (!this.bombDone && (this.step === null || this.step === 'boost') && next !== null && lesson && next.in <= TUTORIAL.bombLead) {
       // A launch first: the BOOST step comes back after it (it is not done until he boosts or it times out).
-      this.bombKey = next.key;
-      this.bombIsBomb = next.bomb;
       const o = next.object !== null ? gs.field.objects[next.object] : undefined;
-      this.bombWorld = o !== undefined ? { x: o.x, y: o.y } : { x: next.x, y: next.y };
-      this.setStep('bomb');
+      const world = o !== undefined ? { x: o.x, y: o.y } : { x: next.x, y: next.y };
+      // Only a launch he can see (first1, 1440x900: a sky bomb over the top edge put the label on the sound button and
+      // Skip, with no ring in view): one off screen leaves the lesson to a later one.
+      const sx = gs.camera.sx(world.x);
+      const sy = gs.camera.sy(world.y);
+      if (sx >= 0 && sx <= gs.scale.width && sy >= 0 && sy <= gs.scale.height) {
+        this.bombKey = next.key;
+        this.bombIsBomb = next.bomb;
+        this.bombWorld = world;
+        this.setStep('bomb');
+      }
     }
     if (this.step === 'bomb') {
       if (age() > TUTORIAL.bombMax || next === null || next.key !== this.bombKey) {
@@ -355,9 +374,13 @@ class Tutorial {
           // Never on the BOOST button: a bomb low on a wide screen put the label under it, over the button.
           const boost = gs.hud.boostRect();
           if (below && clearsReadout && under.y + 14 + h > (boost?.top ?? window.innerHeight) - 6) below = false;
+          // Never over a big word (a theme ribbon, a ride's word; first1: the label sat on "LAVA DAY!" on desktop): the
+          // other side when that one is clear.
+          if (this.onWord(below ? under : top, below) && !this.onWord(below ? top : under, !below) && (below ? clearsReadout : true)) below = !below;
           const at = below ? under : top;
           this.bombAt = { ...at, below, alt: below ? top : under };
           this.say(launchWords(this.bombIsBomb), at, 'bomb', 0.5, below);
+          this.keep(at, below, { l: cx - 22 * T, t: cy - 22 * T, b: cy + 22 * T, r: cx + 22 * T });
         }
         return;
       }
@@ -365,9 +388,10 @@ class Tutorial {
     // BOOST: the first fall with a charge, once no blast is just ahead.
     // Falling toward the ground, low enough that a boost visibly saves the flight, with nothing to hit just ahead.
     const low = s.y - gs.groundH(s.x) < TUTORIAL.boostBelow;
-    if (!this.boostDone && this.step === null && !s.grounded && s.vy < -TUTORIAL.boostFall && low && t > 0.8 && s.charges > 0 && s.mount === 0 && !pushed && (next === null || next.in > TUTORIAL.boostWait)) this.setStep('boost');
-    // A ride turns BOOST into its own button (JUMP, FLAP...): the lesson waits and comes back after it.
-    if (this.step === 'boost' && s.mount !== 0 && !pushed) this.setStep(null);
+    if (!this.boostDone && this.step === null && !s.grounded && s.vy < -TUTORIAL.boostFall && low && t > 0.8 && s.charges > 0 && s.mount === 0 && s.cride.left <= 0 && !pushed && (next === null || next.in > TUTORIAL.boostWait)) this.setStep('boost');
+    // A ride turns BOOST into its own button (JUMP, FLAP, BOUNCE...): the lesson waits and comes back after it (first1:
+    // "Falling? Tap BOOST!" showed while he rode the bear, over its BOUNCE button).
+    if (this.step === 'boost' && (s.mount !== 0 || s.cride.left > 0) && !pushed) this.setStep(null);
     if (this.step === 'boost') {
       // A push on the ground hops him on too (the sim's ground hop): the step stays through the slide, until he rests.
       if (pushed || s.atRest || age() > TUTORIAL.boostMax) {
@@ -377,7 +401,8 @@ class Tutorial {
       } else {
         // "Falling?" only in the air (REVIEW-14 #6: it showed while he ran on the ground). Once he touches the ground
         // the HUD's own "Tap: hop!" says what BOOST does there (finale.ts); the button keeps its pulse.
-        if (s.grounded) this.boostGrounded = true;
+        // A low skim over the ground is the ground too (REVIEW-15 #4).
+        if (s.grounded || (s.y - gs.groundH(s.x) < HOP_SKIM_M && s.vy > -HOP_SKIM_VY)) this.boostGrounded = true;
         const c = gs.hud.pushCentre();
         this.say(this.boostGrounded ? '' : boostWords(gs.keyboard), c === null ? null : { x: c.x, y: c.y - 32 }, 'boost');
         return;
@@ -392,7 +417,10 @@ class Tutorial {
         if (this.onWord(b.alt, !b.below)) this.bombLingerUntil = 0;
         else this.bombAt = { ...b.alt, below: !b.below, alt: { x: b.x, y: b.y } };
       }
-      if (gs.time.now < this.bombLingerUntil) this.say(launchWords(this.bombIsBomb), this.bombAt, 'bomb', 0.5, this.bombAt.below);
+      if (gs.time.now < this.bombLingerUntil) {
+        this.say(launchWords(this.bombIsBomb), this.bombAt, 'bomb', 0.5, this.bombAt.below);
+        this.keep(this.bombAt, this.bombAt.below, null);
+      }
       else {
         this.bombAt = null;
         this.say('', null);
@@ -407,7 +435,9 @@ class Tutorial {
   private nextHit(runner: ThrowRunner): { key: string; object: number | null; x: number; y: number; bomb: boolean; in: number; bombIn: number | null } | null {
     const now = runner.state.tick;
     const evs = runner.forecast().events;
-    const e = evs.find((v) => v.tick > now && LAUNCHES.has(v.type));
+    // The day's hero thing never teaches the lesson (first1: "Hit things to fly further!" sat on the Cannon tower and
+    // over its word at 300 m): it has its own big word, and the label and the slow moment would hide the payoff.
+    const e = evs.find((v) => v.tick > now && LAUNCHES.has(v.type) && v.type !== 'hero');
     if (e === undefined) return null;
     const b = evs.find((v) => v.tick > now && BOMBS.has(v.type));
     return { key: hitKey(e), object: 'object' in e ? e.object : null, x: e.x, y: e.y, bomb: BOMBS.has(e.type), in: (e.tick - now) / 120, bombIn: b === undefined ? null : (b.tick - now) / 120 };
@@ -496,7 +526,10 @@ class Tutorial {
     l.style.setProperty('--tut-tip', `${tip}px`);
   }
 
-  /** Whether the label pointing at `at` (CSS px) from `below` or above would meet a big word of the last frame. */
+  /**
+   * Whether the label pointing at `at` (CSS px) from `below` or above would meet a big word of the last frame or one of
+   * the day's hero things on screen (the payoff is never hidden under the lesson).
+   */
   private onWord(at: { x: number; y: number }, below: boolean): boolean {
     const { w, h } = this.size;
     if (w === 0) return false;
@@ -504,7 +537,20 @@ class Tutorial {
     const top = below ? at.y + 14 : at.y - h - 14;
     const r = this.gs.canvasRect();
     const k = r.width / this.gs.scale.width;
-    return stackLastFrame(this.gs).some((b) => left < r.left + b.r * k && left + w > r.left + b.l * k && top < r.top + b.b * k && top + h > r.top + b.t * k);
+    const p = this.gs.phase;
+    const heroes = heroScreenBoxes(this.gs, p.kind === 'flight' ? p.runner : null);
+    return [...stackLastFrame(this.gs), ...heroes].some((b) => left < r.left + b.r * k && left + w > r.left + b.l * k && top < r.top + b.b * k && top + h > r.top + b.t * k);
+  }
+
+  /** The label's box (from `at`, CSS px, as onWord places it) with the ring's (device px), for the big words (hudStack.ts). */
+  private keep(at: { x: number; y: number }, below: boolean, ring: { l: number; t: number; b: number; r: number } | null): void {
+    const { w, h } = this.size;
+    const r = this.gs.canvasRect();
+    const k = this.gs.scale.width / r.width;
+    const left = Math.max(8, Math.min(window.innerWidth - 8 - w, at.x - w * 0.5));
+    const top = below ? at.y + 14 : at.y - h - 14;
+    const lb = { l: (left - r.left) * k, t: (top - r.top) * k, b: (top + h - r.top) * k, r: (left + w - r.left) * k };
+    setKeepBox('tutorial', ring === null ? lb : { l: Math.min(lb.l, ring.l), t: Math.min(lb.t, ring.t), b: Math.max(lb.b, ring.b), r: Math.max(lb.r, ring.r) });
   }
 
   /** A gold ring around the bomb with a soft pulse (reduced motion: a still ring). */

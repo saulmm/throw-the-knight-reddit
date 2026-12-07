@@ -282,6 +282,52 @@ describe('leaderboard', () => {
     expect(init.rank).toBe(3);
   });
 
+  it('sends the throws before the best one, so a watch replays it as scored', async () => {
+    const throws = [rec({ power: 300, angle: 300 }), rec({ power: 500, angle: 400 }), rec({ power: 1000, angle: 450 })];
+    playAs(h, 't2_a', 'alice', DAY);
+    const got: number[] = [];
+    for (const t of throws) got.push((await throwOk(t)).result.distance);
+    expect(got[2]).toBeGreaterThan(Math.max(got[0] ?? 0, got[1] ?? 0));
+    // Bob's first throw is his best: nothing before it.
+    playAs(h, 't2_b', 'bob', DAY);
+    const bobs = [rec({ power: 1000, angle: 450 }), rec({ power: 40, angle: 120 })];
+    const bob = [(await throwOk(bobs[0] ?? rec())).result.distance, (await throwOk(bobs[1] ?? rec())).result.distance];
+    expect(bob[0]).toBeGreaterThan(bob[1] ?? 0);
+
+    const lb = (await h.request('GET', `/api/leaderboard?day=${DAY}`)).body as LeaderboardResponse;
+    const alice = lb.rows.find((x) => x.name === 'alice');
+    expect(alice?.distance).toBe(got[2]);
+    expect(alice?.record).toEqual(throws[2]);
+    expect(alice?.earlier).toEqual([throws[0], throws[1]]);
+    // The replay the client makes from the row ends at the board's distance.
+    const c1 = simulate(throws[0] ?? rec(), throwField(field, 0)).craters;
+    const c2 = simulate(throws[1] ?? rec(), throwField(field, 1), c1).craters;
+    expect(simulate(throws[2] ?? rec(), throwField(field, 2), c2).distance).toBe(alice?.distance);
+    expect(lb.rows.find((x) => x.name === 'bob')?.earlier).toEqual([]);
+    expect(lb.me).toMatchObject({ name: 'bob', record: bobs[0], earlier: [] });
+  });
+
+  it('sends a row without its record when the player’s throws of the day are gone', async () => {
+    playAs(h, 't2_a', 'alice', DAY);
+    await throwOk(rec({ power: 500, angle: 400 }));
+    const best = await throwOk(rec({ power: 1000, angle: 450 }));
+    playAs(h, 't2_b', 'bob', DAY);
+    await throwOk(rec({ power: 700 }));
+    await h.redis.del(keys.userDay('t2_a', DAY));
+
+    const lb = (await h.request('GET', `/api/leaderboard?day=${DAY}`)).body as LeaderboardResponse;
+    const alice = lb.rows.find((x) => x.name === 'alice');
+    expect(alice).toMatchObject({ name: 'alice', distance: best.best });
+    expect(alice).not.toHaveProperty('record');
+    expect(alice).not.toHaveProperty('earlier');
+    expect(lb.rows.find((x) => x.name === 'bob')).toHaveProperty('record');
+
+    // The stored throws no longer hold the board's record: the same.
+    await h.redis.hSet(keys.userDay('t2_a', DAY), { t: JSON.stringify([{ r: encodeRecord(rec({ power: 500, angle: 400 })), s: {} }]) });
+    const again = (await h.request('GET', `/api/leaderboard?day=${DAY}`)).body as LeaderboardResponse;
+    expect(again.rows.find((x) => x.name === 'alice')).not.toHaveProperty('record');
+  });
+
   it('rejects a malformed or future day', async () => {
     expect((await h.request('GET', '/api/leaderboard?day=yesterday')).status).toBe(400);
     expect((await h.request('GET', '/api/leaderboard?day=2026-12-01')).status).toBe(400);

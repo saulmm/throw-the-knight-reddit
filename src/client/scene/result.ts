@@ -56,6 +56,7 @@ import { drawDigits, setUiIcon, uiIcon, uiUrl, zoneColours, INK } from './uiArt'
 import { dayNo, gameSession, quietNote, takeWardrobe } from './net';
 import type { ActionOutcome } from '../api/session';
 import './ui.css';
+import { replayWho } from './replayUi';
 import { openLeaderboard } from './start'; // start: the leaderboard sheet
 import { launchLine } from '../placeRules';
 import { thanksPick, thanksSuffix, type ThanksPick } from '../thanks';
@@ -1214,7 +1215,8 @@ class ResultUi {
         // The tail is a span: a 320 px card drops it so Set as flair stays inside the card (ui.css).
         el('small', 'uc-hook', streak >= 2 ? 'days' : 'day', el('span', 'uc-hook-tail', streak >= 2 ? ' · keep it up!' : ' · see you tomorrow')),
         // The score flair, on the streak chip (judge audit: in the board sheet only, two taps away). Its own tap only.
-        flairLink(gs)
+        // Logged out it is gone (first1 audit: a guest's tap only opened the login prompt).
+        ...(canFlair() ? [flairLink(gs)] : [])
       ),
       el(
         'div',
@@ -1492,7 +1494,7 @@ function watchCard(gs: GameScene, root: HTMLElement): void {
   const head = el(
     'div',
     'uc-head',
-    el('span', 'uc-day', `u/${w.name}`),
+    el('span', 'uc-day', replayWho(w.name, w.own === true)),
     el('span', 'uc-date', `Day ${dayNo(gs, gs.field.day)}`)
   );
   const today = button(
@@ -1587,8 +1589,8 @@ const BEST_BOOST_MAX = 24;
 /** "best" shows only when the best boost made at most this share of the boosts' gain. */
 const BEST_BOOST_SHARE = 0.95;
 
-/** Seconds after the end card appears before a tap off its buttons throws again. */
-const END_GUARD = 0.25;
+/** Seconds after the end card appears before a tap off its buttons throws again (0.7: a player who mashes BOOST at the stop must see the card; smoke1, 2026-12-07). */
+const END_GUARD = 0.7;
 
 /** A tap on the landed scene or on the end card off its buttons: throws again once the card is up, else brings it. */
 /**
@@ -1659,6 +1661,11 @@ function shareLabel(gs: GameScene, index: number | null): string {
   return REPLAY_POSTS && index !== null && s !== null && s.choice.loggedIn && gs.net.start?.source === 'server' && !gs.net.shared ? 'Share as post' : 'Share';
 }
 
+/** Flair is a logged-in player's (or the local dev fake's): a guest has no flair to set. */
+function canFlair(): boolean {
+  return gameSession()?.canPlace === true;
+}
+
 /** "Set as flair" on the result card's streak chip: the player's best and streak as their user flair, on this tap only. */
 function flairLink(gs: GameScene): HTMLButtonElement {
   const idle = gs.net.flairSet ? 'Update flair' : 'Set as flair';
@@ -1726,7 +1733,7 @@ export function boardLinks(gs: GameScene): HTMLDivElement | null {
     return b;
   };
   // Join sits in the board's header (joinLink); flair also on the result card's streak chip.
-  if (gs.distances.length > 0)
+  if (gs.distances.length > 0 && canFlair())
     kids.push(link(gs.net.flairSet ? 'Update my flair' : 'Set my flair', 'Flair set!', () => gameSession()?.setFlair()));
   return kids.length > 0 ? el('div', 'st-links', ...kids) : null;
 }

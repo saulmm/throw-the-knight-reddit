@@ -627,7 +627,7 @@ const SHOTS: Record<ShotName, Shot> = {
     A([91, 95, 98], 0.035, { at: 0.08, w: 'pulse', g: 0.045 }),
     Z({ at: 0.06, d: 0.32, g: 0.05, ft: 'highpass', f: 4000, to: 8000, a: 0.06 })
   ),
-  // "BOOST, then hit it: full power!" (an unarmed set piece, first throws): a soft two-note tip, triangle E5 then A5, a quiet
+  // "BOOST first: next hit full power!" (an unarmed set piece, first throws): a soft two-note tip, triangle E5 then A5, a quiet
   // pulse on the second. A pointer, not a scold. 250 ms.
   kickHint: S(
     0.25,

@@ -1,3 +1,4 @@
+import { leaveReplay } from './replayUi';
 import { laughingBomb } from './bombLaugh';
 import { rideSeat } from './creatureRides';
 import { formFrame } from './forms';
@@ -622,6 +623,8 @@ export function knightSafe(gs: GameScene): boolean {
 
 /** A push from a tap or a key: a flap if a charge is left (or free in FRENZY); with none, the meter shakes. */
 export function push(gs: GameScene, runner: ThrowRunner): void {
+  // A demo or a watched throw plays its record's inputs only: a tap or a key never adds one.
+  if (gs.demo !== null) return;
   // REVIEW-13 #2: a masher spent both boosts in the first second, at full launch speed. BOOST is not live for the first
   // BOOST_LIVE s after he leaves the bucket (the button fills in meanwhile, hud.ts boostWarm); a tap then is dropped.
   if (gs.phase.kind === 'flight' && gs.phase.t < BOOST_LIVE) return;
@@ -657,6 +660,8 @@ export function onKey(gs: GameScene, e: KeyboardEvent, down: boolean): void {
   const pushKey = e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW';
   if (pushKey || e.code === 'Enter') e.preventDefault();
   if (down) gs.keyboard = true;
+  // Watch mode: Escape leaves the replay (replayUi.ts); the flight is not the watcher's.
+  if (down && !e.repeat && e.code === 'Escape' && leaveReplay(gs)) return;
   if (down && e.code === 'KeyM' && !e.repeat) {
     gs.hud.showSound(gs.sfxMap.toggle());
     return;

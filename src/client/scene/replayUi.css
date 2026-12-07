@@ -1,0 +1,127 @@
+/* Watch mode's HUD (replayUi.ts): the REPLAY badge, the still frame, and the control bar in BOOST's place. */
+
+/* The badge: top left, in the throw helmets' place (hidden in a watch), left of the sound and motion chips. */
+#hud .rp-badge {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 8px);
+  left: calc(env(safe-area-inset-left, 0px) + 8px);
+  max-width: calc(100% - 100px);
+  box-sizing: border-box;
+  height: 30px;
+  padding: 0 10px 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 3px solid #1b192e;
+  border-radius: 10px;
+  background: #d8432f;
+  box-shadow: 0 3px 0 #1b192e;
+  color: #fffae6;
+  font: 700 14px 'Pixelify Sans', monospace;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 3;
+}
+#hud .rp-badge[hidden],
+#hud .rp-frame[hidden],
+#hud .rp-bar[hidden],
+#hud .rp-bar .rp-btn[hidden] {
+  display: none;
+}
+#hud .rp-badge .icon-art {
+  flex: none;
+}
+#hud .rp-badge .rp-word {
+  flex: none;
+}
+#hud .rp-badge .rp-who {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-left: 7px;
+  border-left: 2px solid rgba(255, 250, 230, 0.55);
+  color: #fff4a3;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+/* The frame: a thin still border round the whole view, in the badge's colour. */
+#hud .rp-frame {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border: 3px solid #d8432f;
+  box-shadow: inset 0 0 0 2px rgba(27, 25, 46, 0.55);
+  pointer-events: none;
+}
+
+/* The watcher has no control: the BOOST button is not shown (it keeps its place, so gems still fly to it). */
+#hud.rp-on button.push-meter {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* The bar: low in the thumb zone, where BOOST sits in play. */
+#hud .rp-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: max-content;
+  max-width: calc(100% - 16px);
+  margin: 0 auto;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+  border: 3px solid #2a2a7a;
+  border-radius: 14px;
+  background: rgba(255, 250, 230, 0.94);
+  box-shadow: 0 5px 0 #2a2a7a;
+  pointer-events: auto;
+}
+#hud .rp-bar button.rp-btn {
+  min-width: 76px;
+  min-height: 44px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-width: 2px;
+  border-radius: 9px;
+  box-shadow: 0 3px 0 #2a2a7a;
+  font-size: 15px;
+}
+#hud .rp-bar button.rp-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #2a2a7a;
+}
+#hud .rp-bar button.rp-btn:disabled {
+  opacity: 0.45;
+}
+#hud .rp-bar button.rp-btn .icon-art {
+  flex: none;
+}
+#hud .rp-bar button.rp-speed {
+  background: #fffae6;
+}
+#hud .rp-bar button.rp-speed.rp-fast {
+  background: #fac832;
+}
+#hud .rp-bar .rp-speed-text {
+  min-width: 20px;
+  text-align: left;
+}
+@media (min-width: 900px) and (min-height: 700px) {
+  #hud .rp-badge {
+    height: 38px;
+    font-size: 18px;
+    padding: 0 14px 0 10px;
+  }
+  #hud .rp-bar button.rp-btn {
+    min-width: 96px;
+    min-height: 48px;
+    font-size: 17px;
+  }
+}

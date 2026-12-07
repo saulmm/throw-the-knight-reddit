@@ -88,8 +88,29 @@ function newer(a: LaneClaim, b: LaneClaim): boolean {
   return a.born > b.born;
 }
 
+/**
+ * The tutorial's bomb lesson holds the lane (REVIEW-15 #3: at the first blast "BOOST DAY!", its rule, the x2 and "Bombs
+ * launch you further!" piled up on the knight): while it shows, the big words wait unseen. Only the day's payoff word
+ * and a record ribbon still take the lane; the lesson then gives way to them (tutorial.ts onWord). Set each frame by
+ * tutorial.ts.
+ */
+let lessonHold = false;
+const LESSON_PASSES: ReadonlySet<string> = new Set(['hero', 'record']);
+export function setLessonHold(on: boolean): void {
+  lessonHold = on;
+}
+/** Whether the tutorial's bomb lesson holds the screen now: the other words, the combo count and the ribbons wait. */
+export function lessonHolds(): boolean {
+  return lessonHold;
+}
+
 /** The alpha factor for big word `id` born at `born` (ms, scene time): 1 for the newest, fading for an older one. */
 export function laneAlpha(gs: GameScene, id: string, born: number): number {
+  const a = laneAlphaRaw(gs, id, born);
+  return lessonHold && !LESSON_PASSES.has(id) ? 0 : a;
+}
+
+function laneAlphaRaw(gs: GameScene, id: string, born: number): number {
   const f = gs.game.loop.frame;
   const prev = lane.get(id);
   const claim: LaneClaim = prev !== undefined && prev.born === born ? prev : { born, frame: f, dead: false, rank: TIE_RANK[id] ?? 0 };
@@ -129,7 +150,7 @@ const subDead = new Set<number>();
  * lane. So the lane never shows two words of the same weight.
  */
 export function laneSubAlpha(gs: GameScene, born: number): number {
-  if (subDead.has(born)) return 0;
+  if (subDead.has(born) || lessonHold) return 0;
   const f = gs.game.loop.frame;
   let win: LaneClaim | null = null;
   for (const c of lane.values()) if (!c.dead && f - c.frame <= 1 && (win === null || newer(c, win))) win = c;
@@ -194,13 +215,66 @@ export function laneTop(gs: GameScene, h: number, _w: number, _cx: number): numb
   const s = smallLane(gs);
   const top = s.top + s.h + LANE_GAP_T * T;
   if (!gs.sKnight.visible) return top;
-  const kb = gs.sKnight.getBounds();
+  const kb = riderBox(gs);
   const m = 6 * T;
   const meets = top < kb.bottom + m && top + LANE_BAND_T * T > kb.top - m;
   if (!meets) return top;
-  const below = kb.bottom + m;
+  let below = kb.bottom + m;
+  // Under the tutorial's ring and label too (first1, 1280x800: "LAVA DAY!" dropped under him onto the ringed bomb).
+  for (const k of keepBoxes.values()) {
+    if (k !== null && below < k.b + m && below + h > k.t - m && _cx - _w / 2 < k.r && _cx + _w / 2 > k.l) below = k.b + m;
+  }
   if (below + h <= gs.scale.height * 0.8) return below;
   return Math.max(s.top, kb.top - m - h);
+}
+
+/**
+ * What he rides now, as boxes on screen (device px), set each frame by the rides (dragonRide.ts, creatureRides.ts);
+ * null when that ride is not under him.
+ */
+const mountBoxes = new Map<string, { l: number; t: number; b: number; r: number } | null>();
+export function setMountBox(id: string, box: { l: number; t: number; b: number; r: number } | null): void {
+  mountBoxes.set(id, box);
+}
+
+/** Boxes a big word dropped under the knight must also clear (device px), set each frame: the tutorial's ring and label. */
+const keepBoxes = new Map<string, { l: number; t: number; b: number; r: number } | null>();
+export function setKeepBox(id: string, box: { l: number; t: number; b: number; r: number } | null): void {
+  keepBoxes.set(id, box);
+}
+
+/**
+ * The rider's box (device px): the knight, and on a ride the dragon or the creature under him too (first1: "RED
+ * DRAGON!" and "WORM TUNNEL!" dropped under the knight's own sprite, onto the mount's body and head).
+ */
+function riderBox(gs: GameScene): { top: number; bottom: number } {
+  const kb = gs.sKnight.getBounds();
+  let top = kb.top;
+  let bottom = kb.bottom;
+  if (gs.phase.kind === 'flight') {
+    for (const b of mountBoxes.values()) {
+      if (b === null) continue;
+      top = Math.min(top, b.t);
+      bottom = Math.max(bottom, b.b);
+    }
+  }
+  return { top, bottom };
+}
+
+/**
+ * The bottom (device px) of a small quip over him ("close!", "phew!"), `h` px tall: `want` (over his place in the sim),
+ * never lower than over the drawn rider (first1: on a ride he sits high on the mount and "close!" lay on his helmet);
+ * under the rider when that would reach the readout or the small lane (the zone title, the mission chips).
+ */
+export function quipBottom(gs: GameScene, want: number, h: number, rise = 0): number {
+  const T = gs.hudT();
+  const kb = riderBox(gs);
+  const over = Math.min(want, kb.top - 3 * T);
+  // Clear of the small lane too (first1, 12-17: a fading "close!" sat beside the zone title over a ridden dragon).
+  const s = smallLane(gs);
+  // `rise`: how far the quip drifts up over its life, so the whole drift stays clear of the lane.
+  if (over - h - rise >= s.top + s.h) return over;
+  return kb.bottom + 3 * T + h + rise;
 }
 
 /**

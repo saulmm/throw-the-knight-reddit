@@ -12,7 +12,7 @@ import { fillDisc, lerpColour, MARK, HINT_THROWS, HAND, ARC_DOT_GAP, ART_PPM, PI
 import type { GameScene } from './GameScene';
 import { RUN_METRES } from './comedy';
 import { surpriseHandle } from './surprise';
-import { tutorialAimHand, tutorialFlightHints } from './tutorial';
+import { HOP_SKIM_M, HOP_SKIM_VY, tutorialAimHand, tutorialFlightHints } from './tutorial';
 import { groupInt } from '../../shared/format';
 import { liftOverBoards } from './signs';
 
@@ -81,8 +81,10 @@ export function drawHints(gs: GameScene, runner: ThrowRunner | null): void {
  * - PUSH: falling with charges, before any push this throw: the glove taps PUSH.
  * - Gems: out of pushes with a gem ahead on screen: an arrow bobs over the gem.
  */
-function drawFlightHints(gs: GameScene, g: Phaser.GameObjects.Graphics, runner: ThrowRunner, t: number): 'push' | null {
+function drawFlightHints(gs: GameScene, g: Phaser.GameObjects.Graphics, runner: ThrowRunner, t: number): 'push' | 'hop' | null {
   const s = runner.state;
+  // Carried (a rocket, a cannon or ballista holding him): no BOOST words.
+  if (s.ride > 0 || s.held > 0) return null;
   // Once the ghost arc has shown this throw it stays until the first boost or the ground (first-throw feel pass: it
   // blinked on and off).
   // Not on the dragon (dragonRide.ts): there BOOST is its fire dash, not a hop.
@@ -90,9 +92,11 @@ function drawFlightHints(gs: GameScene, g: Phaser.GameObjects.Graphics, runner: 
   if (ghostFor === runner && !s.grounded && s.charges > 0 && !runner.finalRecord.inputs.some((i) => i.kind === 'flap')) drawGhostBoost(gs, g, runner);
   if (t > 0.6 && !s.grounded) drawGemArrow(gs, g, runner);
   const ins = runner.finalRecord.inputs;
-  // Sliding with charges and no push yet: PUSH hops him on (the sim's ground hop).
-  if (s.grounded && !s.atRest && Math.abs(s.vx) > 1.5 && t > 0.6 && s.charges > 0 && !ins.some((i) => i.kind === 'flap')) return 'push';
-  if (s.grounded || t < 0.6 || s.vy >= 0) return null;
+  // Sliding with charges and no push yet: PUSH hops him on (the sim's ground hop). A low skim over the ground counts as
+  // the ground (REVIEW-15 #4: "Falling? Tap BOOST!" while he ran along it in small hops): the words say hop there.
+  const skim = !s.grounded && s.y - gs.groundH(s.x) < HOP_SKIM_M && s.vy > -HOP_SKIM_VY;
+  if ((s.grounded || skim) && !s.atRest && Math.abs(s.vx) > 1.5 && t > 0.6 && s.charges > 0 && !ins.some((i) => i.kind === 'flap')) return 'hop';
+  if (s.grounded || skim || t < 0.6 || s.vy >= 0) return null;
   if (s.charges > 0 && !ins.some((i) => i.kind === 'flap')) {
     if (ghostFor !== runner) {
       ghostFor = runner;

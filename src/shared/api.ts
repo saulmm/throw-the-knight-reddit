@@ -65,6 +65,14 @@ export type LeaderRow = { rank: number; name: string; distance: number; flier: F
 /** A leaderboard row with the best throw's record, for "watch this throw". */
 export type LeaderRowWithRecord = LeaderRow & { record: ThrowRecord };
 
+/**
+ * A row of the board. `record`: the best throw, absent when the server cannot say how it was scored (no watch then).
+ * `earlier`: the same player's scored throws of that day before the best one, in order. The best throw flew on
+ * throwField(field, earlier.length) with the craters those throws dug, so a replay needs them (see `replaySetup`).
+ * Absent on rows from an older server: then the replay takes the throw as the day's first.
+ */
+export type BoardRow = LeaderRow & { record?: ThrowRecord; earlier?: ThrowRecord[] };
+
 export type MissionsView = { missions: MissionProgress[]; crown: boolean };
 
 /** GET /api/init */
@@ -138,9 +146,9 @@ export type ThrowResponse = {
 export type LeaderboardResponse = {
   day: string;
   players: number;
-  rows: LeaderRowWithRecord[];
+  rows: BoardRow[];
   /** The caller's row, also when outside the top 50. */
-  me?: LeaderRowWithRecord;
+  me?: BoardRow;
   /** The day's frozen player objects: replay the rows on fieldForDay(day, placements). */
   placements?: PublicPlacement[];
 };
@@ -351,6 +359,15 @@ export function checkThrow(earlier: readonly ThrowRecord[], record: ThrowRecord,
   const v = verifyThrow([...earlier, record], field);
   if (!v.ok) return { ok: false, code: 'invalid_throw', reason: v.reason };
   return { ok: true, summary: summarizeThrow(record, v.result, band !== undefined ? band : perfectAngleBand(throwField(field, earlier.length), record.flier)), result: v.result };
+}
+
+/**
+ * The records before `best` in a player's scored throws of a day, in order; null when `best` is not among them.
+ * A board row's `earlier`.
+ */
+export function earlierThan(throws: readonly ThrowRecord[], best: ThrowRecord): ThrowRecord[] | null {
+  const i = throws.findIndex((t) => sameRecord(t, best));
+  return i < 0 ? null : throws.slice(0, i);
 }
 
 /** A practice throw: replayed after the day's scored throws (their craters), at any count. `band`: as checkThrow's. */

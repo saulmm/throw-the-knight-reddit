@@ -15,7 +15,7 @@ import type { GameScene } from './GameScene';
 import { drawGauge, drawAngleDial, drawHints } from './stage';
 import { bombRects, type ScreenBox } from './flight';
 import { ribbonShowing } from './celebrate';
-import { laneAlpha, laneBusy, laneDepth, laneTop, recordHolds, smallLane, stackClaimObject, stackLastFrame } from './hudStack';
+import { laneAlpha, laneBusy, laneDepth, laneTop, lessonHolds, quipBottom, recordHolds, smallLane, stackClaimObject, stackLastFrame } from './hudStack';
 import { drawBestChase } from './bestChase';
 import { haloRadius, MYTHIC_FROM, mythicWordBox } from './mythic';
 import { group1, groupInt } from '../../shared/format';
@@ -153,7 +153,8 @@ export function drawCombo(gs: GameScene, runner: ThrowRunner | null): void {
     // Review 5: one combo word at a time. While this step's word shows, it carries the step and the number waits.
     const wordAge = (gs.time.now - gs.comboWordAt) / 1000;
     const wordOn = gs.comboWordCombo === combo && wordAge < (COMBO_BIG.includes(combo) || combo >= MYTHIC_FROM ? 1.3 : 0.9);
-    if (combo >= 2 && !wordOn) {
+    // Under the tutorial's bomb lesson the count waits too (REVIEW-15 #3): one text at a time on the knight.
+    if (combo >= 2 && !wordOn && !lessonHolds()) {
       const age = (gs.time.now - gs.comboPopAt) / 1000;
       // Each step is bigger and hotter than the last; a big rung pops harder.
       const kick = COMBO_BIG.includes(combo) ? 0.3 : 0.14;
@@ -480,8 +481,11 @@ export function updateMeter(gs: GameScene, runner: ThrowRunner | null): void {
   gs.hud.boostWarm(p.kind === 'flight' && gs.demo === null ? Math.min(1, p.t / BOOST_LIVE, rearm) : 1);
   const s = runner?.state;
   const cr = p.kind === 'flight' && s !== undefined && s.cride.left > 0 && s.cride.kind !== null ? s.cride : null;
-  if (cr !== null && cr.kind !== null) gs.hud.dragonMode(cr.acts < CRIDES.kinds[cr.kind].acts ? 'dash' : 'used', RIDE_WORD[cr.kind]);
-  else gs.hud.dragonMode(p.kind === 'flight' && s !== undefined && s.mount > 0 ? (s.dashUsed ? 'used' : 'dash') : null);
+  // The dragon first, as in the sim's input order (sim.ts: on the dragon BOOST is its fire dash, even on a creature
+  // ride; from RIDE_SINCE the two never run together, but a replay of an older day can still have both).
+  if (p.kind === 'flight' && s !== undefined && s.mount > 0) gs.hud.dragonMode(s.dashUsed ? 'used' : 'dash');
+  else if (cr !== null && cr.kind !== null) gs.hud.dragonMode(cr.acts < CRIDES.kinds[cr.kind].acts ? 'dash' : 'used', RIDE_WORD[cr.kind]);
+  else gs.hud.dragonMode(null);
 }
 
 
@@ -847,7 +851,8 @@ export function drawCharges(gs: GameScene, g: Phaser.GameObjects.Graphics, runne
     gs.starsShown = total;
     gs.starsChangedAt = gs.time.now;
   }
-  if (total > 0 && gs.time.now - gs.starsChangedAt < 2000) {
+  // Not in watch mode: the count is the watcher's own day, and the REPLAY badge has this corner (replayUi.ts).
+  if (total > 0 && gs.time.now - gs.starsChangedAt < 2000 && gs.watch === null) {
     // At the far left edge, never on the readout (digits audit, 2026-11-26): a 4-5 digit readout reaches far left, so
     // the count sits beside the star while it fits before the readout's first digit, else under the star, smaller
     // if it must be. It never drops below the readout's bottom: the zone title is under it.
@@ -899,7 +904,8 @@ export function drawThrows(gs: GameScene, g: Phaser.GameObjects.Graphics): void 
   const chip = gs.phase.kind === 'flight' && gs.hud.toastShowing();
   helmetRowA += ((chip ? 0 : 1) - helmetRowA) * Math.min(1, (gs.game.loop.delta / 1000) * 12);
   if (Math.abs(helmetRowA - (chip ? 0 : 1)) < 0.02) helmetRowA = chip ? 0 : 1;
-  const rowA = helmetRowA;
+  // Watch mode: the row is the watcher's own day; the REPLAY badge takes its place (replayUi.ts).
+  const rowA = gs.watch !== null ? 0 : helmetRowA;
   for (let i = 0; i < THROWS_PER_DAY; i++) {
     let img = gs.helmets[i];
     if (img === undefined) {
@@ -969,7 +975,8 @@ export function drawUi(gs: GameScene, runner: ThrowRunner | null, W: number, H: 
   // "phew!" pops small over him when he just makes it to the bomb; "close!" when he just missed one (the later wins).
   const word = gs.closeAt > gs.phewAt ? 'close!' : 'phew!';
   const pa = (gs.time.now - Math.max(gs.phewAt, gs.closeAt)) / 1000;
-  if (pa < 0.9 && runner !== null) {
+  // Not under the tutorial's bomb lesson (REVIEW-15 #3): one text at a time on the knight.
+  if (pa < 0.9 && runner !== null && !lessonHolds()) {
     const pos = runner.position();
     const T = gs.hudT();
     if (gs.phewText.text !== word) gs.phewText.setText(word);
@@ -977,7 +984,7 @@ export function drawUi(gs: GameScene, runner: ThrowRunner | null, W: number, H: 
       .setVisible(true)
       .setAlpha(pa > 0.6 ? 1 - (pa - 0.6) / 0.3 : 1)
       .setScale((((word === 'close!' ? 13 : 8) * T) / Math.max(1, gs.phewText.height)) * (1 + 0.2 * Math.sin(Math.min(1, pa / 0.2) * Math.PI)))
-      .setPosition(gs.camera.sx(pos.x), gs.camera.sy(pos.y) - 30 * T - pa * 16 * T);
+      .setPosition(gs.camera.sx(pos.x), quipBottom(gs, gs.camera.sy(pos.y) - 30 * T, gs.phewText.displayHeight, 0.9 * 16 * T) - pa * 16 * T);
   } else gs.phewText.setVisible(false);
   drawGauge(gs);
   drawAngleDial(gs);
@@ -1039,7 +1046,8 @@ export function drawUi(gs: GameScene, runner: ThrowRunner | null, W: number, H: 
     // Practice (user: "make the last record more visible"): today's best to beat, all throw long, and the gap to it
     // counting down, then "+12 m NEW!" once past it.
     const dayBest = gs.distances.length > 0 ? Math.max(...gs.distances) : 0;
-    const practiceBest = gs.practice && dayBest > 0;
+    // Not in watch mode: the watcher's own best is not what the watched throw plays against.
+    const practiceBest = gs.practice && dayBest > 0 && gs.watch === null;
     if (practiceBest) {
       const diff = dist - dayBest;
       const gap = (m: number): string => (m < 10 ? `${m.toFixed(1)} m` : metresText(m));

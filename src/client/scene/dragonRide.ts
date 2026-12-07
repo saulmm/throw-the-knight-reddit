@@ -19,6 +19,7 @@ import { createState, step } from '../../shared/sim/sim';
 import { UPSCALE } from '../gba/art';
 import { fillDisc, MARK } from './shared';
 import { bandTop, rightSlot, setDragonKeep, skyReachable, SkyFade, topDodgeX } from './sky';
+import { setMountBox } from './hudStack';
 import type { ThrowRunner } from './runner';
 import type { GameScene } from './GameScene';
 import { groupInt } from '../../shared/format';
@@ -338,6 +339,8 @@ export function drawDragon(gs: GameScene, runner: ThrowRunner | null): void {
   pickSheets(gs);
   // Last frame's box, for the right-edge cards drawn after this (one frame behind, too small to see).
   setDragonKeep(dragonBox(gs));
+  // The dragon under him (last frame), for the big words (hudStack.ts laneTop).
+  setMountBox('dragon', runner !== null && gs.phase.kind === 'flight' && runner.state.mount > 0 ? dragonBox(gs) : null);
   sync(runner);
   clockNow = clock(gs);
   const im = sprites(gs);

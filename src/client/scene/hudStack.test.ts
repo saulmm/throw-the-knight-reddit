@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { GameScene } from './GameScene';
-import { laneAlpha, laneSubAlpha, recordHolds, slotAlpha } from './hudStack';
+import { laneAlpha, laneSubAlpha, laneTop, recordHolds, setKeepBox, slotAlpha } from './hudStack';
 
 let next = 1000;
 
@@ -137,5 +137,29 @@ describe('ending label slot (REVIEW-13 #4)', () => {
     expect(slotAlpha(gs, 'trait', t0 + 16)).toBe(1);
     step(16);
     expect(slotAlpha(gs, 'goal', t0)).toBeLessThan(1);
+  });
+});
+
+describe('a big word dropped under the knight (laneTop)', () => {
+  /** 1280x800, HUD texel 2 px, the knight in the lane band at 220-280 px. */
+  const scene = (): GameScene =>
+    ({
+      hudT: () => 2,
+      scale: { width: 1280, height: 800 },
+      hudLines: 150,
+      sKnight: { visible: true, getBounds: () => ({ top: 220, bottom: 280 }) },
+      phase: { kind: 'flight' },
+    }) as unknown as GameScene;
+
+  it('also clears the tutorial ring and label (first1: "LAVA DAY!" on the ringed bomb, 1280x800)', () => {
+    const gs = scene();
+    const free = laneTop(gs, 90, 300, 640);
+    expect(free).toBeGreaterThanOrEqual(280);
+    setKeepBox('tutorial', { l: 450, t: 310, b: 490, r: 650 });
+    expect(laneTop(gs, 90, 300, 640)).toBeGreaterThanOrEqual(490);
+    // A word clear of the box sideways keeps its place under the knight.
+    expect(laneTop(gs, 90, 200, 1000)).toBe(free);
+    setKeepBox('tutorial', null);
+    expect(laneTop(gs, 90, 300, 640)).toBe(free);
   });
 });

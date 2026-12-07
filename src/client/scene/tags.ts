@@ -2,6 +2,7 @@ import * as Phaser from 'phaser';
 import { OBJECTS } from '../../shared/sim/tuning';
 import type { GameScene } from './GameScene';
 import { visibleSigns } from './signs';
+import { stackLastFrame } from './hudStack';
 import { isCrewName } from '../../shared/placements';
 
 /**
@@ -40,13 +41,18 @@ export const tagText = (name: string): string => (name === ANON || isCrewName(na
 /** DEV ?placed=nameless (clean videos): the sample bombs stay, their name tags do not show. */
 const NAMELESS = import.meta.env.DEV && new URLSearchParams(window.location.search).get('placed') === 'nameless';
 
+/** How long a tag takes to step out under a big word, or back (ms); per object, how far it is shown (1) or out (0). */
+const TAG_VEIL_MS = 150;
+const veils = new Map<number, number>();
+let veilAt = 0;
+
 export function drawTags(gs: GameScene, shake: { x: number; y: number }): void {
   const list = texts(gs);
   const c = gs.camera;
   const T = gs.worldT();
   const z = c.scale / gs.zoomOneScale();
   const alpha = 0.9 * Math.max(0, Math.min(1, (z - 0.5) / 0.2));
-  const items: { x: number; y: number; text: string }[] = [];
+  const items: { x: number; y: number; text: string; id: number }[] = [];
   if (alpha > 0 && gs.phase.kind !== 'result') {
     const [left, right] = c.visibleX();
     const runner = gs.phase.kind === 'flight' || gs.phase.kind === 'landed' ? gs.phase.runner : null;
@@ -57,11 +63,16 @@ export function drawTags(gs: GameScene, shake: { x: number; y: number }): void {
       if (name === undefined || NAMELESS) return;
       const spec = OBJECTS[o.kind];
       const top = o.y + (spec.shape === 'circle' ? spec.r : spec.hh);
-      items.push({ x: c.sx(o.x) + shake.x, y: c.sy(top) + shake.y - 5 * T, text: tagText(name) });
+      items.push({ x: c.sx(o.x) + shake.x, y: c.sy(top) + shake.y - 5 * T, text: tagText(name), id: i });
     });
   }
   items.sort((a, b) => a.x - b.x);
   const placed: { l: number; r: number; y: number }[] = [];
+  const words = stackLastFrame(gs);
+  const now = gs.time.now;
+  const step = Math.min(1, Math.max(0, now - veilAt) / TAG_VEIL_MS);
+  veilAt = now;
+  const seen = new Set<number>();
   let n = 0;
   for (const it of items) {
     const t = list[n];
@@ -76,10 +87,20 @@ export function drawTags(gs: GameScene, shake: { x: number; y: number }): void {
     for (const s of gs.signRects) if (it.x - w / 2 < s.r && it.x + w / 2 > s.l && y - h < s.b && y > s.t) y = s.t - T;
     for (const p of placed) if (it.x - w / 2 < p.r && it.x + w / 2 > p.l && Math.abs(y - p.y) < h) y = p.y - h;
     placed.push({ l: it.x - w / 2, r: it.x + w / 2, y });
-    t.setScale(k).setPosition(Math.round(it.x), Math.round(y)).setAlpha(alpha).setVisible(true);
+    // Under a big word in the top band (a ribbon, FULL POWER!, a hero word) the tag steps out, eased, as the name signs
+    // do (first1: "Catapult crew" read through "FULL POWER!").
+    const l = it.x - w / 2;
+    const r = it.x + w / 2;
+    const under = words.some((b) => b.r > l && b.l < r && b.b > y - h && b.t < y);
+    const v0 = veils.get(it.id) ?? 1;
+    const v = under ? Math.max(0, v0 - step) : Math.min(1, v0 + step);
+    veils.set(it.id, v);
+    seen.add(it.id);
+    t.setScale(k).setPosition(Math.round(it.x), Math.round(y)).setAlpha(alpha * v).setVisible(v > 0);
     n++;
   }
   for (; n < list.length; n++) list[n]?.setVisible(false);
+  for (const id of veils.keys()) if (!seen.has(id)) veils.delete(id);
 }
 
 /** The tags and name signs inside the screen now (DEV checks). */

@@ -1,7 +1,7 @@
 import * as Phaser from 'phaser';
 import { claimKey } from './keyClaims';
 import { getWebViewMode } from '@devvit/web/client';
-import type { GameApi, LeaderRow } from '../../shared/api';
+import type { BoardRow, GameApi } from '../../shared/api';
 import { countStreak, dateLabel } from '../../shared/days';
 import type { FlierId, ThrowRecord } from '../../shared/sim/types';
 import { createLocalApi } from '../api/local';
@@ -13,10 +13,10 @@ import { pixelIcon } from './hud';
 import { HANGER, openWardrobe } from './wardrobeEntry';
 import { WARDROBE_ON } from '../../shared/wardrobe';
 import { perfectAngleBand } from './arc';
-import { DayStore } from '../dayStore';
+import { DayStore, replaySetup } from '../dayStore';
 import { boardLinks, hideResultCard, joinLink, showResultCard } from './result';
 import { dayNo, gameSession } from './net';
-import { drawDigits, uiIcon } from './uiArt';
+import { drawDigits, drawTightInk, uiIcon } from './uiArt';
 import type { HowTo } from './startHowTo';
 import { howToModule } from './lazyModules';
 import { everyDaySection, todayCard } from './todayCard';
@@ -154,6 +154,19 @@ function digits(text: string, scale: number, cls = '', colours: readonly string[
   return cv;
 }
 
+/**
+ * A board number in tight solid ink (uiArt.ts drawTightInk): its digits 7/6 of the row's art `scale` (7 device px per
+ * art px at 3x, 16 CSS px tall), the unit at 5/6, so "1,098.2m" is about as wide as the outlined digits it replaced
+ * and the names keep their room (REVIEW-15 #10).
+ */
+const BOARD_DIGIT_K = 7 / 6;
+const BOARD_UNIT_K = 5 / 6;
+function boardNumber(text: string, scale: number, cls: string, unit = ''): HTMLCanvasElement {
+  const cv = el('canvas', `st-art st-digits ${cls}`);
+  drawTightInk(cv, text, scale * BOARD_DIGIT_K, unit, scale * BOARD_UNIT_K);
+  return cv;
+}
+
 /** A pixel button: `kind` picks the 9-slice. Clicks never reach the scene. */
 function button(cls: string, onTap: () => void, ...kids: (Node | string)[]): HTMLButtonElement {
   const b = el('button', `st-btn ${cls}`, ...kids);
@@ -186,7 +199,7 @@ function localStreak(): number {
 
 // ------------------------------------------------------------ the leaderboard data
 /** A row, with its throw's record when the API sent one (for Watch). */
-export type BoardRow = LeaderRow & { record?: ThrowRecord };
+export type { BoardRow };
 export type Board = { rows: BoardRow[]; me: BoardRow | null; players: number };
 
 /**
@@ -242,7 +255,7 @@ export async function loadBoard(gs: GameScene): Promise<Board> {
   if (me === null && best !== null && gs.demo === null) {
     const d = best.result.distance;
     const rank = 1 + rows.filter((r) => r.distance > d).length;
-    me = { rank, name: 'you', distance: d, flier: best.record.flier, record: best.record };
+    me = { rank, name: 'you', distance: d, flier: best.record.flier, record: best.record, earlier: gs.day.scored.slice(0, best.index).map((t) => t.record) };
     if (mode === 'sample') me = { ...me, rank: 23 };
     if (rows.length < 10 && rank <= 10 && !rows.some((r) => r.name === 'you')) {
       rows = [...rows.slice(0, rank - 1), me, ...rows.slice(rank - 1).map((r) => ({ ...r, rank: r.rank + 1 }))].slice(0, 10);
@@ -642,9 +655,11 @@ class StartUi {
 
   private row(r: BoardRow, mine: boolean): HTMLDivElement {
     const k = this.boardScale();
-    const place = r.rank <= 3 ? startIcon('medal', k, r.rank - 1, 'st-medal') : digits(`${r.rank}`, k, 'st-rank');
+    // The rank and the distance in solid ink (REVIEW-15 #10: navy outlined digits on the grey rows smudged at phone size):
+    // one dark fill, as the end card's numerals, packed tight so they can be larger in the same width.
+    const place = r.rank <= 3 ? startIcon('medal', k, r.rank - 1, 'st-medal') : boardNumber(`${r.rank}`, k, 'st-rank');
     const name = r.name === 'you' ? 'You' : `u/${r.name}`;
-    const kids: (Node | string)[] = [el('div', 'st-place', place), this.avatar(r), el('span', 'st-name', mine && r.name !== 'you' ? `${name} (you)` : name), digits(`${metres(r.distance)}m`, k, 'st-dist')];
+    const kids: (Node | string)[] = [el('div', 'st-place', place), this.avatar(r), el('span', 'st-name', mine && r.name !== 'you' ? `${name} (you)` : name), boardNumber(metres(r.distance), k, 'st-dist', 'm')];
     const row = el('div', mine ? 'st-lrow st-mine' : 'st-lrow', ...kids);
     if (r.rank <= 3) row.classList.add(`st-top${r.rank}`);
     // Watch: only for rows that carry a real record of this day.
@@ -685,10 +700,12 @@ class StartUi {
   }
 
   /**
-   * Watch: the demo runner plays the row's throw in this scene, on today's
-   * field without the player's craters (a leaderboard record is replayed
-   * alone). The watch card's Back restores the player's day and returns to
-   * where the sheet opened: the start screen or the result card.
+   * Watch: the demo runner plays the row's throw in this scene as the server
+   * scored it: on that throw's own field (throwField by its index in its
+   * player's day) over the craters of that player's earlier throws
+   * (BoardRow.earlier), never the watcher's. The watch card's Back restores
+   * the player's day and returns to where the sheet opened: the start screen
+   * or the result card.
    */
   private watch(r: BoardRow, rec: ThrowRecord): void {
     const gs = this.gs;
@@ -698,25 +715,34 @@ class StartUi {
     if (fromStart) this.dismiss();
     else hideResultCard();
     // The watched throw never touches the player's day: a throwaway store, and practice so nothing is scored or sent.
-    const saved = { flier: gs.flier, craters: gs.dayCraters, seen: gs.throwsSeen, day: gs.day, practice: gs.practice };
-    gs.day = new DayStore(gs.field, false, (field, f) => perfectAngleBand(field, f));
+    const saved = { flier: gs.flier, craters: gs.dayCraters, seen: gs.throwsSeen, day: gs.day, practice: gs.practice, index: gs.watchIndex, streak: { ...gs.pStreak }, announced: new Set(gs.announced) };
+    // The store stays empty (no ghost, no flags of the watched player's other throws); their effect on the best throw
+    // is its index and craters.
+    const setup = replaySetup(gs.baseField, r.earlier ?? []);
+    gs.day = new DayStore(gs.baseField, false, (field, f) => perfectAngleBand(field, f));
+    gs.watchIndex = setup.index;
     gs.held = false;
     for (const h of gs.helmets) h.setVisible(true);
     gs.demo = { record: rec };
     gs.flier = rec.flier;
-    gs.dayCraters = [];
+    gs.dayCraters = setup.craters;
     gs.watch = {
       name: r.name === 'you' ? (gs.net.start?.init.user.name ?? 'you') : r.name,
       distance: r.distance,
       todayUrl: null,
+      own: r.name === 'you' || (gs.net.start?.init.user.name !== undefined && r.name === gs.net.start.init.user.name),
       back: () => {
         gs.demo = null;
         gs.watch = null;
+        gs.watchIndex = saved.index;
         gs.flier = saved.flier;
         gs.dayCraters = saved.craters;
         gs.throwsSeen = saved.seen;
         gs.day = saved.day;
         gs.practice = saved.practice;
+        // The watched throw's stop counted as a practice throw and announced its zones: neither is the player's.
+        Object.assign(gs.pStreak, saved.streak);
+        gs.announced = saved.announced;
         storeCount('moe:throws', saved.seen);
         gs.findBand();
         if (fromStart || gs.distances.length < THROWS_PER_DAY) {

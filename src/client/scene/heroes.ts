@@ -290,6 +290,28 @@ function hash2(a: number, b: number): number {
 }
 
 /** The hero things in view and the hero word. */
+/**
+ * The day's hero things not yet used, as boxes on screen (device px): a thing in the air its circle, a column from its
+ * foot to its top. The tutorial's label keeps off them (first1: "Hit things to fly further!" lay over the Cannon tower).
+ */
+export function heroScreenBoxes(gs: GameScene, runner: ThrowRunner | null): { l: number; r: number; t: number; b: number }[] {
+  const hs = heroShape(gs.field.twist);
+  const heroes = gs.field.heroes ?? [];
+  if (hs === null || heroes.length === 0) return [];
+  const c = gs.camera;
+  const k = ART_PX_PER_M * gs.worldT();
+  const [left, right] = c.visibleX();
+  const out: { l: number; r: number; t: number; b: number }[] = [];
+  heroes.forEach((h, i) => {
+    if (h.x < left - 12 || h.x > right + 12 || runner?.state.heroUsed[i] === true) return;
+    const sx = c.sx(h.x);
+    const sy = c.sy(h.y);
+    if (hs.shape === 'circle') out.push({ l: sx - hs.r * k, r: sx + hs.r * k, t: sy - hs.r * k, b: sy + hs.r * k });
+    else out.push({ l: sx - hs.hw * k, r: sx + hs.hw * k, t: sy - hs.top * k, b: sy });
+  });
+  return out;
+}
+
 export function drawHeroes(gs: GameScene, runner: ThrowRunner | null): void {
   const st = STATE.get(gs);
   if (st === undefined) return;

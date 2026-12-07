@@ -204,7 +204,7 @@ export function drawObject(gs: GameScene, o: FieldObject, index: number, runner:
     const top = bottom - sz.h * scale * UPSCALE;
     const bk = gs.art.frame('balloon', 'idle', gs.time.now / (1000 / 60) + index * 13);
     const by = top - 6 * T;
-    bal.setVisible(!consumed).setTexture(gs.art.texture('balloon'), bk).setScale(scale).setPosition(x + rock, by);
+    bal.setVisible(!consumed).setAlpha(1).setTexture(gs.art.texture('balloon'), bk).setScale(scale).setPosition(x + rock, by);
     if (!consumed) g.lineStyle(Math.max(1, 0.6 * T), 0x363247, 1).lineBetween(x + rock, by, x + rock, top);
   }
 }

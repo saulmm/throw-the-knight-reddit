@@ -1,4 +1,4 @@
-import { boostWords } from './tutorial';
+import { boostWords, hopWords } from './tutorial';
 import { twistChip, twistIcon, twistName, twistRule } from '../twistArt';
 import { noKeyboardFocus } from './noFocus';
 import type { TwistId } from '../../shared/sim/twist';
@@ -660,6 +660,21 @@ export class Hud {
     s.textContent = text;
     t.append(s);
     this.toasts.append(t);
+    // A flier's turn at the aim sits just over the fliers' row it names, clear of the aim arc (first1: "Try the monk
+    // this throw!" lay across the dotted arc at 390x664 and 1280x800). One layout read per toast.
+    if (flier !== undefined && !this.toasts.classList.contains('edge') && !this.fliers.hidden) {
+      // Fixed to the view: the chips' column moves at the aim (aimToastTop). The fliers' row may still slide in (a
+      // transform), so its layout place (offsetTop, untransformed) is used, not its box now.
+      const par = this.fliers.offsetParent;
+      if (par !== null && this.fliers.offsetHeight > 0) {
+        const pr = par.getBoundingClientRect();
+        const w = t.offsetWidth;
+        const h = t.offsetHeight;
+        t.style.position = 'fixed';
+        t.style.left = `${Math.round(Math.max(8, Math.min(window.innerWidth - w - 8, pr.left + this.fliers.offsetLeft)))}px`;
+        t.style.top = `${Math.round(pr.top + this.fliers.offsetTop - h - 10)}px`;
+      }
+    }
     setTimeout(() => t.remove(), life);
   }
 
@@ -800,7 +815,7 @@ export class Hud {
     return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
   }
 
-  private hinted: 'push' | null = null;
+  private hinted: 'push' | 'hop' | null = null;
   private hanger!: HTMLButtonElement;
   private readonly hangerBadge = document.createElement('span');
 
@@ -875,13 +890,14 @@ export class Hud {
     this.hinted = 'refresh' as unknown as 'push';
     this.hint(this.lastHint);
   }
-  private lastHint: 'push' | null = null;
+  private lastHint: 'push' | 'hop' | null = null;
 
-  hint(which: 'push' | null): void {
+  /** 'push': falling, "Falling? Tap BOOST!"; 'hop': on or just over the ground, "Tap: hop!" (REVIEW-15 #4); null: none. */
+  hint(which: 'push' | 'hop' | null): void {
     this.lastHint = which;
     if (which === this.hinted) return;
     this.hinted = which;
-    this.meter.classList.toggle('hint-tap', which === 'push');
+    this.meter.classList.toggle('hint-tap', which !== null);
     // Player feedback (2026-11-16): new players did not see that they could boost; the ring alone was not enough.
     let label = this.meter.querySelector<HTMLElement>('.boost-label');
     if (label === null) {
@@ -890,8 +906,8 @@ export class Hud {
       label.textContent = boostWords(this.keys);
       this.meter.append(label);
     }
-    label.textContent = this.labelText ?? boostWords(this.keys);
-    label.hidden = which !== 'push' && this.labelText === null;
+    label.textContent = this.labelText ?? (which === 'hop' ? hopWords(this.keys) : boostWords(this.keys));
+    label.hidden = which === null && this.labelText === null;
     if (this.labelSize === null && !label.hidden) this.labelFresh = true;
     this.labelSize = label.hidden ? null : { w: label.offsetWidth, h: label.offsetHeight };
     if (label.hidden) this.liftBoostLabel(0);

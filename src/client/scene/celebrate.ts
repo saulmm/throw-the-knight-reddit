@@ -15,7 +15,7 @@ import { themeBanner } from './heroes';
 import { readRecord } from '../dayStore';
 import { Mythic, MYTHIC_FROM } from './mythic';
 import { fewer, quality } from '../quality';
-import { gaugeFit, laneAlpha, laneDepth, laneTop, stackClaim } from './hudStack';
+import { gaugeFit, laneAlpha, laneDepth, laneTop, lessonHolds, stackClaim } from './hudStack';
 import { group1 } from '../../shared/format';
 
 /**
@@ -97,6 +97,8 @@ type Banner = {
   stroke: string;
   /** A record ribbon (NEW BEST!, NEW RECORD!, BEYOND!): it holds the big-word lane to its end (hudStack.ts, REVIEW-14 #3). */
   record: boolean;
+  /** The theme's ribbon: under the tutorial's bomb lesson it waits and shows after it (REVIEW-15 #3). */
+  waits: boolean;
 };
 
 /** Ramp colours from art/gba/style.ts, by name. */
@@ -187,7 +189,8 @@ export class Celebrate {
       // A red dragon of Red Dragon Day says its own word (heroes.ts: RED DRAGON!), so no second ribbon over it.
       if (e.type === 'dragonBoard' && !(gs.runner()?.state.events.some((h) => h.type === 'hero' && h.tick === e.tick) ?? false)) this.banner(gs.field.twist === 'redDragon' ? 'FIRE RIDE!' : 'DRAGON RIDE!', 'gold', { life: 1.8, urgent: true, scale: 1.4, y: 0.32 });
       // The special bombs' own blast looks are specialFx.ts's.
-      if (e.type === 'towerRing') {
+      // Not under the tutorial's bomb lesson: its own ring is the one ring then (REVIEW-15 #3).
+      if (e.type === 'towerRing' && !lessonHolds()) {
         // The tower's ring rolls out over the bombs it sets off.
         for (let i = 0; i < 3; i++) this.ring(e.x, e.y, 2 + i * 2, 14 + i * 8, 0.6 + i * 0.15, C.goldDark, C.goldLight);
       }
@@ -198,7 +201,7 @@ export class Celebrate {
       const th = themeBanner(gs, e);
       if (th !== null) {
         const show = (): void => {
-          if (gs.phase.kind === 'flight') this.banner(th.word, 'gold', { sub: th.sub, life: 1.9, scale: 1.2, y: 0.32 });
+          if (gs.phase.kind === 'flight') this.banner(th.word, 'gold', { sub: th.sub, life: 1.9, scale: 1.2, y: 0.32, waits: true });
         };
         if (th.delay > 0) gs.time.delayedCall(th.delay, show);
         else show();
@@ -335,10 +338,13 @@ export class Celebrate {
    * show one at a time; `urgent` sends the one showing out at once. The
    * full-width combo bands have their own lane behind the scene's combo word.
    */
-  private banner(word: string, look: string, opts: { sub?: string; full?: boolean; life?: number; urgent?: boolean; fill?: string; scale?: number; y?: number; record?: boolean } = {}): void {
+  private banner(word: string, look: string, opts: { sub?: string; full?: boolean; life?: number; urgent?: boolean; fill?: string; scale?: number; y?: number; record?: boolean; waits?: boolean } = {}): void {
     if (!this.uiReady()) return;
     const full = opts.full === true;
     const record = opts.record === true;
+    // The tutorial's bomb lesson owns the moment (REVIEW-15 #3): an urgent name (a set piece, a ride) that comes during
+    // it is not shown at all, since it would be late after the lesson. The theme's ribbon waits in the queue instead.
+    if (opts.urgent === true && !record && lessonHolds()) return;
     const lane = this.banners.filter((b) => b.full === full);
     // The record celebration wins (REVIEW-14 #3): an urgent word never cuts a record ribbon short; it waits its turn.
     // A record ribbon sends every other ribbon out and goes first in the queue.
@@ -348,7 +354,7 @@ export class Celebrate {
     const fill = opts.fill ?? '#fff58c';
     const text = this.bannerText(word, fill, false);
     const sub = this.bannerText(opts.sub ?? '', '#fffae6', true);
-    const b: Banner = { ribbon, text, sub, age: 0, life: opts.life ?? 1.5, look, word, subText: opts.sub ?? '', y: opts.y ?? (full ? 0.46 : 0.4), at: -1, cx: -1, born: -1, t: opts.scale ?? 1, full, shine: !full, fill, stroke: '#1b192e', record };
+    const b: Banner = { ribbon, text, sub, age: 0, life: opts.life ?? 1.5, look, word, subText: opts.sub ?? '', y: opts.y ?? (full ? 0.46 : 0.4), at: -1, cx: -1, born: -1, t: opts.scale ?? 1, full, shine: !full, fill, stroke: '#1b192e', record, waits: opts.waits === true };
     this.banners.push(b);
     // A record ribbon goes ahead of the words still waiting (never shown), behind the ones folding out now: those finish
     // their short fold first, or they would hold still on screen behind it.
@@ -430,8 +436,19 @@ export class Celebrate {
       const first = this.banners.find((b) => b.full === full);
       if (first !== undefined) active.add(first);
     }
+    const hold = lessonHolds();
     this.banners = this.banners.filter((b) => {
       if (!active.has(b)) return true;
+      // Under the tutorial's bomb lesson the theme's ribbon waits unseen (REVIEW-15 #3): one already open starts again
+      // from its unfurl once the lesson ends. Any other ribbon runs on hidden (the lane hides it): it would come late.
+      if (hold && b.waits && b.age < b.life - BANNER_OUT) {
+        b.born = -1;
+        b.age = 0;
+        for (const r of b.ribbon) r.setVisible(false);
+        b.text.setVisible(false);
+        b.sub.setVisible(false);
+        return true;
+      }
       b.age += dt;
       if (b.age >= b.life) {
         for (const r of b.ribbon) r.destroy();
@@ -526,13 +543,15 @@ export class Celebrate {
         b.text.setFill(grad);
       } else if (b.shine && sh >= 1.2 && b.text.style.color !== b.fill) b.text.setFill(b.fill);
       // The sub-line under the ribbon; it gives way to the scene's combo word, which uses the band below.
+      // An older ribbon's sub-line goes at once when a newer word takes the lane (first1: "A cannon in every zone" read
+      // as a pale line between CANNON! and its hint while the ribbon folded away).
       if (b.subText !== '') {
         // The sub-line is wider than the ribbon: it narrows to clear the altitude gauge (judge1: "Low gravity: slow,
         // high arcs" over the gauge's top).
         const ss = (8 * T) / Math.max(1, b.sub.height - 8);
         const sy = y + 9 * T;
         const k = gaugeFit(gs, b.sub, sy - 5 * T, sy + 5 * T, b.sub.width * ss);
-        b.sub.setVisible(b.record || !(gs.comboWord.visible && gs.comboWord.alpha > 0.05)).setScale(ss * k).setPosition(cx, sy).setAlpha(ta);
+        b.sub.setVisible(b.record || !(gs.comboWord.visible && gs.comboWord.alpha > 0.05)).setScale(ss * k).setPosition(cx, sy).setAlpha(lane < 1 ? 0 : ta);
       }
       return true;
     });
@@ -734,6 +753,8 @@ export class Celebrate {
     const n = Math.min(combo, 14);
     // From x10 the mythic beat (mythic.ts) leads: fewer coins and confetti, no firework; the rest show at half (dim).
     const top = combo >= MYTHIC_FROM;
+    // Under the tutorial's bomb lesson its own ring is the one ring on him (REVIEW-15 #3).
+    if (lessonHolds()) return;
     this.ring(k.x, k.y, 1.5, 3 + n * 0.9, 0.32 + n * 0.025, rung.ring, rung.light, true);
     if (combo >= 5) this.ring(k.x, k.y, 1, 2 + n * 0.6, 0.28 + n * 0.02, rung.light, C.white, true);
     // Sparks carry most of his speed, so they burst around him instead of being left behind.

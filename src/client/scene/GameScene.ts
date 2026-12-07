@@ -56,12 +56,12 @@ import { drawSurprise } from './surprise';
 import { drawBombLaugh, laughingBomb } from './bombLaugh';
 import { drawCreatureRide, drawRideSplashes, rideEvent } from './creatureRides'; // "BOOST to grow the combo!" when a passive combo stalls at the cap
 import { drawRuler, drawSlicks, gateLifts } from './flags';
-import { tabBoxes } from './signs';
+import { clearOwnSign, tabBoxes } from './signs';
 import { drawLava, drawLavaKnight, installLava } from './lava';
 import { drawVents, forceVentBlow, installVents } from './vents';
 import { drawHeroes, drawHeroMarker, forceHeroHit, installHeroes } from './heroes';
 import { drawMirrors, forceMirrorBounce, installMirrors } from './mirrors';
-import { drawCreatures, forceCreature, installCreatures } from './creatures';
+import { creatureImages, drawCreatures, forceCreature, installCreatures } from './creatures';
 import { CREATURE_KINDS } from '../../shared/sim/creatures';
 import type { CreatureKind } from '../../shared/sim/types';
 import { installMusic } from './sceneMusic';
@@ -79,6 +79,7 @@ import { installSpecialFx, resetSpecialFx, drawSpecialFx } from './specialFx';
 import { forceCombo } from './mythic'; // ui: presentation modules (celebrate, result, transitions)
 import { installStart } from './start'; // start: the start screen, leaderboard, and how-to sheets
 import { installComedy, type Comedy } from './comedy'; // comedy: the knight's, commander's, and bombs' gags
+import { installReplayUi, replayPace, takeReplaySkip } from './replayUi';
 import { installTutorial, tutorialTimeScale } from './tutorial'; // tutorial: the first-play tutorial (presentation only)
 import { updateNudge } from './boostNudge'; // boostNudge: "BOOST!" when one push would reach a bomb (G1-6)
 import { lapAt } from './laps';
@@ -264,7 +265,7 @@ export class GameScene extends Phaser.Scene {
   /** What the API said at start and since (net.ts): rank, players, streak, other players' flags, name tags. */
   net: NetState = emptyNet();
   /** Watch mode on a shared-throw post: whose throw, its distance, and today's post. */
-  watch: { name: string; distance: number; todayUrl: string | null; back?: () => void } | null = null; // start: back ends a leaderboard watch
+  watch: { name: string; distance: number; todayUrl: string | null; back?: () => void; own?: boolean } | null = null; // start: back ends a leaderboard watch
   /** The demo being played (?demo=), and the flight time to pause at (&t=). */
   demo: { record: ThrowRecord } | null = null;
   demoPauseAt: number | null = null;
@@ -786,6 +787,7 @@ export class GameScene extends Phaser.Scene {
     } else prepareThrow(this);
     installStart(this); // start: shows the start screen and holds the aim until THROW
     installTutorial(this);
+    installReplayUi(this); // watch mode: the REPLAY badge and the control bar
     this.setReducedMotion(this.fx.reducedMotion);
 
     // Native listener: it runs in the DOM event itself, so the state change lands before the next frame.
@@ -1507,11 +1509,23 @@ export class GameScene extends Phaser.Scene {
         const settling = this.settleOn && st0.grounded && p.runner.forecastDone() && p.runner.forecast().distance - distanceOf(st0) < SETTLE_LEFT;
         this.settle += ((settling ? SETTLE_PACE : 1) - this.settle) * (1 - Math.exp(-dt * 12));
         // comedy: a landing gag holds the sim still (presentation only, like the hit-stop).
-        const simDt = this.fx.simSeconds(dt) * Math.max(this.slideSlow * this.pace, this.settle) * launchEase * this.comedy.timeScale() * tutorialTimeScale() * specialTimeScale(this);
+        const simDt = this.fx.simSeconds(dt) * Math.max(this.slideSlow * this.pace, this.settle) * launchEase * this.comedy.timeScale() * tutorialTimeScale() * specialTimeScale(this) * replayPace(this, dt);
         this.lastTimeScale = dt > 0 ? simDt / dt : 0;
         this.simClock += simDt;
         this.effTicks += simDt * 60;
         const chargesBefore = p.runner.state.charges;
+        // Watch mode's Skip (replayUi.ts): the rest of the throw in this frame, with no effects or sounds of the skipped
+        // part; the zone he stops in is not announced. The stop below then goes straight to the watch card.
+        const skipped = takeReplaySkip(this);
+        if (skipped) {
+          p.runner.finishNow();
+          this.fx.reset();
+          this.sfxMap.reset();
+          this.announced.add(zoneOfTier(tierAt(p.runner.state.x)));
+          this.announced.add(1000 + zoneListIndex(p.runner.state.x));
+          if (import.meta.env.DEV && this.watch !== null && Math.abs(distanceOf(p.runner.state) - this.watch.distance) > 0.05)
+            console.error(`skip stopped at ${distanceOf(p.runner.state)} m, the watched throw scored ${this.watch.distance} m`);
+        }
         const events = p.runner.advance(simDt);
         p.runner.pumpForecast();
         traitEvents(this, p.runner, events);
@@ -1758,6 +1772,7 @@ export class GameScene extends Phaser.Scene {
           this.settle = 1;
           const g = gapAhead(this, p.runner);
           this.shortGap = g !== null && g.gap < SHORT_GAP ? g.gap : -1;
+          if (skipped) this.shortGap = -1;
           if (this.shortGap >= 0) this.sfxMap.almost();
           this.finale.onStop(this.shortGap);
           // (the stop stamp sounds when the callout appears, after the landing gag)
@@ -1769,6 +1784,12 @@ export class GameScene extends Phaser.Scene {
             angle: p.angle,
             power: p.power,
           };
+          if (skipped) {
+            // The view is at the stop at once (no glide over the skipped metres), and the card comes now.
+            const at = p.runner.position();
+            this.camera.snap({ ...at, vx: 0, vy: 0, lead: 1, groundFrac: aimGroundFrac(this), ground: this.groundH(at.x), halfWidthPx: 21 * this.worldT() });
+            this.afterLanding();
+          }
         }
         break;
       }
@@ -1998,6 +2019,8 @@ export class GameScene extends Phaser.Scene {
     drawArmed(this, runner);
     if (!this.held) drawDragonMarker(this, runner, W, H);
     if (!this.held) drawHeroMarker(this, runner, W, H);
+    // As the end card comes, the bombs, balloons and creatures over the own sign step back (REVIEW-15 #5).
+    clearOwnSign(this, [...this.objImages.values(), ...this.balloons.values(), ...creatureImages(this)], endCardIn());
   }
 
   /** The craters in the ground now: the running throw's, or the day's between throws. */
