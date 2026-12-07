@@ -1,0 +1,130 @@
+/* The Today toast for feed players (todayToast.ts): top left under the throw heads, on the day's first aim. */
+.tt {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 10% - 1px);
+  left: 10px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  box-sizing: border-box;
+  padding: 5px 8px 6px;
+  border: 2px solid #2a2a7a;
+  border-radius: 8px;
+  background: #fffae6;
+  box-shadow: 0 2px 0 #2a2a7a;
+  font-family: 'Pixelify Sans', monospace;
+  color: #2a2a7a;
+  pointer-events: none;
+  animation: tt-in 260ms ease-out both;
+}
+.tt-tag {
+  padding: 1px 6px 2px;
+  border-radius: 4px;
+  background: #eb493b;
+  color: #fffae6;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+/* The twist chip inside the toast: no panel of its own, the toast is the panel. */
+.tt .tt-chip {
+  white-space: normal;
+}
+.tt .twist-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+.tt .twist-words {
+  font-size: 14px;
+}
+.tt .twist-chip-rule {
+  font-size: 11px;
+  font-weight: 700;
+  color: #6a3a8a;
+}
+.tt-plain {
+  font-size: 13px;
+  font-weight: 700;
+}
+.tt-lands {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 1px;
+}
+.tt .td-arrow {
+  margin: 0 1px;
+}
+.tt-more {
+  margin-left: 2px;
+  padding-right: 1px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #2a2a7a;
+}
+.tt-land {
+  display: block;
+  image-rendering: pixelated;
+}
+.tt-line {
+  font-size: 12px;
+  font-weight: 700;
+}
+.tt.tt-out {
+  animation: tt-out 260ms ease-in both;
+}
+.tt.tt-still,
+.tt.tt-still.tt-out {
+  animation: none;
+}
+/* While the toast shows, the twist chip (also top left) waits: one box at a time. */
+#hud.today-on .twist-tag {
+  visibility: hidden;
+}
+@keyframes tt-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@keyframes tt-out {
+  to {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tt,
+  .tt.tt-out {
+    animation: none;
+  }
+}
+
+/* The guest fliers' heads under the lands (todayToast.ts). */
+.tt-guests {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.tt-head {
+  display: block;
+  image-rendering: pixelated;
+}
+.tt-small {
+  margin-left: 2px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #6a3a8a;
+}
+
+/* Over a name sign: the toast thins so the sign shows through (todayToast.ts fit). */
+.tt {
+  transition: opacity 200ms ease-out;
+}
+.tt.tt-see:not(.tt-out) {
+  animation: none;
+  opacity: 0.3;
+}

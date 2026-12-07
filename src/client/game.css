@@ -1,0 +1,1147 @@
+/* Pixelify in the same three weight ranges as the digit faces below: Chrome joins faces by unicode-range only when
+   their weight descriptors match. */
+@font-face {
+  font-family: 'Pixelify Sans';
+  src: url('../../assets/fonts/PixelifySans-wght.ttf') format('truetype');
+  font-weight: 100 549;
+  unicode-range: U+0000-002F, U+003A-0041, U+0044-0046, U+0048-0059, U+005B-0062, U+0064-10FFFF;
+}
+@font-face {
+  font-family: 'Pixelify Sans';
+  src: url('../../assets/fonts/PixelifySans-wght.ttf') format('truetype');
+  font-weight: 550 649;
+  unicode-range: U+0000-002F, U+003A-0041, U+0044-0046, U+0048-0059, U+005B-0062, U+0064-10FFFF;
+}
+@font-face {
+  font-family: 'Pixelify Sans';
+  src: url('../../assets/fonts/PixelifySans-wght.ttf') format('truetype');
+  font-weight: 650 900;
+  unicode-range: U+0000-002F, U+003A-0041, U+0044-0046, U+0048-0059, U+005B-0062, U+0064-10FFFF;
+}
+/* The digits: the game's own pixel numerals (scripts/digit-font.py), because Pixelify's 2 and 5 read as 8 and S; also B, Z, C and G, which read as G, 2, O and B. */
+@font-face {
+  font-family: 'Pixelify Sans';
+  src: url('../../assets/fonts/MoeDigits-400.ttf') format('truetype');
+  font-weight: 100 549;
+  unicode-range: U+0030-0039, U+0042-0043, U+0047, U+005A, U+0063;
+}
+@font-face {
+  font-family: 'Pixelify Sans';
+  src: url('../../assets/fonts/MoeDigits-600.ttf') format('truetype');
+  font-weight: 550 649;
+  unicode-range: U+0030-0039, U+0042-0043, U+0047, U+005A, U+0063;
+}
+@font-face {
+  font-family: 'Pixelify Sans';
+  src: url('../../assets/fonts/MoeDigits-700.ttf') format('truetype');
+  font-weight: 650 900;
+  unicode-range: U+0030-0039, U+0042-0043, U+0047, U+005A, U+0063;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../../assets/fonts/EBGaramond-wght.ttf') format('truetype');
+  font-weight: 400 800;
+}
+
+@font-face {
+  font-family: 'Texturina';
+  src: url('../../assets/fonts/Texturina-opsz-wght.ttf') format('truetype');
+  font-weight: 100 900;
+}
+
+/* Pixelify Sans draws "fl" (and similar pairs) as one odd glyph: "Set my flair" read "Set my Alair".
+   Every element, form controls included: a button's UA font shorthand resets the inherited setting. */
+*,
+*::before,
+*::after {
+  font-variant-ligatures: none;
+  font-feature-settings:
+    'liga' 0,
+    'clig' 0;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #5584e0;
+  color: #2a2a7a;
+  font-family: 'Pixelify Sans', monospace;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: #5584e0;
+  font-family: 'Pixelify Sans', monospace;
+}
+
+#app {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+#game-container {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+}
+
+#game-container canvas {
+  display: block;
+}
+
+#hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Pixel-style chips: a dark outline, a hard drop shadow, rounded corners, the pixel font. */
+#hud button {
+  pointer-events: auto;
+  appearance: none;
+  font-family: 'Pixelify Sans', monospace;
+  font-weight: 600;
+  font-size: 16px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 3px solid #2a2a7a;
+  border-radius: 10px;
+  background: #fff4a3;
+  color: #2a2a7a;
+  box-shadow: 0 4px 0 #2a2a7a;
+  touch-action: manipulation;
+}
+
+#hud button:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #2a2a7a;
+}
+
+.fliers {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+
+.result {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(300px, calc(100% - 32px));
+  box-sizing: border-box;
+  padding: 20px;
+  border: 3px solid #2a2a7a;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 6px 0 #2a2a7a;
+  color: #2a2a7a;
+  text-align: center;
+  pointer-events: auto;
+}
+
+.result-best {
+  font-size: 40px;
+  font-weight: 700;
+}
+
+.result ol {
+  margin: 12px 0 16px;
+  padding: 0;
+  list-style-position: inside;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.result li.best {
+  font-weight: 700;
+  color: #9a7a10;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Small icon buttons in the top right corner: a 28 px chip inside a 44 px touch area; the wind flag sits under them. */
+#hud button.icon {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 2px);
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+#hud button.motion {
+  right: 2px;
+}
+#hud button.sound {
+  right: 44px;
+}
+#hud button.icon .icon-art {
+  box-sizing: content-box;
+  padding: 4px;
+  border: 2px solid #2a2a7a;
+  border-radius: 7px;
+  background: #fff4a3;
+  box-shadow: 0 2px 0 #2a2a7a;
+}
+#hud button.icon:active .icon-art {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+.icon-art,
+.portrait-art {
+  image-rendering: pixelated;
+  display: block;
+}
+
+/* Flier portraits: a framed head of each knight; the chosen one is raised in a gold frame. */
+#hud button.portrait {
+  width: 64px;
+  height: 58px;
+  padding: 0;
+  background: #77aee6;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  transition: transform 120ms ease-out;
+}
+/* The trait badge: a small cream disc in the portrait's lower left (behind the head; the faces look right) with the trait's pixel icon. */
+#hud .fliers button.portrait {
+  position: relative;
+}
+#hud .fliers .trait {
+  position: absolute;
+  left: 2px;
+  bottom: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fffae6;
+  border: 2px solid #2a2a7a;
+  display: grid;
+  place-items: center;
+}
+#hud .fliers .trait canvas {
+  image-rendering: pixelated;
+  display: block;
+}
+#hud .fliers button.portrait[aria-pressed='true'] {
+  background: #fff58c;
+  border-color: #943b1e;
+  box-shadow: 0 4px 0 #943b1e;
+  transform: translateY(-8px);
+  animation: portrait-bounce 600ms ease-out 1;
+}
+@keyframes portrait-bounce {
+  0% { transform: translateY(0); }
+  40% { transform: translateY(-12px); }
+  70% { transform: translateY(-6px); }
+  100% { transform: translateY(-8px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hud .fliers button.portrait[aria-pressed='true'] { animation: none; }
+}
+
+.zone-marks {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 8px 0 4px;
+}
+
+.zone-mark {
+  width: 10px;
+  height: 10px;
+  border: 2px solid #2a2a7a;
+  border-radius: 50%;
+}
+
+.zone-mark.reached {
+  background: #ffd23d;
+}
+
+/* Daily missions: chips under the throw helmets, shown at the aim. */
+.missions {
+  position: absolute;
+  /* Under the row of throw helmets, which scales with the height (their bottom is at about 8.5%). */
+  top: calc(env(safe-area-inset-top, 0px) + 10% + 4px);
+  left: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-width: calc(100% - 140px);
+}
+.missions.below {
+  top: calc(env(safe-area-inset-top, 0px) + 10% + 36px);
+}
+.mission {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 3px 8px;
+  border: 2px solid #2a2a7a;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 2px 0 #2a2a7a;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.mission.done {
+  background: #fff58c;
+  border-color: #943b1e;
+  box-shadow: 0 2px 0 #943b1e;
+  color: #943b1e;
+}
+.mission-progress {
+  color: #6f7894;
+}
+
+/* Toasts: a mission done, or the crown. They drop in at the top centre. */
+.toasts {
+  position: absolute;
+  /* Below the readout, the combo meter, and the combo word: never over the distance. */
+  top: calc(env(safe-area-inset-top, 0px) + 27%);
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+/* In flight (hud.ts setToastEdge): one small chip at the top edge, over the throw helmets, never in the play area. */
+.toasts.edge {
+  top: calc(env(safe-area-inset-top, 0px) + 6px);
+  transition: opacity 160ms ease-out;
+}
+.toasts.edge .toast {
+  font-size: 12px;
+  padding: 2px 8px;
+}
+.toasts.edge .toast.crown {
+  font-size: 13px;
+}
+/* The knight climbed into the chip's band: it fades back so it never covers him. */
+.toasts.edge.faint {
+  opacity: 0.2;
+}
+/* A small chip in the small lane (REVIEW-11 #6): one at a time, never over the big words' lane under it. */
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100% - 32px);
+  padding: 3px 10px;
+  border: 2px solid #943b1e;
+  border-radius: 8px;
+  background: #fff58c;
+  box-shadow: 0 2px 0 #943b1e;
+  color: #943b1e;
+  font-size: 13px;
+  white-space: nowrap;
+  font-weight: 700;
+  animation: toast-in 1900ms ease-out forwards;
+}
+/* A flier's turn: its head at the size of the mission tick's row, not a full portrait. */
+.toast canvas.portrait-head, .toast > canvas:first-child {
+  width: 16px;
+  height: 16px;
+  image-rendering: pixelated;
+}
+.toast.crown {
+  font-size: 15px;
+  animation-duration: 2600ms;
+}
+@keyframes toast-in {
+  0% { transform: translateY(-30px) scale(0.6); opacity: 0; }
+  10% { transform: translateY(4px) scale(1.08); opacity: 1; }
+  18% { transform: translateY(0) scale(1); }
+  85% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-12px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toast { animation: none; }
+}
+
+/* Practice: a tag at the top with the score to beat. */
+/* The next goal on the aim screen (scene/goal.ts): one line, top right, at the twist chip's height. */
+.goal-line {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 10% + 2px);
+  right: 10px;
+  max-width: min(62%, 300px);
+  padding: 4px 10px 5px;
+  border: 2px solid #2a2a7a;
+  border-radius: 8px;
+  background: #fff3c4;
+  box-shadow: 0 2px 0 #2a2a7a;
+  color: #2a2a7a;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: goal-in 260ms ease-out both;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.goal-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.goal-icon {
+  width: 18px;
+  height: 16px;
+  image-rendering: pixelated;
+}
+.goal-line[data-kind='flag'] .goal-icon {
+  width: 16px;
+}
+/* A flag's owner under the metres, smaller: a long name is the only thing that may shorten. */
+.goal-name {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 11px;
+}
+.goal-line[hidden] {
+  display: none;
+}
+@keyframes goal-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .goal-line {
+    animation: none;
+  }
+}
+.practice-tag {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 10% + 4px);
+  left: 10px;
+  padding: 3px 10px;
+  border: 2px solid #2a2a7a;
+  border-radius: 8px;
+  background: #afb7c7;
+  box-shadow: 0 2px 0 #2a2a7a;
+  font-size: 13px;
+  font-weight: 700;
+}
+/* 320 px wide: a 4- or 5-digit best ("Practice · beat 12,345.6 m") ran under the Next chip on the right (digits).
+   The tag keeps to the left 42% and breaks before the number. */
+@media (max-width: 360px) {
+  .practice-tag {
+    max-width: 42%;
+    font-size: 12px;
+    line-height: 14px;
+  }
+}
+#hud button.practice-button {
+  margin-right: 8px;
+}
+
+.result-missions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+.result-crown {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2px;
+}
+.result-record {
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: #804394;
+  font-weight: 700;
+}
+
+.push-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.sockets {
+  display: flex;
+  gap: 5px;
+}
+.socket {
+  width: 32px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: #363247;
+  box-shadow: inset 0 2px 0 #1b192e;
+}
+.socket .gem-art {
+  image-rendering: pixelated;
+  display: block;
+  opacity: 0.18;
+  filter: grayscale(1) brightness(0.6);
+}
+.socket.full {
+  background: #804394;
+}
+.socket.full .gem-art {
+  opacity: 1;
+  filter: none;
+}
+.socket.flash {
+  animation: socket-flash 450ms ease-out 1;
+}
+@keyframes socket-flash {
+  0% { background: #ffffff; transform: scale(1.35); }
+  100% { background: #804394; transform: scale(1); }
+}
+/* A spent charge: the gem pops out bright and big, then settles into the empty socket. */
+.socket.spent .gem-art {
+  animation: gem-pop 260ms steps(6, end) 1;
+}
+@keyframes gem-pop {
+  0% { opacity: 1; filter: brightness(1.8); transform: scale(1); }
+  40% { opacity: 1; filter: brightness(2.2); transform: scale(1.7) translateY(-3px); }
+  100% { opacity: 0.18; filter: grayscale(1) brightness(0.6); transform: scale(1); }
+}
+.push-meter.pulse .socket.full .gem-art {
+  animation: gem-pulse 700ms ease-in-out infinite;
+}
+@keyframes gem-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
+.keycap {
+  padding: 2px 5px 3px;
+  border: 2px solid #2a2a7a;
+  border-radius: 6px;
+  background: #ffffff;
+  box-shadow: 0 3px 0 #2a2a7a;
+  font-size: 10px;
+  font-weight: 700;
+}
+@media (prefers-reduced-motion: reduce) {
+  .push-meter.pulse .socket.full .gem-art,
+  .socket.flash,
+  .socket.spent .gem-art { animation: none; }
+}
+.result-stats {
+  margin: -6px 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+@media (max-width: 360px) {
+  .missions {
+    max-width: calc(100% - 160px);
+  }
+  .mission {
+    font-size: 11px;
+    padding: 2px 6px;
+  }
+}
+
+/* BOOST: the one flight control (user, 2026-11-17: no DIVE), centred low in the thumb zone and wide enough for
+   either thumb: half the width, about 58 px tall (user, 2026-11-17: "the boost button is too big"; a tap anywhere
+   boosts too, so the button is mostly a display). */
+#hud button.push-meter {
+  position: absolute;
+  /* Half the width, never wider than 260 px (a wide screen made it a 900 px strip), centred. */
+  left: 0;
+  right: 0;
+  width: 50%;
+  max-width: 260px;
+  margin: 0 auto;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
+  min-width: 0;
+  min-height: 58px;
+  padding: 4px 6px 6px;
+  /* In a row (advisor, 2026-11-17): the arrow, BOOST and the gems side by side, filling the wide button. */
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 4px;
+  border: 3px solid #2a2a7a;
+  border-radius: 14px;
+  background: rgba(255, 250, 230, 0.94);
+  box-shadow: 0 5px 0 #2a2a7a;
+}
+#hud button.push-meter .push-label {
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+#hud button.push-meter .boost-top {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+#hud button.push-meter .boost-arrow {
+  display: block;
+  image-rendering: pixelated;
+}
+/* Out of boosts: the arrow greys with the word, and the sockets show empty gems. */
+#hud button.push-meter.empty .boost-arrow {
+  opacity: 0.35;
+}
+#hud button.push-meter.pressed,
+#hud button.push-meter:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #2a2a7a;
+  background: #fff58c;
+}
+#hud button.push-meter.empty {
+  background: rgba(175, 183, 199, 0.92);
+}
+#hud button.push-meter.empty .push-label {
+  color: #6f7894;
+}
+/* A tap with no charges left (hud.ts pushDenied): a small, calm shake and the empty sockets blink once. */
+#hud button.push-meter.shake {
+  /* REVIEW-13 #2: the shake is soft, and the button dims for 150 ms, so a masher sees that the tap did nothing. */
+  animation: btn-shake 260ms ease-out 1, btn-dim 150ms ease-out 1;
+}
+@keyframes btn-dim {
+  0%, 100% { filter: none; }
+  30% { filter: brightness(0.72) saturate(0.6); }
+}
+/* REVIEW-13 #2: BOOST is not live in the first moment after the launch (tuning BOOST_LIVE). The cream fills in from
+   the left over that time, the grey part still to come; the arrow and the word wait at half strength. */
+#hud button.push-meter.warming {
+  background: linear-gradient(to right, rgba(255, 250, 230, 0.94) calc(var(--warm, 0) * 100%), rgba(175, 183, 199, 0.92) calc(var(--warm, 0) * 100%));
+}
+#hud button.push-meter.warming .boost-top {
+  opacity: 0.5;
+}
+@keyframes btn-shake {
+  0%, 100% { translate: 0; }
+  25% { translate: -4px 0; }
+  50% { translate: 3px 0; }
+  75% { translate: -2px 0; }
+}
+#hud button.push-meter .socket.blink {
+  animation: socket-blink 300ms ease-out 1;
+}
+@keyframes socket-blink {
+  0%, 100% { background: #363247; box-shadow: inset 0 2px 0 #1b192e; }
+  35% { background: #b2243c; box-shadow: inset 0 2px 0 #731d48, 0 0 0 2px #eb493b; }
+}
+/* At the aim: a small, non-interactive preview of the starting pushes, under the icons. */
+/* The flight button's gems are larger (gemIcon(3)) and their sockets with them. */
+#hud button.push-meter .socket {
+  width: 31px;
+  height: 38px;
+}
+#hud button.push-meter .sockets {
+  gap: 3px;
+}
+#hud button.push-meter .keycap {
+  position: absolute;
+  top: -12px;
+  right: 10px;
+}
+/* At the aim the preview keeps the small sockets and gems. */
+#hud button.push-meter.aim .socket {
+  width: 32px;
+  height: 38px;
+}
+#hud button.push-meter.aim {
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  top: calc(env(safe-area-inset-top, 0px) + 150px);
+  bottom: auto;
+  left: auto;
+  right: 10px;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  min-width: 0;
+  min-height: 0;
+  padding: 3px 6px 4px;
+  pointer-events: none;
+  box-shadow: 0 3px 0 #2a2a7a;
+  transform: scale(0.8);
+  transform-origin: top right;
+}
+/* The first-throw hint on BOOST: a ring that pulses in a tap rhythm. */
+#hud button.hint-tap::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border: 3px solid #fffae6;
+  border-radius: 18px;
+  box-shadow: 0 0 0 2px #2a2a7a;
+  pointer-events: none;
+}
+#hud button.hint-tap::after {
+  animation: hint-tap 600ms ease-out infinite;
+}
+@keyframes hint-tap {
+  0% { opacity: 1; transform: scale(0.96); }
+  35% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hud button.hint-tap::after { animation: none; }
+}
+#hud button.push-meter.rest {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms ease-out;
+}
+#hud button.push-meter.enter {
+  animation: btn-in 220ms ease-out 1;
+}
+@keyframes btn-in {
+  0% { translate: 0 90px; }
+  100% { translate: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hud button.push-meter.enter { animation: none; }
+  /* Reduced motion keeps the dim (a colour change, no movement). */
+  #hud button.push-meter.shake { animation: btn-dim 150ms ease-out 1; }
+  /* Reduced motion keeps the blink: a colour change, no movement. */
+}
+
+/* Aim HUD groups leave and arrive with a short slide (a class, so they can animate out). */
+.fliers,
+.missions {
+  transition: transform 220ms ease-out, opacity 220ms ease-out;
+}
+.fliers.out {
+  transform: translateY(90px);
+  opacity: 0;
+  pointer-events: none;
+  transition-timing-function: ease-in;
+}
+.missions.out {
+  transform: translateX(-24px);
+  opacity: 0;
+  pointer-events: none;
+  transition-timing-function: ease-in;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fliers,
+  .missions {
+    transition: opacity 120ms linear;
+  }
+  .fliers.out,
+  .missions.out {
+    transform: none;
+  }
+}
+#hud .fliers.out button {
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------ the daily twist */
+/* The game's own UI style (user, 2026-11-14): a small cream panel with a dark outline, the coloured icon, dark words. */
+.twist-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'Pixelify Sans', monospace;
+  font-weight: 700;
+  color: #2a2a7a;
+  white-space: nowrap;
+}
+.twist-chip .twist-icon {
+  display: block;
+  image-rendering: pixelated;
+}
+/* Docked in the HUD under the throw helmets, where the missions and the practice tag sit (never at the same time):
+   clear of the aim arc, which starts at the catapult and rises to the right. The tag is a bare 44 px button; the chip
+   inside it carries the panel look and the rule line under the twist's name. */
+#hud button.twist-tag {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 10% - 1px);
+  left: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 6px;
+  min-height: 44px;
+  padding: 5px 0 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font-size: 12px;
+  text-align: left;
+  animation: twist-in 360ms ease-out both;
+}
+#hud button.twist-tag:active {
+  transform: none;
+  box-shadow: none;
+}
+.twist-tag .twist-chip {
+  padding: 1px 8px 1px 3px;
+  border: 2px solid #2a2a7a;
+  border-radius: 8px;
+  background: #fffae6;
+  box-shadow: 0 2px 0 #2a2a7a;
+}
+#hud button.twist-tag:active .twist-chip {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+.twist-tag .twist-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.05;
+  padding: 1px 0 2px;
+}
+/* The twist's rule, always under its name, in smaller type (user, 2026-11-17). */
+.twist-tag .twist-chip-rule {
+  font-size: 11px;
+  font-weight: 700;
+  color: #6a3a8a;
+}
+.twist-tag[hidden] {
+  display: none;
+}
+/* The theme's corner mark (hud.ts showThemeMark): its chip icon on a small cream panel, bottom left, out of the play. */
+#hud .theme-mark {
+  position: absolute;
+  left: 8px;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
+  padding: 3px;
+  border: 2px solid #1b192e;
+  border-radius: 6px;
+  background: #fffae6;
+  pointer-events: none;
+  line-height: 0;
+}
+/* At the aim the flier cards take the bottom left (REVIEW-12 #9): the mark goes to the bottom right. */
+#hud .theme-mark.at-aim {
+  left: auto;
+  right: 8px;
+}
+#hud .theme-mark[hidden] {
+  display: none;
+}
+@keyframes twist-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hud button.twist-tag { animation: none; }
+}
+.st-twist {
+  margin-left: 6px;
+  padding: 2px 8px 2px 4px;
+  border: 2px solid #2a2a7a;
+  border-radius: 7px;
+  background: #fffae6;
+  box-shadow: 0 2px 0 #2a2a7a;
+  font-size: 13px;
+}
+.uc-tw {
+  image-rendering: pixelated;
+}
+
+/* ------------------------------------------------------------------ the wardrobe */
+#hud .fliers button.portrait.hanger {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.hanger-new {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  padding: 1px 4px;
+  border: 2px solid #1b192e;
+  border-radius: 6px;
+  background: #e8463c;
+  color: #fffae6;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 10px;
+  pointer-events: none;
+  animation: hanger-pop 900ms ease-in-out infinite;
+}
+.hanger-new[hidden] {
+  display: none;
+}
+@keyframes hanger-pop {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+.wd-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  font-family: 'Pixelify Sans', monospace;
+}
+.wd-wrap.wd-out {
+  animation: wd-out 180ms ease-in both;
+}
+@keyframes wd-out {
+  to { opacity: 0; }
+}
+.wd-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(27, 25, 46, 0.55);
+}
+.wd-panel {
+  position: relative;
+  width: min(352px, calc(100% - 16px));
+  max-height: calc(100% - 16px);
+  box-sizing: border-box;
+  padding: 6px 10px 10px;
+  border: 3px solid #2a2a7a;
+  border-radius: 12px;
+  background: #fffae6;
+  box-shadow: 0 4px 0 #2a2a7a;
+  color: #2a2a7a;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: wd-in 260ms cubic-bezier(0.25, 0.9, 0.35, 1) both;
+}
+@keyframes wd-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+.wd-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.wd-title {
+  font-size: 18px;
+  font-weight: 700;
+  flex: 1;
+}
+.wd-wallet {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border: 2px solid #2a2a7a;
+  border-radius: 8px;
+  background: #fff58c;
+  font-size: 15px;
+}
+#hud .wd-close {
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  border: 2px solid #2a2a7a;
+  border-radius: 8px;
+  background: #e8463c;
+  color: #fffae6;
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: 0 2px 0 #2a2a7a;
+}
+.wd-preview {
+  align-self: center;
+  border-radius: 8px;
+  background: linear-gradient(#bfe6ff, #e7f6ff 70%, #9ad66c 70%);
+  image-rendering: pixelated;
+}
+.wd-slot-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: #6f7894;
+  margin-bottom: -4px;
+}
+.wd-tabs {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 3px;
+}
+#hud .wd-tab {
+  position: relative;
+  height: 40px;
+  min-height: 40px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 2px solid #afb7c7;
+  border-radius: 7px;
+  background: #fff;
+}
+#hud .wd-tab.wd-on {
+  border-color: #2a2a7a;
+  background: #fff58c;
+  box-shadow: 0 2px 0 #2a2a7a;
+}
+.wd-tab canvas,
+.wd-tile canvas {
+  image-rendering: pixelated;
+}
+.wd-dot {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e8463c;
+}
+.wd-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 64px;
+  gap: 6px;
+  /* Three rows always (the longest slot), so the sheet keeps one height from tab to tab. */
+  height: 204px;
+  overflow-y: auto;
+}
+#hud .wd-tile {
+  position: relative;
+  height: 64px;
+  min-height: 64px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 3px solid #afb7c7;
+  border-radius: 8px;
+  background: #fff;
+}
+#hud .wd-tile.wd-worn {
+  background: #fff58c;
+  box-shadow: inset 0 0 0 2px #2a2a7a;
+}
+#hud .wd-tile.wd-sel {
+  outline: 2px dashed #2a2a7a;
+  outline-offset: 1px;
+}
+#hud .wd-tile.wd-locked {
+  background: #eceff5;
+}
+.wd-q {
+  font-size: 26px;
+  font-weight: 700;
+  color: #6f7894;
+}
+.wd-price {
+  position: absolute;
+  bottom: 1px;
+  left: 0;
+  right: 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: #943b1e;
+}
+.wd-chest {
+  position: absolute;
+  bottom: 1px;
+  right: 3px;
+  font-size: 11px;
+}
+.wd-new {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  padding: 0 3px;
+  border-radius: 5px;
+  background: #e8463c;
+  color: #fffae6;
+  font-size: 9px;
+  font-weight: 700;
+}
+.wd-detail {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 8px;
+  min-height: 44px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgba(175, 183, 199, 0.25);
+}
+.wd-name {
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.wd-rarity {
+  font-style: normal;
+  font-size: 10px;
+  text-transform: uppercase;
+  color: #6f7894;
+}
+.wd-line {
+  grid-column: 1;
+  font-size: 12px;
+  color: #6f7894;
+}
+#hud .wd-buy {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid #943b1e;
+  border-radius: 8px;
+  background: #fac832;
+  color: #1b192e;
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: 0 3px 0 #943b1e;
+}
+#hud .wd-buy:disabled {
+  opacity: 0.45;
+}
+
+/* With the mission list showing (from the second throw), the twist tag sits under it. */
+#hud .missions:not([hidden]) ~ .twist-tag {
+  top: calc(env(safe-area-inset-top, 0px) + 10% + 107px);
+}
+
+/* First throws: the words next to the pulsing BOOST button (player feedback, 2026-11-16). */
+#hud .push-meter .boost-label {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  right: 0;
+  white-space: nowrap;
+  font: 700 20px 'Pixelify Sans', monospace;
+  color: #fff58c;
+  text-shadow: -2px 0 #1b192e, 2px 0 #1b192e, 0 -2px #1b192e, 0 2px #1b192e, -2px -2px #1b192e, 2px 2px #1b192e, -2px 2px #1b192e, 2px -2px #1b192e;
+  pointer-events: none;
+  animation: boost-label-bob 0.6s ease-in-out infinite alternate;
+}
+#hud .push-meter .boost-label[hidden] { display: none; }
+@keyframes boost-label-bob { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { #hud .push-meter .boost-label { animation: none; } }
+/* The BOOST label rises over a name sign or post board under it (stage.ts liftOverBoards). */
+#hud .push-meter .boost-label { transition: translate 120ms ease-out; }
+#hud.ui-reduced .push-meter .boost-label { transition: none; }

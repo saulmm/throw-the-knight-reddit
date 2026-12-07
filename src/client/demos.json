@@ -1,0 +1,3947 @@
+{
+ "fever": {
+  "record": {
+   "day": "2026-11-12",
+   "flier": "balanced",
+   "power": 900,
+   "angle": 300,
+   "inputs": [
+    {
+     "tick": 387,
+     "kind": "flap"
+    },
+    {
+     "tick": 784,
+     "kind": "flap"
+    },
+    {
+     "tick": 891,
+     "kind": "flap"
+    },
+    {
+     "tick": 1035,
+     "kind": "flap"
+    },
+    {
+     "tick": 1070,
+     "kind": "flap"
+    },
+    {
+     "tick": 1094,
+     "kind": "flap"
+    },
+    {
+     "tick": 1118,
+     "kind": "flap"
+    },
+    {
+     "tick": 1142,
+     "kind": "flap"
+    },
+    {
+     "tick": 1166,
+     "kind": "flap"
+    },
+    {
+     "tick": 1190,
+     "kind": "flap"
+    },
+    {
+     "tick": 1214,
+     "kind": "flap"
+    },
+    {
+     "tick": 1238,
+     "kind": "flap"
+    },
+    {
+     "tick": 1262,
+     "kind": "flap"
+    },
+    {
+     "tick": 1286,
+     "kind": "flap"
+    },
+    {
+     "tick": 1310,
+     "kind": "flap"
+    },
+    {
+     "tick": 1334,
+     "kind": "flap"
+    },
+    {
+     "tick": 1358,
+     "kind": "flap"
+    },
+    {
+     "tick": 1382,
+     "kind": "flap"
+    },
+    {
+     "tick": 1406,
+     "kind": "flap"
+    },
+    {
+     "tick": 1430,
+     "kind": "flap"
+    },
+    {
+     "tick": 1454,
+     "kind": "flap"
+    },
+    {
+     "tick": 1478,
+     "kind": "flap"
+    },
+    {
+     "tick": 1502,
+     "kind": "flap"
+    },
+    {
+     "tick": 1526,
+     "kind": "flap"
+    },
+    {
+     "tick": 1550,
+     "kind": "flap"
+    },
+    {
+     "tick": 1574,
+     "kind": "flap"
+    },
+    {
+     "tick": 1598,
+     "kind": "flap"
+    },
+    {
+     "tick": 1622,
+     "kind": "flap"
+    },
+    {
+     "tick": 1646,
+     "kind": "flap"
+    },
+    {
+     "tick": 1670,
+     "kind": "flap"
+    },
+    {
+     "tick": 1694,
+     "kind": "flap"
+    },
+    {
+     "tick": 1718,
+     "kind": "flap"
+    },
+    {
+     "tick": 1742,
+     "kind": "flap"
+    },
+    {
+     "tick": 1766,
+     "kind": "flap"
+    },
+    {
+     "tick": 1843,
+     "kind": "flap"
+    },
+    {
+     "tick": 1923,
+     "kind": "flap"
+    },
+    {
+     "tick": 2002,
+     "kind": "flap"
+    },
+    {
+     "tick": 2628,
+     "kind": "flap"
+    },
+    {
+     "tick": 2691,
+     "kind": "flap"
+    },
+    {
+     "tick": 3409,
+     "kind": "flap"
+    },
+    {
+     "tick": 3487,
+     "kind": "flap"
+    },
+    {
+     "tick": 3882,
+     "kind": "flap"
+    },
+    {
+     "tick": 4524,
+     "kind": "flap"
+    },
+    {
+     "tick": 4604,
+     "kind": "flap"
+    },
+    {
+     "tick": 4682,
+     "kind": "flap"
+    }
+   ]
+  },
+  "note": "3256.8 m"
+ },
+ "far": {
+  "record": {
+   "day": "2026-11-12",
+   "flier": "balanced",
+   "power": 900,
+   "angle": 300,
+   "inputs": [
+    {
+     "tick": 387,
+     "kind": "flap"
+    },
+    {
+     "tick": 784,
+     "kind": "flap"
+    },
+    {
+     "tick": 891,
+     "kind": "flap"
+    },
+    {
+     "tick": 1035,
+     "kind": "flap"
+    },
+    {
+     "tick": 1070,
+     "kind": "flap"
+    },
+    {
+     "tick": 1094,
+     "kind": "flap"
+    },
+    {
+     "tick": 1118,
+     "kind": "flap"
+    },
+    {
+     "tick": 1142,
+     "kind": "flap"
+    },
+    {
+     "tick": 1166,
+     "kind": "flap"
+    },
+    {
+     "tick": 1190,
+     "kind": "flap"
+    },
+    {
+     "tick": 1214,
+     "kind": "flap"
+    },
+    {
+     "tick": 1238,
+     "kind": "flap"
+    },
+    {
+     "tick": 1262,
+     "kind": "flap"
+    },
+    {
+     "tick": 1286,
+     "kind": "flap"
+    },
+    {
+     "tick": 1310,
+     "kind": "flap"
+    },
+    {
+     "tick": 1334,
+     "kind": "flap"
+    },
+    {
+     "tick": 1358,
+     "kind": "flap"
+    },
+    {
+     "tick": 1382,
+     "kind": "flap"
+    },
+    {
+     "tick": 1406,
+     "kind": "flap"
+    },
+    {
+     "tick": 1430,
+     "kind": "flap"
+    },
+    {
+     "tick": 1454,
+     "kind": "flap"
+    },
+    {
+     "tick": 1478,
+     "kind": "flap"
+    },
+    {
+     "tick": 1502,
+     "kind": "flap"
+    },
+    {
+     "tick": 1526,
+     "kind": "flap"
+    },
+    {
+     "tick": 1550,
+     "kind": "flap"
+    },
+    {
+     "tick": 1574,
+     "kind": "flap"
+    },
+    {
+     "tick": 1598,
+     "kind": "flap"
+    },
+    {
+     "tick": 1622,
+     "kind": "flap"
+    },
+    {
+     "tick": 1646,
+     "kind": "flap"
+    },
+    {
+     "tick": 1670,
+     "kind": "flap"
+    },
+    {
+     "tick": 1694,
+     "kind": "flap"
+    },
+    {
+     "tick": 1718,
+     "kind": "flap"
+    },
+    {
+     "tick": 1742,
+     "kind": "flap"
+    },
+    {
+     "tick": 1766,
+     "kind": "flap"
+    },
+    {
+     "tick": 1843,
+     "kind": "flap"
+    },
+    {
+     "tick": 1923,
+     "kind": "flap"
+    },
+    {
+     "tick": 2002,
+     "kind": "flap"
+    },
+    {
+     "tick": 2628,
+     "kind": "flap"
+    },
+    {
+     "tick": 2691,
+     "kind": "flap"
+    },
+    {
+     "tick": 3409,
+     "kind": "flap"
+    },
+    {
+     "tick": 3487,
+     "kind": "flap"
+    },
+    {
+     "tick": 3882,
+     "kind": "flap"
+    },
+    {
+     "tick": 4524,
+     "kind": "flap"
+    },
+    {
+     "tick": 4604,
+     "kind": "flap"
+    },
+    {
+     "tick": 4682,
+     "kind": "flap"
+    }
+   ]
+  },
+  "note": "3256.8 m"
+ },
+ "beyond": {
+  "record": {
+   "day": "2026-11-12",
+   "flier": "balanced",
+   "power": 900,
+   "angle": 300,
+   "inputs": [
+    {
+     "tick": 387,
+     "kind": "flap"
+    },
+    {
+     "tick": 784,
+     "kind": "flap"
+    },
+    {
+     "tick": 891,
+     "kind": "flap"
+    },
+    {
+     "tick": 1035,
+     "kind": "flap"
+    },
+    {
+     "tick": 1070,
+     "kind": "flap"
+    },
+    {
+     "tick": 1094,
+     "kind": "flap"
+    },
+    {
+     "tick": 1118,
+     "kind": "flap"
+    },
+    {
+     "tick": 1142,
+     "kind": "flap"
+    },
+    {
+     "tick": 1166,
+     "kind": "flap"
+    },
+    {
+     "tick": 1190,
+     "kind": "flap"
+    },
+    {
+     "tick": 1214,
+     "kind": "flap"
+    },
+    {
+     "tick": 1238,
+     "kind": "flap"
+    },
+    {
+     "tick": 1262,
+     "kind": "flap"
+    },
+    {
+     "tick": 1286,
+     "kind": "flap"
+    },
+    {
+     "tick": 1310,
+     "kind": "flap"
+    },
+    {
+     "tick": 1334,
+     "kind": "flap"
+    },
+    {
+     "tick": 1358,
+     "kind": "flap"
+    },
+    {
+     "tick": 1382,
+     "kind": "flap"
+    },
+    {
+     "tick": 1406,
+     "kind": "flap"
+    },
+    {
+     "tick": 1430,
+     "kind": "flap"
+    },
+    {
+     "tick": 1454,
+     "kind": "flap"
+    },
+    {
+     "tick": 1478,
+     "kind": "flap"
+    },
+    {
+     "tick": 1502,
+     "kind": "flap"
+    },
+    {
+     "tick": 1526,
+     "kind": "flap"
+    },
+    {
+     "tick": 1550,
+     "kind": "flap"
+    },
+    {
+     "tick": 1574,
+     "kind": "flap"
+    },
+    {
+     "tick": 1598,
+     "kind": "flap"
+    },
+    {
+     "tick": 1622,
+     "kind": "flap"
+    },
+    {
+     "tick": 1646,
+     "kind": "flap"
+    },
+    {
+     "tick": 1670,
+     "kind": "flap"
+    },
+    {
+     "tick": 1694,
+     "kind": "flap"
+    },
+    {
+     "tick": 1718,
+     "kind": "flap"
+    },
+    {
+     "tick": 1742,
+     "kind": "flap"
+    },
+    {
+     "tick": 1766,
+     "kind": "flap"
+    },
+    {
+     "tick": 1843,
+     "kind": "flap"
+    },
+    {
+     "tick": 1923,
+     "kind": "flap"
+    },
+    {
+     "tick": 2002,
+     "kind": "flap"
+    },
+    {
+     "tick": 2628,
+     "kind": "flap"
+    },
+    {
+     "tick": 2691,
+     "kind": "flap"
+    },
+    {
+     "tick": 3409,
+     "kind": "flap"
+    },
+    {
+     "tick": 3487,
+     "kind": "flap"
+    },
+    {
+     "tick": 3882,
+     "kind": "flap"
+    },
+    {
+     "tick": 4524,
+     "kind": "flap"
+    },
+    {
+     "tick": 4604,
+     "kind": "flap"
+    },
+    {
+     "tick": 4682,
+     "kind": "flap"
+    }
+   ]
+  },
+  "note": "3256.8 m"
+ },
+ "rocket": {
+  "record": {
+   "day": "2026-11-12",
+   "flier": "balanced",
+   "power": 900,
+   "angle": 300,
+   "inputs": [
+    {
+     "tick": 387,
+     "kind": "flap"
+    },
+    {
+     "tick": 784,
+     "kind": "flap"
+    },
+    {
+     "tick": 891,
+     "kind": "flap"
+    },
+    {
+     "tick": 1035,
+     "kind": "flap"
+    },
+    {
+     "tick": 1070,
+     "kind": "flap"
+    },
+    {
+     "tick": 1094,
+     "kind": "flap"
+    },
+    {
+     "tick": 1118,
+     "kind": "flap"
+    },
+    {
+     "tick": 1142,
+     "kind": "flap"
+    },
+    {
+     "tick": 1166,
+     "kind": "flap"
+    },
+    {
+     "tick": 1190,
+     "kind": "flap"
+    },
+    {
+     "tick": 1214,
+     "kind": "flap"
+    },
+    {
+     "tick": 1238,
+     "kind": "flap"
+    },
+    {
+     "tick": 1262,
+     "kind": "flap"
+    },
+    {
+     "tick": 1286,
+     "kind": "flap"
+    },
+    {
+     "tick": 1310,
+     "kind": "flap"
+    },
+    {
+     "tick": 1334,
+     "kind": "flap"
+    },
+    {
+     "tick": 1358,
+     "kind": "flap"
+    },
+    {
+     "tick": 1382,
+     "kind": "flap"
+    },
+    {
+     "tick": 1406,
+     "kind": "flap"
+    },
+    {
+     "tick": 1430,
+     "kind": "flap"
+    },
+    {
+     "tick": 1454,
+     "kind": "flap"
+    },
+    {
+     "tick": 1478,
+     "kind": "flap"
+    },
+    {
+     "tick": 1502,
+     "kind": "flap"
+    },
+    {
+     "tick": 1526,
+     "kind": "flap"
+    },
+    {
+     "tick": 1550,
+     "kind": "flap"
+    },
+    {
+     "tick": 1574,
+     "kind": "flap"
+    },
+    {
+     "tick": 1598,
+     "kind": "flap"
+    },
+    {
+     "tick": 1622,
+     "kind": "flap"
+    },
+    {
+     "tick": 1646,
+     "kind": "flap"
+    },
+    {
+     "tick": 1670,
+     "kind": "flap"
+    },
+    {
+     "tick": 1694,
+     "kind": "flap"
+    },
+    {
+     "tick": 1718,
+     "kind": "flap"
+    },
+    {
+     "tick": 1742,
+     "kind": "flap"
+    },
+    {
+     "tick": 1766,
+     "kind": "flap"
+    },
+    {
+     "tick": 1843,
+     "kind": "flap"
+    },
+    {
+     "tick": 1923,
+     "kind": "flap"
+    },
+    {
+     "tick": 2002,
+     "kind": "flap"
+    },
+    {
+     "tick": 2628,
+     "kind": "flap"
+    },
+    {
+     "tick": 2691,
+     "kind": "flap"
+    },
+    {
+     "tick": 3409,
+     "kind": "flap"
+    },
+    {
+     "tick": 3487,
+     "kind": "flap"
+    },
+    {
+     "tick": 3882,
+     "kind": "flap"
+    },
+    {
+     "tick": 4524,
+     "kind": "flap"
+    },
+    {
+     "tick": 4604,
+     "kind": "flap"
+    },
+    {
+     "tick": 4682,
+     "kind": "flap"
+    }
+   ]
+  },
+  "note": "3256.8 m"
+ },
+ "spring": {
+  "record": {
+   "day": "2026-11-12",
+   "flier": "balanced",
+   "power": 900,
+   "angle": 300,
+   "inputs": [
+    {
+     "tick": 387,
+     "kind": "flap"
+    },
+    {
+     "tick": 784,
+     "kind": "flap"
+    },
+    {
+     "tick": 891,
+     "kind": "flap"
+    },
+    {
+     "tick": 1035,
+     "kind": "flap"
+    },
+    {
+     "tick": 1070,
+     "kind": "flap"
+    },
+    {
+     "tick": 1094,
+     "kind": "flap"
+    },
+    {
+     "tick": 1118,
+     "kind": "flap"
+    },
+    {
+     "tick": 1142,
+     "kind": "flap"
+    },
+    {
+     "tick": 1166,
+     "kind": "flap"
+    },
+    {
+     "tick": 1190,
+     "kind": "flap"
+    },
+    {
+     "tick": 1214,
+     "kind": "flap"
+    },
+    {
+     "tick": 1238,
+     "kind": "flap"
+    },
+    {
+     "tick": 1262,
+     "kind": "flap"
+    },
+    {
+     "tick": 1286,
+     "kind": "flap"
+    },
+    {
+     "tick": 1310,
+     "kind": "flap"
+    },
+    {
+     "tick": 1334,
+     "kind": "flap"
+    },
+    {
+     "tick": 1358,
+     "kind": "flap"
+    },
+    {
+     "tick": 1382,
+     "kind": "flap"
+    },
+    {
+     "tick": 1406,
+     "kind": "flap"
+    },
+    {
+     "tick": 1430,
+     "kind": "flap"
+    },
+    {
+     "tick": 1454,
+     "kind": "flap"
+    },
+    {
+     "tick": 1478,
+     "kind": "flap"
+    },
+    {
+     "tick": 1502,
+     "kind": "flap"
+    },
+    {
+     "tick": 1526,
+     "kind": "flap"
+    },
+    {
+     "tick": 1550,
+     "kind": "flap"
+    },
+    {
+     "tick": 1574,
+     "kind": "flap"
+    },
+    {
+     "tick": 1598,
+     "kind": "flap"
+    },
+    {
+     "tick": 1622,
+     "kind": "flap"
+    },
+    {
+     "tick": 1646,
+     "kind": "flap"
+    },
+    {
+     "tick": 1670,
+     "kind": "flap"
+    },
+    {
+     "tick": 1694,
+     "kind": "flap"
+    },
+    {
+     "tick": 1718,
+     "kind": "flap"
+    },
+    {
+     "tick": 1742,
+     "kind": "flap"
+    },
+    {
+     "tick": 1766,
+     "kind": "flap"
+    },
+    {
+     "tick": 1843,
+     "kind": "flap"
+    },
+    {
+     "tick": 1923,
+     "kind": "flap"
+    },
+    {
+     "tick": 2002,
+     "kind": "flap"
+    },
+    {
+     "tick": 2628,
+     "kind": "flap"
+    },
+    {
+     "tick": 2691,
+     "kind": "flap"
+    },
+    {
+     "tick": 3409,
+     "kind": "flap"
+    },
+    {
+     "tick": 3487,
+     "kind": "flap"
+    },
+    {
+     "tick": 3882,
+     "kind": "flap"
+    },
+    {
+     "tick": 4524,
+     "kind": "flap"
+    },
+    {
+     "tick": 4604,
+     "kind": "flap"
+    },
+    {
+     "tick": 4682,
+     "kind": "flap"
+    }
+   ]
+  },
+  "note": "3256.8 m"
+ },
+ "gem": {
+  "record": {
+   "day": "2026-11-12",
+   "flier": "balanced",
+   "power": 900,
+   "angle": 300,
+   "inputs": [
+    {
+     "tick": 387,
+     "kind": "flap"
+    },
+    {
+     "tick": 784,
+     "kind": "flap"
+    },
+    {
+     "tick": 891,
+     "kind": "flap"
+    },
+    {
+     "tick": 1035,
+     "kind": "flap"
+    },
+    {
+     "tick": 1070,
+     "kind": "flap"
+    },
+    {
+     "tick": 1094,
+     "kind": "flap"
+    },
+    {
+     "tick": 1118,
+     "kind": "flap"
+    },
+    {
+     "tick": 1142,
+     "kind": "flap"
+    },
+    {
+     "tick": 1166,
+     "kind": "flap"
+    },
+    {
+     "tick": 1190,
+     "kind": "flap"
+    },
+    {
+     "tick": 1214,
+     "kind": "flap"
+    },
+    {
+     "tick": 1238,
+     "kind": "flap"
+    },
+    {
+     "tick": 1262,
+     "kind": "flap"
+    },
+    {
+     "tick": 1286,
+     "kind": "flap"
+    },
+    {
+     "tick": 1310,
+     "kind": "flap"
+    },
+    {
+     "tick": 1334,
+     "kind": "flap"
+    },
+    {
+     "tick": 1358,
+     "kind": "flap"
+    },
+    {
+     "tick": 1382,
+     "kind": "flap"
+    },
+    {
+     "tick": 1406,
+     "kind": "flap"
+    },
+    {
+     "tick": 1430,
+     "kind": "flap"
+    },
+    {
+     "tick": 1454,
+     "kind": "flap"
+    },
+    {
+     "tick": 1478,
+     "kind": "flap"
+    },
+    {
+     "tick": 1502,
+     "kind": "flap"
+    },
+    {
+     "tick": 1526,
+     "kind": "flap"
+    },
+    {
+     "tick": 1550,
+     "kind": "flap"
+    },
+    {
+     "tick": 1574,
+     "kind": "flap"
+    },
+    {
+     "tick": 1598,
+     "kind": "flap"
+    },
+    {
+     "tick": 1622,
+     "kind": "flap"
+    },
+    {
+     "tick": 1646,
+     "kind": "flap"
+    },
+    {
+     "tick": 1670,
+     "kind": "flap"
+    },
+    {
+     "tick": 1694,
+     "kind": "flap"
+    },
+    {
+     "tick": 1718,
+     "kind": "flap"
+    },
+    {
+     "tick": 1742,
+     "kind": "flap"
+    },
+    {
+     "tick": 1766,
+     "kind": "flap"
+    },
+    {
+     "tick": 1843,
+     "kind": "flap"
+    },
+    {
+     "tick": 1923,
+     "kind": "flap"
+    },
+    {
+     "tick": 2002,
+     "kind": "flap"
+    },
+    {
+     "tick": 2628,
+     "kind": "flap"
+    },
+    {
+     "tick": 2691,
+     "kind": "flap"
+    },
+    {
+     "tick": 3409,
+     "kind": "flap"
+    },
+    {
+     "tick": 3487,
+     "kind": "flap"
+    },
+    {
+     "tick": 3882,
+     "kind": "flap"
+    },
+    {
+     "tick": 4524,
+     "kind": "flap"
+    },
+    {
+     "tick": 4604,
+     "kind": "flap"
+    },
+    {
+     "tick": 4682,
+     "kind": "flap"
+    }
+   ]
+  },
+  "note": "3256.8 m"
+ },
+ "combo12": {
+  "record": {
+   "day": "2026-11-12",
+   "flier": "balanced",
+   "power": 900,
+   "angle": 300,
+   "inputs": [
+    {
+     "tick": 387,
+     "kind": "flap"
+    },
+    {
+     "tick": 784,
+     "kind": "flap"
+    },
+    {
+     "tick": 891,
+     "kind": "flap"
+    },
+    {
+     "tick": 1035,
+     "kind": "flap"
+    },
+    {
+     "tick": 1070,
+     "kind": "flap"
+    },
+    {
+     "tick": 1094,
+     "kind": "flap"
+    },
+    {
+     "tick": 1118,
+     "kind": "flap"
+    },
+    {
+     "tick": 1142,
+     "kind": "flap"
+    },
+    {
+     "tick": 1166,
+     "kind": "flap"
+    },
+    {
+     "tick": 1190,
+     "kind": "flap"
+    },
+    {
+     "tick": 1214,
+     "kind": "flap"
+    },
+    {
+     "tick": 1238,
+     "kind": "flap"
+    },
+    {
+     "tick": 1262,
+     "kind": "flap"
+    },
+    {
+     "tick": 1286,
+     "kind": "flap"
+    },
+    {
+     "tick": 1310,
+     "kind": "flap"
+    },
+    {
+     "tick": 1334,
+     "kind": "flap"
+    },
+    {
+     "tick": 1358,
+     "kind": "flap"
+    },
+    {
+     "tick": 1382,
+     "kind": "flap"
+    },
+    {
+     "tick": 1406,
+     "kind": "flap"
+    },
+    {
+     "tick": 1430,
+     "kind": "flap"
+    },
+    {
+     "tick": 1454,
+     "kind": "flap"
+    },
+    {
+     "tick": 1478,
+     "kind": "flap"
+    },
+    {
+     "tick": 1502,
+     "kind": "flap"
+    },
+    {
+     "tick": 1526,
+     "kind": "flap"
+    },
+    {
+     "tick": 1550,
+     "kind": "flap"
+    },
+    {
+     "tick": 1574,
+     "kind": "flap"
+    },
+    {
+     "tick": 1598,
+     "kind": "flap"
+    },
+    {
+     "tick": 1622,
+     "kind": "flap"
+    },
+    {
+     "tick": 1646,
+     "kind": "flap"
+    },
+    {
+     "tick": 1670,
+     "kind": "flap"
+    },
+    {
+     "tick": 1694,
+     "kind": "flap"
+    },
+    {
+     "tick": 1718,
+     "kind": "flap"
+    },
+    {
+     "tick": 1742,
+     "kind": "flap"
+    },
+    {
+     "tick": 1766,
+     "kind": "flap"
+    },
+    {
+     "tick": 1843,
+     "kind": "flap"
+    },
+    {
+     "tick": 1923,
+     "kind": "flap"
+    },
+    {
+     "tick": 2002,
+     "kind": "flap"
+    },
+    {
+     "tick": 2628,
+     "kind": "flap"
+    },
+    {
+     "tick": 2691,
+     "kind": "flap"
+    },
+    {
+     "tick": 3409,
+     "kind": "flap"
+    },
+    {
+     "tick": 3487,
+     "kind": "flap"
+    },
+    {
+     "tick": 3882,
+     "kind": "flap"
+    },
+    {
+     "tick": 4524,
+     "kind": "flap"
+    },
+    {
+     "tick": 4604,
+     "kind": "flap"
+    },
+    {
+     "tick": 4682,
+     "kind": "flap"
+    }
+   ]
+  },
+  "note": "3256.8 m"
+ },
+ "line": {
+  "record": {
+   "day": "2026-11-12",
+   "flier": "balanced",
+   "power": 900,
+   "angle": 300,
+   "inputs": [
+    {
+     "tick": 387,
+     "kind": "flap"
+    },
+    {
+     "tick": 784,
+     "kind": "flap"
+    },
+    {
+     "tick": 891,
+     "kind": "flap"
+    },
+    {
+     "tick": 1035,
+     "kind": "flap"
+    },
+    {
+     "tick": 1070,
+     "kind": "flap"
+    },
+    {
+     "tick": 1094,
+     "kind": "flap"
+    },
+    {
+     "tick": 1118,
+     "kind": "flap"
+    },
+    {
+     "tick": 1142,
+     "kind": "flap"
+    },
+    {
+     "tick": 1166,
+     "kind": "flap"
+    },
+    {
+     "tick": 1190,
+     "kind": "flap"
+    },
+    {
+     "tick": 1214,
+     "kind": "flap"
+    },
+    {
+     "tick": 1238,
+     "kind": "flap"
+    },
+    {
+     "tick": 1262,
+     "kind": "flap"
+    },
+    {
+     "tick": 1286,
+     "kind": "flap"
+    },
+    {
+     "tick": 1310,
+     "kind": "flap"
+    },
+    {
+     "tick": 1334,
+     "kind": "flap"
+    },
+    {
+     "tick": 1358,
+     "kind": "flap"
+    },
+    {
+     "tick": 1382,
+     "kind": "flap"
+    },
+    {
+     "tick": 1406,
+     "kind": "flap"
+    },
+    {
+     "tick": 1430,
+     "kind": "flap"
+    },
+    {
+     "tick": 1454,
+     "kind": "flap"
+    },
+    {
+     "tick": 1478,
+     "kind": "flap"
+    },
+    {
+     "tick": 1502,
+     "kind": "flap"
+    },
+    {
+     "tick": 1526,
+     "kind": "flap"
+    },
+    {
+     "tick": 1550,
+     "kind": "flap"
+    },
+    {
+     "tick": 1574,
+     "kind": "flap"
+    },
+    {
+     "tick": 1598,
+     "kind": "flap"
+    },
+    {
+     "tick": 1622,
+     "kind": "flap"
+    },
+    {
+     "tick": 1646,
+     "kind": "flap"
+    },
+    {
+     "tick": 1670,
+     "kind": "flap"
+    },
+    {
+     "tick": 1694,
+     "kind": "flap"
+    },
+    {
+     "tick": 1718,
+     "kind": "flap"
+    },
+    {
+     "tick": 1742,
+     "kind": "flap"
+    },
+    {
+     "tick": 1766,
+     "kind": "flap"
+    },
+    {
+     "tick": 1843,
+     "kind": "flap"
+    },
+    {
+     "tick": 1923,
+     "kind": "flap"
+    },
+    {
+     "tick": 2002,
+     "kind": "flap"
+    },
+    {
+     "tick": 2628,
+     "kind": "flap"
+    },
+    {
+     "tick": 2691,
+     "kind": "flap"
+    },
+    {
+     "tick": 3409,
+     "kind": "flap"
+    },
+    {
+     "tick": 3487,
+     "kind": "flap"
+    },
+    {
+     "tick": 3882,
+     "kind": "flap"
+    },
+    {
+     "tick": 4524,
+     "kind": "flap"
+    },
+    {
+     "tick": 4604,
+     "kind": "flap"
+    },
+    {
+     "tick": 4682,
+     "kind": "flap"
+    }
+   ]
+  },
+  "note": "3256.8 m"
+ },
+ "cluster": {
+  "record": {
+   "day": "2026-11-12",
+   "flier": "balanced",
+   "power": 900,
+   "angle": 300,
+   "inputs": [
+    {
+     "tick": 387,
+     "kind": "flap"
+    },
+    {
+     "tick": 784,
+     "kind": "flap"
+    },
+    {
+     "tick": 891,
+     "kind": "flap"
+    },
+    {
+     "tick": 1035,
+     "kind": "flap"
+    },
+    {
+     "tick": 1070,
+     "kind": "flap"
+    },
+    {
+     "tick": 1094,
+     "kind": "flap"
+    },
+    {
+     "tick": 1118,
+     "kind": "flap"
+    },
+    {
+     "tick": 1142,
+     "kind": "flap"
+    },
+    {
+     "tick": 1166,
+     "kind": "flap"
+    },
+    {
+     "tick": 1190,
+     "kind": "flap"
+    },
+    {
+     "tick": 1214,
+     "kind": "flap"
+    },
+    {
+     "tick": 1238,
+     "kind": "flap"
+    },
+    {
+     "tick": 1262,
+     "kind": "flap"
+    },
+    {
+     "tick": 1286,
+     "kind": "flap"
+    },
+    {
+     "tick": 1310,
+     "kind": "flap"
+    },
+    {
+     "tick": 1334,
+     "kind": "flap"
+    },
+    {
+     "tick": 1358,
+     "kind": "flap"
+    },
+    {
+     "tick": 1382,
+     "kind": "flap"
+    },
+    {
+     "tick": 1406,
+     "kind": "flap"
+    },
+    {
+     "tick": 1430,
+     "kind": "flap"
+    },
+    {
+     "tick": 1454,
+     "kind": "flap"
+    },
+    {
+     "tick": 1478,
+     "kind": "flap"
+    },
+    {
+     "tick": 1502,
+     "kind": "flap"
+    },
+    {
+     "tick": 1526,
+     "kind": "flap"
+    },
+    {
+     "tick": 1550,
+     "kind": "flap"
+    },
+    {
+     "tick": 1574,
+     "kind": "flap"
+    },
+    {
+     "tick": 1598,
+     "kind": "flap"
+    },
+    {
+     "tick": 1622,
+     "kind": "flap"
+    },
+    {
+     "tick": 1646,
+     "kind": "flap"
+    },
+    {
+     "tick": 1670,
+     "kind": "flap"
+    },
+    {
+     "tick": 1694,
+     "kind": "flap"
+    },
+    {
+     "tick": 1718,
+     "kind": "flap"
+    },
+    {
+     "tick": 1742,
+     "kind": "flap"
+    },
+    {
+     "tick": 1766,
+     "kind": "flap"
+    },
+    {
+     "tick": 1843,
+     "kind": "flap"
+    },
+    {
+     "tick": 1923,
+     "kind": "flap"
+    },
+    {
+     "tick": 2002,
+     "kind": "flap"
+    },
+    {
+     "tick": 2628,
+     "kind": "flap"
+    },
+    {
+     "tick": 2691,
+     "kind": "flap"
+    },
+    {
+     "tick": 3409,
+     "kind": "flap"
+    },
+    {
+     "tick": 3487,
+     "kind": "flap"
+    },
+    {
+     "tick": 3882,
+     "kind": "flap"
+    },
+    {
+     "tick": 4524,
+     "kind": "flap"
+    },
+    {
+     "tick": 4604,
+     "kind": "flap"
+    },
+    {
+     "tick": 4682,
+     "kind": "flap"
+    }
+   ]
+  },
+  "note": "3256.8 m"
+ },
+ "gull": {
+  "record": {
+   "day": "2026-11-12",
+   "flier": "balanced",
+   "power": 900,
+   "angle": 300,
+   "inputs": [
+    {
+     "tick": 387,
+     "kind": "flap"
+    },
+    {
+     "tick": 784,
+     "kind": "flap"
+    },
+    {
+     "tick": 891,
+     "kind": "flap"
+    },
+    {
+     "tick": 1035,
+     "kind": "flap"
+    },
+    {
+     "tick": 1070,
+     "kind": "flap"
+    },
+    {
+     "tick": 1094,
+     "kind": "flap"
+    },
+    {
+     "tick": 1118,
+     "kind": "flap"
+    },
+    {
+     "tick": 1142,
+     "kind": "flap"
+    },
+    {
+     "tick": 1166,
+     "kind": "flap"
+    },
+    {
+     "tick": 1190,
+     "kind": "flap"
+    },
+    {
+     "tick": 1214,
+     "kind": "flap"
+    },
+    {
+     "tick": 1238,
+     "kind": "flap"
+    },
+    {
+     "tick": 1262,
+     "kind": "flap"
+    },
+    {
+     "tick": 1286,
+     "kind": "flap"
+    },
+    {
+     "tick": 1310,
+     "kind": "flap"
+    },
+    {
+     "tick": 1334,
+     "kind": "flap"
+    },
+    {
+     "tick": 1358,
+     "kind": "flap"
+    },
+    {
+     "tick": 1382,
+     "kind": "flap"
+    },
+    {
+     "tick": 1406,
+     "kind": "flap"
+    },
+    {
+     "tick": 1430,
+     "kind": "flap"
+    },
+    {
+     "tick": 1454,
+     "kind": "flap"
+    },
+    {
+     "tick": 1478,
+     "kind": "flap"
+    },
+    {
+     "tick": 1502,
+     "kind": "flap"
+    },
+    {
+     "tick": 1526,
+     "kind": "flap"
+    },
+    {
+     "tick": 1550,
+     "kind": "flap"
+    },
+    {
+     "tick": 1574,
+     "kind": "flap"
+    },
+    {
+     "tick": 1598,
+     "kind": "flap"
+    },
+    {
+     "tick": 1622,
+     "kind": "flap"
+    },
+    {
+     "tick": 1646,
+     "kind": "flap"
+    },
+    {
+     "tick": 1670,
+     "kind": "flap"
+    },
+    {
+     "tick": 1694,
+     "kind": "flap"
+    },
+    {
+     "tick": 1718,
+     "kind": "flap"
+    },
+    {
+     "tick": 1742,
+     "kind": "flap"
+    },
+    {
+     "tick": 1766,
+     "kind": "flap"
+    },
+    {
+     "tick": 1843,
+     "kind": "flap"
+    },
+    {
+     "tick": 1923,
+     "kind": "flap"
+    },
+    {
+     "tick": 2002,
+     "kind": "flap"
+    },
+    {
+     "tick": 2628,
+     "kind": "flap"
+    },
+    {
+     "tick": 2691,
+     "kind": "flap"
+    },
+    {
+     "tick": 3409,
+     "kind": "flap"
+    },
+    {
+     "tick": 3487,
+     "kind": "flap"
+    },
+    {
+     "tick": 3882,
+     "kind": "flap"
+    },
+    {
+     "tick": 4524,
+     "kind": "flap"
+    },
+    {
+     "tick": 4604,
+     "kind": "flap"
+    },
+    {
+     "tick": 4682,
+     "kind": "flap"
+    }
+   ]
+  },
+  "note": "3256.8 m"
+ },
+ "rocketknight": {
+  "record": {
+   "day": "2026-11-12",
+   "flier": "balanced",
+   "power": 900,
+   "angle": 300,
+   "inputs": [
+    {
+     "tick": 387,
+     "kind": "flap"
+    },
+    {
+     "tick": 784,
+     "kind": "flap"
+    },
+    {
+     "tick": 891,
+     "kind": "flap"
+    },
+    {
+     "tick": 1035,
+     "kind": "flap"
+    },
+    {
+     "tick": 1070,
+     "kind": "flap"
+    },
+    {
+     "tick": 1094,
+     "kind": "flap"
+    },
+    {
+     "tick": 1118,
+     "kind": "flap"
+    },
+    {
+     "tick": 1142,
+     "kind": "flap"
+    },
+    {
+     "tick": 1166,
+     "kind": "flap"
+    },
+    {
+     "tick": 1190,
+     "kind": "flap"
+    },
+    {
+     "tick": 1214,
+     "kind": "flap"
+    },
+    {
+     "tick": 1238,
+     "kind": "flap"
+    },
+    {
+     "tick": 1262,
+     "kind": "flap"
+    },
+    {
+     "tick": 1286,
+     "kind": "flap"
+    },
+    {
+     "tick": 1310,
+     "kind": "flap"
+    },
+    {
+     "tick": 1334,
+     "kind": "flap"
+    },
+    {
+     "tick": 1358,
+     "kind": "flap"
+    },
+    {
+     "tick": 1382,
+     "kind": "flap"
+    },
+    {
+     "tick": 1406,
+     "kind": "flap"
+    },
+    {
+     "tick": 1430,
+     "kind": "flap"
+    },
+    {
+     "tick": 1454,
+     "kind": "flap"
+    },
+    {
+     "tick": 1478,
+     "kind": "flap"
+    },
+    {
+     "tick": 1502,
+     "kind": "flap"
+    },
+    {
+     "tick": 1526,
+     "kind": "flap"
+    },
+    {
+     "tick": 1550,
+     "kind": "flap"
+    },
+    {
+     "tick": 1574,
+     "kind": "flap"
+    },
+    {
+     "tick": 1598,
+     "kind": "flap"
+    },
+    {
+     "tick": 1622,
+     "kind": "flap"
+    },
+    {
+     "tick": 1646,
+     "kind": "flap"
+    },
+    {
+     "tick": 1670,
+     "kind": "flap"
+    },
+    {
+     "tick": 1694,
+     "kind": "flap"
+    },
+    {
+     "tick": 1718,
+     "kind": "flap"
+    },
+    {
+     "tick": 1742,
+     "kind": "flap"
+    },
+    {
+     "tick": 1766,
+     "kind": "flap"
+    },
+    {
+     "tick": 1843,
+     "kind": "flap"
+    },
+    {
+     "tick": 1923,
+     "kind": "flap"
+    },
+    {
+     "tick": 2002,
+     "kind": "flap"
+    },
+    {
+     "tick": 2628,
+     "kind": "flap"
+    },
+    {
+     "tick": 2691,
+     "kind": "flap"
+    },
+    {
+     "tick": 3409,
+     "kind": "flap"
+    },
+    {
+     "tick": 3487,
+     "kind": "flap"
+    },
+    {
+     "tick": 3882,
+     "kind": "flap"
+    },
+    {
+     "tick": 4524,
+     "kind": "flap"
+    },
+    {
+     "tick": 4604,
+     "kind": "flap"
+    },
+    {
+     "tick": 4682,
+     "kind": "flap"
+    }
+   ]
+  },
+  "note": "3256.8 m"
+ },
+ "best": {
+  "record": {
+   "day": "2026-11-12",
+   "flier": "balanced",
+   "power": 900,
+   "angle": 300,
+   "inputs": [
+    {
+     "tick": 393,
+     "kind": "flap"
+    },
+    {
+     "tick": 799,
+     "kind": "flap"
+    },
+    {
+     "tick": 916,
+     "kind": "flap"
+    },
+    {
+     "tick": 1045,
+     "kind": "flap"
+    },
+    {
+     "tick": 1077,
+     "kind": "flap"
+    },
+    {
+     "tick": 1080,
+     "kind": "flap"
+    },
+    {
+     "tick": 1104,
+     "kind": "flap"
+    },
+    {
+     "tick": 1128,
+     "kind": "flap"
+    },
+    {
+     "tick": 1152,
+     "kind": "flap"
+    },
+    {
+     "tick": 1176,
+     "kind": "flap"
+    },
+    {
+     "tick": 1200,
+     "kind": "flap"
+    },
+    {
+     "tick": 1224,
+     "kind": "flap"
+    },
+    {
+     "tick": 1248,
+     "kind": "flap"
+    },
+    {
+     "tick": 1272,
+     "kind": "flap"
+    },
+    {
+     "tick": 1296,
+     "kind": "flap"
+    },
+    {
+     "tick": 1320,
+     "kind": "flap"
+    },
+    {
+     "tick": 1344,
+     "kind": "flap"
+    },
+    {
+     "tick": 1368,
+     "kind": "flap"
+    },
+    {
+     "tick": 1392,
+     "kind": "flap"
+    },
+    {
+     "tick": 1416,
+     "kind": "flap"
+    },
+    {
+     "tick": 1440,
+     "kind": "flap"
+    },
+    {
+     "tick": 1464,
+     "kind": "flap"
+    },
+    {
+     "tick": 1488,
+     "kind": "flap"
+    },
+    {
+     "tick": 1512,
+     "kind": "flap"
+    },
+    {
+     "tick": 1536,
+     "kind": "flap"
+    },
+    {
+     "tick": 1560,
+     "kind": "flap"
+    },
+    {
+     "tick": 1584,
+     "kind": "flap"
+    },
+    {
+     "tick": 1608,
+     "kind": "flap"
+    },
+    {
+     "tick": 1632,
+     "kind": "flap"
+    },
+    {
+     "tick": 1656,
+     "kind": "flap"
+    },
+    {
+     "tick": 1680,
+     "kind": "flap"
+    },
+    {
+     "tick": 1704,
+     "kind": "flap"
+    },
+    {
+     "tick": 1728,
+     "kind": "flap"
+    },
+    {
+     "tick": 1752,
+     "kind": "flap"
+    },
+    {
+     "tick": 1776,
+     "kind": "flap"
+    },
+    {
+     "tick": 1852,
+     "kind": "flap"
+    },
+    {
+     "tick": 1947,
+     "kind": "flap"
+    },
+    {
+     "tick": 2041,
+     "kind": "flap"
+    }
+   ]
+  },
+  "note": "1366.4 m"
+ },
+ "bouncy": {
+  "record": {
+   "day": "2026-11-12",
+   "flier": "balanced",
+   "power": 900,
+   "angle": 300,
+   "inputs": [
+    {
+     "tick": 387,
+     "kind": "flap"
+    },
+    {
+     "tick": 776,
+     "kind": "flap"
+    },
+    {
+     "tick": 890,
+     "kind": "flap"
+    },
+    {
+     "tick": 1034,
+     "kind": "flap"
+    },
+    {
+     "tick": 1070,
+     "kind": "flap"
+    },
+    {
+     "tick": 1094,
+     "kind": "flap"
+    },
+    {
+     "tick": 1118,
+     "kind": "flap"
+    },
+    {
+     "tick": 1142,
+     "kind": "flap"
+    },
+    {
+     "tick": 1166,
+     "kind": "flap"
+    },
+    {
+     "tick": 1190,
+     "kind": "flap"
+    },
+    {
+     "tick": 1214,
+     "kind": "flap"
+    },
+    {
+     "tick": 1238,
+     "kind": "flap"
+    },
+    {
+     "tick": 1262,
+     "kind": "flap"
+    },
+    {
+     "tick": 1286,
+     "kind": "flap"
+    },
+    {
+     "tick": 1310,
+     "kind": "flap"
+    },
+    {
+     "tick": 1334,
+     "kind": "flap"
+    },
+    {
+     "tick": 1358,
+     "kind": "flap"
+    },
+    {
+     "tick": 1382,
+     "kind": "flap"
+    },
+    {
+     "tick": 1406,
+     "kind": "flap"
+    },
+    {
+     "tick": 1430,
+     "kind": "flap"
+    },
+    {
+     "tick": 1454,
+     "kind": "flap"
+    },
+    {
+     "tick": 1478,
+     "kind": "flap"
+    },
+    {
+     "tick": 1502,
+     "kind": "flap"
+    },
+    {
+     "tick": 1526,
+     "kind": "flap"
+    },
+    {
+     "tick": 1550,
+     "kind": "flap"
+    },
+    {
+     "tick": 1574,
+     "kind": "flap"
+    },
+    {
+     "tick": 1598,
+     "kind": "flap"
+    },
+    {
+     "tick": 1622,
+     "kind": "flap"
+    },
+    {
+     "tick": 1646,
+     "kind": "flap"
+    },
+    {
+     "tick": 1670,
+     "kind": "flap"
+    },
+    {
+     "tick": 1694,
+     "kind": "flap"
+    },
+    {
+     "tick": 1718,
+     "kind": "flap"
+    },
+    {
+     "tick": 1742,
+     "kind": "flap"
+    },
+    {
+     "tick": 1766,
+     "kind": "flap"
+    },
+    {
+     "tick": 1843,
+     "kind": "flap"
+    },
+    {
+     "tick": 1909,
+     "kind": "flap"
+    },
+    {
+     "tick": 1973,
+     "kind": "flap"
+    },
+    {
+     "tick": 2675,
+     "kind": "flap"
+    },
+    {
+     "tick": 2709,
+     "kind": "flap"
+    },
+    {
+     "tick": 3416,
+     "kind": "flap"
+    },
+    {
+     "tick": 3479,
+     "kind": "flap"
+    },
+    {
+     "tick": 3893,
+     "kind": "flap"
+    },
+    {
+     "tick": 4200,
+     "kind": "flap"
+    }
+   ]
+  },
+  "note": "3087 m"
+ },
+ "combo8": {
+  "record": {
+   "day": "2026-11-12",
+   "flier": "balanced",
+   "power": 900,
+   "angle": 400,
+   "inputs": [
+    {
+     "tick": 333,
+     "kind": "flap"
+    },
+    {
+     "tick": 402,
+     "kind": "flap"
+    },
+    {
+     "tick": 681,
+     "kind": "flap"
+    },
+    {
+     "tick": 739,
+     "kind": "flap"
+    },
+    {
+     "tick": 874,
+     "kind": "flap"
+    },
+    {
+     "tick": 1072,
+     "kind": "flap"
+    },
+    {
+     "tick": 1129,
+     "kind": "flap"
+    },
+    {
+     "tick": 1264,
+     "kind": "flap"
+    },
+    {
+     "tick": 2294,
+     "kind": "flap"
+    },
+    {
+     "tick": 2372,
+     "kind": "flap"
+    },
+    {
+     "tick": 2672,
+     "kind": "flap"
+    },
+    {
+     "tick": 3389,
+     "kind": "flap"
+    },
+    {
+     "tick": 3577,
+     "kind": "flap"
+    },
+    {
+     "tick": 3871,
+     "kind": "flap"
+    },
+    {
+     "tick": 4347,
+     "kind": "flap"
+    },
+    {
+     "tick": 4426,
+     "kind": "flap"
+    },
+    {
+     "tick": 4505,
+     "kind": "flap"
+    },
+    {
+     "tick": 5277,
+     "kind": "flap"
+    }
+   ]
+  },
+  "note": "3021.8 m"
+ },
+ "cloud": {
+  "record": {
+   "day": "2026-11-12",
+   "flier": "balanced",
+   "power": 900,
+   "angle": 450,
+   "inputs": [
+    {
+     "tick": 356,
+     "kind": "flap"
+    },
+    {
+     "tick": 428,
+     "kind": "flap"
+    },
+    {
+     "tick": 712,
+     "kind": "flap"
+    },
+    {
+     "tick": 769,
+     "kind": "flap"
+    },
+    {
+     "tick": 931,
+     "kind": "flap"
+    },
+    {
+     "tick": 1209,
+     "kind": "flap"
+    },
+    {
+     "tick": 1300,
+     "kind": "flap"
+    },
+    {
+     "tick": 1502,
+     "kind": "flap"
+    },
+    {
+     "tick": 1944,
+     "kind": "flap"
+    },
+    {
+     "tick": 2033,
+     "kind": "flap"
+    },
+    {
+     "tick": 2634,
+     "kind": "flap"
+    },
+    {
+     "tick": 2961,
+     "kind": "flap"
+    },
+    {
+     "tick": 3029,
+     "kind": "flap"
+    },
+    {
+     "tick": 3341,
+     "kind": "flap"
+    },
+    {
+     "tick": 3674,
+     "kind": "flap"
+    },
+    {
+     "tick": 4157,
+     "kind": "flap"
+    }
+   ]
+  },
+  "note": "2600.8 m"
+ },
+ "combo5": {
+  "record": {
+   "day": "2026-11-12",
+   "flier": "balanced",
+   "power": 900,
+   "angle": 500,
+   "inputs": [
+    {
+     "tick": 927,
+     "kind": "flap"
+    },
+    {
+     "tick": 1019,
+     "kind": "flap"
+    },
+    {
+     "tick": 1144,
+     "kind": "flap"
+    },
+    {
+     "tick": 1282,
+     "kind": "flap"
+    }
+   ]
+  },
+  "note": "901 m"
+ },
+ "lava": {
+  "record": {
+   "day": "2026-11-12",
+   "flier": "balanced",
+   "power": 900,
+   "angle": 500,
+   "inputs": [
+    {
+     "tick": 927,
+     "kind": "flap"
+    },
+    {
+     "tick": 1019,
+     "kind": "flap"
+    },
+    {
+     "tick": 1144,
+     "kind": "flap"
+    },
+    {
+     "tick": 1282,
+     "kind": "flap"
+    }
+   ]
+  },
+  "note": "901 m"
+ },
+ "pad": {
+  "record": {
+   "day": "2026-11-12",
+   "flier": "balanced",
+   "power": 900,
+   "angle": 600,
+   "inputs": [
+    {
+     "tick": 642,
+     "kind": "flap"
+    },
+    {
+     "tick": 696,
+     "kind": "flap"
+    },
+    {
+     "tick": 948,
+     "kind": "flap"
+    },
+    {
+     "tick": 1002,
+     "kind": "flap"
+    },
+    {
+     "tick": 1216,
+     "kind": "flap"
+    },
+    {
+     "tick": 1617,
+     "kind": "flap"
+    },
+    {
+     "tick": 1695,
+     "kind": "flap"
+    },
+    {
+     "tick": 1773,
+     "kind": "flap"
+    },
+    {
+     "tick": 2330,
+     "kind": "flap"
+    },
+    {
+     "tick": 2409,
+     "kind": "flap"
+    },
+    {
+     "tick": 3075,
+     "kind": "flap"
+    },
+    {
+     "tick": 3140,
+     "kind": "flap"
+    },
+    {
+     "tick": 4138,
+     "kind": "flap"
+    },
+    {
+     "tick": 4162,
+     "kind": "flap"
+    },
+    {
+     "tick": 4186,
+     "kind": "flap"
+    },
+    {
+     "tick": 4210,
+     "kind": "flap"
+    },
+    {
+     "tick": 4234,
+     "kind": "flap"
+    },
+    {
+     "tick": 4258,
+     "kind": "flap"
+    },
+    {
+     "tick": 4282,
+     "kind": "flap"
+    },
+    {
+     "tick": 4306,
+     "kind": "flap"
+    },
+    {
+     "tick": 4330,
+     "kind": "flap"
+    },
+    {
+     "tick": 4354,
+     "kind": "flap"
+    },
+    {
+     "tick": 4378,
+     "kind": "flap"
+    },
+    {
+     "tick": 4402,
+     "kind": "flap"
+    },
+    {
+     "tick": 4426,
+     "kind": "flap"
+    },
+    {
+     "tick": 4450,
+     "kind": "flap"
+    },
+    {
+     "tick": 4474,
+     "kind": "flap"
+    },
+    {
+     "tick": 4498,
+     "kind": "flap"
+    },
+    {
+     "tick": 4522,
+     "kind": "flap"
+    },
+    {
+     "tick": 4546,
+     "kind": "flap"
+    },
+    {
+     "tick": 4570,
+     "kind": "flap"
+    },
+    {
+     "tick": 4594,
+     "kind": "flap"
+    },
+    {
+     "tick": 5031,
+     "kind": "flap"
+    },
+    {
+     "tick": 5111,
+     "kind": "flap"
+    },
+    {
+     "tick": 5190,
+     "kind": "flap"
+    },
+    {
+     "tick": 5201,
+     "kind": "flap"
+    },
+    {
+     "tick": 6009,
+     "kind": "flap"
+    },
+    {
+     "tick": 6088,
+     "kind": "flap"
+    },
+    {
+     "tick": 6333,
+     "kind": "flap"
+    }
+   ]
+  },
+  "note": "4522.7 m"
+ },
+ "mine": {
+  "record": {
+   "day": "2026-11-12",
+   "flier": "heavy",
+   "power": 900,
+   "angle": 450,
+   "inputs": [
+    {
+     "tick": 457,
+     "kind": "flap"
+    },
+    {
+     "tick": 573,
+     "kind": "flap"
+    },
+    {
+     "tick": 747,
+     "kind": "flap"
+    },
+    {
+     "tick": 756,
+     "kind": "flap"
+    },
+    {
+     "tick": 1231,
+     "kind": "flap"
+    },
+    {
+     "tick": 1309,
+     "kind": "flap"
+    },
+    {
+     "tick": 1387,
+     "kind": "flap"
+    },
+    {
+     "tick": 1708,
+     "kind": "flap"
+    },
+    {
+     "tick": 1732,
+     "kind": "flap"
+    },
+    {
+     "tick": 1756,
+     "kind": "flap"
+    },
+    {
+     "tick": 1780,
+     "kind": "flap"
+    },
+    {
+     "tick": 1804,
+     "kind": "flap"
+    },
+    {
+     "tick": 1828,
+     "kind": "flap"
+    },
+    {
+     "tick": 1852,
+     "kind": "flap"
+    },
+    {
+     "tick": 1876,
+     "kind": "flap"
+    },
+    {
+     "tick": 1900,
+     "kind": "flap"
+    },
+    {
+     "tick": 1924,
+     "kind": "flap"
+    },
+    {
+     "tick": 1948,
+     "kind": "flap"
+    },
+    {
+     "tick": 1972,
+     "kind": "flap"
+    },
+    {
+     "tick": 1996,
+     "kind": "flap"
+    },
+    {
+     "tick": 2020,
+     "kind": "flap"
+    },
+    {
+     "tick": 2044,
+     "kind": "flap"
+    },
+    {
+     "tick": 2068,
+     "kind": "flap"
+    },
+    {
+     "tick": 2092,
+     "kind": "flap"
+    },
+    {
+     "tick": 2116,
+     "kind": "flap"
+    },
+    {
+     "tick": 2140,
+     "kind": "flap"
+    },
+    {
+     "tick": 2141,
+     "kind": "flap"
+    },
+    {
+     "tick": 2165,
+     "kind": "flap"
+    },
+    {
+     "tick": 2189,
+     "kind": "flap"
+    },
+    {
+     "tick": 2213,
+     "kind": "flap"
+    },
+    {
+     "tick": 2237,
+     "kind": "flap"
+    },
+    {
+     "tick": 2261,
+     "kind": "flap"
+    },
+    {
+     "tick": 2511,
+     "kind": "flap"
+    },
+    {
+     "tick": 2535,
+     "kind": "flap"
+    },
+    {
+     "tick": 2662,
+     "kind": "flap"
+    },
+    {
+     "tick": 2741,
+     "kind": "flap"
+    },
+    {
+     "tick": 3236,
+     "kind": "flap"
+    },
+    {
+     "tick": 3390,
+     "kind": "flap"
+    },
+    {
+     "tick": 3468,
+     "kind": "flap"
+    }
+   ]
+  },
+  "note": "2567.3 m"
+ },
+ "cannon": {
+  "record": {
+   "day": "2026-11-12",
+   "flier": "heavy",
+   "power": 900,
+   "angle": 450,
+   "inputs": [
+    {
+     "tick": 344,
+     "kind": "flap"
+    },
+    {
+     "tick": 414,
+     "kind": "flap"
+    },
+    {
+     "tick": 1373,
+     "kind": "flap"
+    },
+    {
+     "tick": 1488,
+     "kind": "flap"
+    },
+    {
+     "tick": 1611,
+     "kind": "flap"
+    },
+    {
+     "tick": 1834,
+     "kind": "flap"
+    },
+    {
+     "tick": 1927,
+     "kind": "flap"
+    },
+    {
+     "tick": 2636,
+     "kind": "flap"
+    },
+    {
+     "tick": 2651,
+     "kind": "flap"
+    },
+    {
+     "tick": 2675,
+     "kind": "flap"
+    },
+    {
+     "tick": 2699,
+     "kind": "flap"
+    },
+    {
+     "tick": 2723,
+     "kind": "flap"
+    },
+    {
+     "tick": 2747,
+     "kind": "flap"
+    },
+    {
+     "tick": 2771,
+     "kind": "flap"
+    },
+    {
+     "tick": 2795,
+     "kind": "flap"
+    },
+    {
+     "tick": 2819,
+     "kind": "flap"
+    },
+    {
+     "tick": 2843,
+     "kind": "flap"
+    },
+    {
+     "tick": 2867,
+     "kind": "flap"
+    },
+    {
+     "tick": 2891,
+     "kind": "flap"
+    },
+    {
+     "tick": 2915,
+     "kind": "flap"
+    },
+    {
+     "tick": 2939,
+     "kind": "flap"
+    },
+    {
+     "tick": 2963,
+     "kind": "flap"
+    },
+    {
+     "tick": 2987,
+     "kind": "flap"
+    },
+    {
+     "tick": 3011,
+     "kind": "flap"
+    },
+    {
+     "tick": 3035,
+     "kind": "flap"
+    },
+    {
+     "tick": 3059,
+     "kind": "flap"
+    },
+    {
+     "tick": 3083,
+     "kind": "flap"
+    },
+    {
+     "tick": 3107,
+     "kind": "flap"
+    },
+    {
+     "tick": 3645,
+     "kind": "flap"
+    },
+    {
+     "tick": 3740,
+     "kind": "flap"
+    },
+    {
+     "tick": 3834,
+     "kind": "flap"
+    }
+   ]
+  },
+  "note": "3103.7 m"
+ },
+ "combo3": {
+  "record": {
+   "day": "2026-11-12",
+   "flier": "heavy",
+   "power": 900,
+   "angle": 500,
+   "inputs": [
+    {
+     "tick": 421,
+     "kind": "flap"
+    },
+    {
+     "tick": 718,
+     "kind": "flap"
+    },
+    {
+     "tick": 816,
+     "kind": "flap"
+    },
+    {
+     "tick": 873,
+     "kind": "flap"
+    },
+    {
+     "tick": 1397,
+     "kind": "flap"
+    },
+    {
+     "tick": 1462,
+     "kind": "flap"
+    },
+    {
+     "tick": 1526,
+     "kind": "flap"
+    },
+    {
+     "tick": 2158,
+     "kind": "flap"
+    },
+    {
+     "tick": 2223,
+     "kind": "flap"
+    },
+    {
+     "tick": 2287,
+     "kind": "flap"
+    },
+    {
+     "tick": 3010,
+     "kind": "flap"
+    },
+    {
+     "tick": 3047,
+     "kind": "flap"
+    },
+    {
+     "tick": 3842,
+     "kind": "flap"
+    },
+    {
+     "tick": 3907,
+     "kind": "flap"
+    },
+    {
+     "tick": 4487,
+     "kind": "flap"
+    },
+    {
+     "tick": 4516,
+     "kind": "flap"
+    },
+    {
+     "tick": 4602,
+     "kind": "flap"
+    }
+   ]
+  },
+  "note": "3203.9 m"
+ },
+ "cannonball": {
+  "record": {
+   "day": "2026-11-13",
+   "flier": "balanced",
+   "power": 900,
+   "angle": 300,
+   "inputs": [
+    {
+     "tick": 415,
+     "kind": "flap"
+    },
+    {
+     "tick": 452,
+     "kind": "flap"
+    },
+    {
+     "tick": 1016,
+     "kind": "flap"
+    },
+    {
+     "tick": 1115,
+     "kind": "flap"
+    },
+    {
+     "tick": 1215,
+     "kind": "flap"
+    },
+    {
+     "tick": 1931,
+     "kind": "flap"
+    },
+    {
+     "tick": 2037,
+     "kind": "flap"
+    },
+    {
+     "tick": 2113,
+     "kind": "flap"
+    },
+    {
+     "tick": 2352,
+     "kind": "flap"
+    }
+   ]
+  },
+  "note": "1972.1 m"
+ },
+ "bird": {
+  "record": {
+   "day": "2026-11-13",
+   "flier": "heavy",
+   "power": 900,
+   "angle": 350,
+   "inputs": [
+    {
+     "tick": 403,
+     "kind": "flap"
+    },
+    {
+     "tick": 540,
+     "kind": "flap"
+    },
+    {
+     "tick": 856,
+     "kind": "flap"
+    },
+    {
+     "tick": 1387,
+     "kind": "flap"
+    },
+    {
+     "tick": 1548,
+     "kind": "flap"
+    },
+    {
+     "tick": 1611,
+     "kind": "flap"
+    },
+    {
+     "tick": 1920,
+     "kind": "flap"
+    },
+    {
+     "tick": 2007,
+     "kind": "flap"
+    },
+    {
+     "tick": 2158,
+     "kind": "flap"
+    },
+    {
+     "tick": 2268,
+     "kind": "flap"
+    },
+    {
+     "tick": 2585,
+     "kind": "flap"
+    },
+    {
+     "tick": 2804,
+     "kind": "flap"
+    },
+    {
+     "tick": 2868,
+     "kind": "flap"
+    }
+   ]
+  },
+  "note": "1901.2 m"
+ },
+ "short": {
+  "record": {
+   "day": "2026-11-24",
+   "flier": "balanced",
+   "power": 900,
+   "angle": 400,
+   "inputs": []
+  },
+  "note": "1026.9 m"
+ },
+ "sky-high": {
+  "record": {
+   "day": "2026-11-18",
+   "flier": "jester",
+   "power": 880,
+   "angle": 290,
+   "inputs": [
+    {
+     "tick": 287,
+     "kind": "flap"
+    },
+    {
+     "tick": 335,
+     "kind": "flap"
+    },
+    {
+     "tick": 473,
+     "kind": "flap"
+    },
+    {
+     "tick": 715,
+     "kind": "flap"
+    },
+    {
+     "tick": 779,
+     "kind": "flap"
+    },
+    {
+     "tick": 953,
+     "kind": "flap"
+    },
+    {
+     "tick": 1285,
+     "kind": "flap"
+    },
+    {
+     "tick": 1635,
+     "kind": "flap"
+    },
+    {
+     "tick": 2479,
+     "kind": "flap"
+    },
+    {
+     "tick": 2539,
+     "kind": "flap"
+    },
+    {
+     "tick": 2713,
+     "kind": "flap"
+    },
+    {
+     "tick": 3072,
+     "kind": "flap"
+    },
+    {
+     "tick": 3189,
+     "kind": "flap"
+    },
+    {
+     "tick": 3429,
+     "kind": "flap"
+    },
+    {
+     "tick": 5047,
+     "kind": "flap"
+    },
+    {
+     "tick": 5348,
+     "kind": "flap"
+    },
+    {
+     "tick": 6819,
+     "kind": "flap"
+    },
+    {
+     "tick": 7083,
+     "kind": "flap"
+    }
+   ]
+  },
+  "note": "sky-high: tick 5934, peak 372 m"
+ },
+ "sky-puff": {
+  "record": {
+   "day": "2026-11-24",
+   "flier": "priest",
+   "power": 880,
+   "angle": 440,
+   "inputs": [
+    {
+     "tick": 605,
+     "kind": "flap"
+    },
+    {
+     "tick": 863,
+     "kind": "flap"
+    },
+    {
+     "tick": 1152,
+     "kind": "flap"
+    },
+    {
+     "tick": 1703,
+     "kind": "flap"
+    },
+    {
+     "tick": 1783,
+     "kind": "flap"
+    },
+    {
+     "tick": 1862,
+     "kind": "flap"
+    },
+    {
+     "tick": 2012,
+     "kind": "flap"
+    }
+   ]
+  },
+  "note": "sky-puff: tick 1219, peak 90 m"
+ },
+ "sky-geese": {
+  "record": {
+   "day": "2026-11-16",
+   "flier": "king",
+   "power": 880,
+   "angle": 500,
+   "inputs": [
+    {
+     "tick": 665,
+     "kind": "flap"
+    },
+    {
+     "tick": 850,
+     "kind": "flap"
+    },
+    {
+     "tick": 984,
+     "kind": "flap"
+    },
+    {
+     "tick": 1270,
+     "kind": "flap"
+    },
+    {
+     "tick": 1498,
+     "kind": "flap"
+    },
+    {
+     "tick": 2081,
+     "kind": "flap"
+    },
+    {
+     "tick": 2328,
+     "kind": "flap"
+    },
+    {
+     "tick": 2421,
+     "kind": "flap"
+    },
+    {
+     "tick": 2517,
+     "kind": "flap"
+    },
+    {
+     "tick": 2767,
+     "kind": "flap"
+    },
+    {
+     "tick": 2791,
+     "kind": "flap"
+    },
+    {
+     "tick": 2815,
+     "kind": "flap"
+    },
+    {
+     "tick": 2839,
+     "kind": "flap"
+    },
+    {
+     "tick": 2863,
+     "kind": "flap"
+    },
+    {
+     "tick": 2887,
+     "kind": "flap"
+    },
+    {
+     "tick": 2911,
+     "kind": "flap"
+    },
+    {
+     "tick": 2935,
+     "kind": "flap"
+    },
+    {
+     "tick": 2959,
+     "kind": "flap"
+    },
+    {
+     "tick": 2983,
+     "kind": "flap"
+    },
+    {
+     "tick": 3007,
+     "kind": "flap"
+    },
+    {
+     "tick": 3031,
+     "kind": "flap"
+    },
+    {
+     "tick": 3055,
+     "kind": "flap"
+    },
+    {
+     "tick": 3079,
+     "kind": "flap"
+    },
+    {
+     "tick": 3103,
+     "kind": "flap"
+    },
+    {
+     "tick": 3127,
+     "kind": "flap"
+    },
+    {
+     "tick": 3151,
+     "kind": "flap"
+    },
+    {
+     "tick": 3175,
+     "kind": "flap"
+    },
+    {
+     "tick": 3199,
+     "kind": "flap"
+    },
+    {
+     "tick": 3223,
+     "kind": "flap"
+    },
+    {
+     "tick": 3247,
+     "kind": "flap"
+    },
+    {
+     "tick": 3271,
+     "kind": "flap"
+    },
+    {
+     "tick": 3295,
+     "kind": "flap"
+    },
+    {
+     "tick": 3319,
+     "kind": "flap"
+    },
+    {
+     "tick": 3343,
+     "kind": "flap"
+    },
+    {
+     "tick": 3367,
+     "kind": "flap"
+    },
+    {
+     "tick": 3391,
+     "kind": "flap"
+    },
+    {
+     "tick": 3415,
+     "kind": "flap"
+    },
+    {
+     "tick": 3439,
+     "kind": "flap"
+    },
+    {
+     "tick": 3463,
+     "kind": "flap"
+    },
+    {
+     "tick": 4115,
+     "kind": "flap"
+    },
+    {
+     "tick": 4597,
+     "kind": "flap"
+    },
+    {
+     "tick": 4692,
+     "kind": "flap"
+    },
+    {
+     "tick": 5031,
+     "kind": "flap"
+    }
+   ]
+  },
+  "note": "sky-geese: tick 3303, peak 274 m"
+ },
+ "sky-stream": {
+  "record": {
+   "day": "2026-11-25",
+   "flier": "wizard",
+   "power": 880,
+   "angle": 440,
+   "inputs": [
+    {
+     "tick": 932,
+     "kind": "flap"
+    },
+    {
+     "tick": 1349,
+     "kind": "flap"
+    },
+    {
+     "tick": 1516,
+     "kind": "flap"
+    },
+    {
+     "tick": 1940,
+     "kind": "flap"
+    },
+    {
+     "tick": 2111,
+     "kind": "flap"
+    },
+    {
+     "tick": 2249,
+     "kind": "flap"
+    },
+    {
+     "tick": 2657,
+     "kind": "flap"
+    },
+    {
+     "tick": 2681,
+     "kind": "flap"
+    },
+    {
+     "tick": 2705,
+     "kind": "flap"
+    },
+    {
+     "tick": 2729,
+     "kind": "flap"
+    },
+    {
+     "tick": 2753,
+     "kind": "flap"
+    },
+    {
+     "tick": 2777,
+     "kind": "flap"
+    },
+    {
+     "tick": 2801,
+     "kind": "flap"
+    },
+    {
+     "tick": 2825,
+     "kind": "flap"
+    },
+    {
+     "tick": 2849,
+     "kind": "flap"
+    },
+    {
+     "tick": 2873,
+     "kind": "flap"
+    },
+    {
+     "tick": 2897,
+     "kind": "flap"
+    },
+    {
+     "tick": 2921,
+     "kind": "flap"
+    },
+    {
+     "tick": 2945,
+     "kind": "flap"
+    },
+    {
+     "tick": 2969,
+     "kind": "flap"
+    },
+    {
+     "tick": 2993,
+     "kind": "flap"
+    },
+    {
+     "tick": 3017,
+     "kind": "flap"
+    },
+    {
+     "tick": 3041,
+     "kind": "flap"
+    },
+    {
+     "tick": 3065,
+     "kind": "flap"
+    },
+    {
+     "tick": 3089,
+     "kind": "flap"
+    },
+    {
+     "tick": 3113,
+     "kind": "flap"
+    },
+    {
+     "tick": 3137,
+     "kind": "flap"
+    },
+    {
+     "tick": 3161,
+     "kind": "flap"
+    },
+    {
+     "tick": 3185,
+     "kind": "flap"
+    },
+    {
+     "tick": 3209,
+     "kind": "flap"
+    },
+    {
+     "tick": 3233,
+     "kind": "flap"
+    },
+    {
+     "tick": 3257,
+     "kind": "flap"
+    },
+    {
+     "tick": 3281,
+     "kind": "flap"
+    },
+    {
+     "tick": 3305,
+     "kind": "flap"
+    },
+    {
+     "tick": 3329,
+     "kind": "flap"
+    },
+    {
+     "tick": 3353,
+     "kind": "flap"
+    },
+    {
+     "tick": 3377,
+     "kind": "flap"
+    },
+    {
+     "tick": 3401,
+     "kind": "flap"
+    },
+    {
+     "tick": 3425,
+     "kind": "flap"
+    },
+    {
+     "tick": 3449,
+     "kind": "flap"
+    },
+    {
+     "tick": 3473,
+     "kind": "flap"
+    },
+    {
+     "tick": 4203,
+     "kind": "flap"
+    },
+    {
+     "tick": 4342,
+     "kind": "flap"
+    },
+    {
+     "tick": 4477,
+     "kind": "flap"
+    }
+   ]
+  },
+  "note": "sky-stream: tick 3313, peak 288 m"
+ },
+ "sky-meteor": {
+  "record": {
+   "day": "2026-11-18",
+   "flier": "jester",
+   "power": 880,
+   "angle": 290,
+   "inputs": [
+    {
+     "tick": 287,
+     "kind": "flap"
+    },
+    {
+     "tick": 335,
+     "kind": "flap"
+    },
+    {
+     "tick": 473,
+     "kind": "flap"
+    },
+    {
+     "tick": 715,
+     "kind": "flap"
+    },
+    {
+     "tick": 779,
+     "kind": "flap"
+    },
+    {
+     "tick": 953,
+     "kind": "flap"
+    },
+    {
+     "tick": 1285,
+     "kind": "flap"
+    },
+    {
+     "tick": 1635,
+     "kind": "flap"
+    },
+    {
+     "tick": 2479,
+     "kind": "flap"
+    },
+    {
+     "tick": 2539,
+     "kind": "flap"
+    },
+    {
+     "tick": 2713,
+     "kind": "flap"
+    },
+    {
+     "tick": 3072,
+     "kind": "flap"
+    },
+    {
+     "tick": 3189,
+     "kind": "flap"
+    },
+    {
+     "tick": 3429,
+     "kind": "flap"
+    },
+    {
+     "tick": 5047,
+     "kind": "flap"
+    },
+    {
+     "tick": 5348,
+     "kind": "flap"
+    },
+    {
+     "tick": 6819,
+     "kind": "flap"
+    },
+    {
+     "tick": 7083,
+     "kind": "flap"
+    }
+   ]
+  },
+  "note": "sky-meteor: tick 6585, peak 372 m"
+ },
+ "sky-climb": {
+  "record": {
+   "day": "2026-11-24",
+   "flier": "wizard",
+   "power": 880,
+   "angle": 500,
+   "inputs": [
+    {
+     "tick": 426,
+     "kind": "flap"
+    },
+    {
+     "tick": 1096,
+     "kind": "flap"
+    },
+    {
+     "tick": 1169,
+     "kind": "flap"
+    },
+    {
+     "tick": 1652,
+     "kind": "flap"
+    },
+    {
+     "tick": 2246,
+     "kind": "flap"
+    },
+    {
+     "tick": 2313,
+     "kind": "flap"
+    },
+    {
+     "tick": 2402,
+     "kind": "flap"
+    },
+    {
+     "tick": 2852,
+     "kind": "flap"
+    }
+   ]
+  },
+  "note": "sky-climb: tick 2571, peak 7429 m"
+ }
+}

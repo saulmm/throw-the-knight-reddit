@@ -1,0 +1,53 @@
+{
+  "private": true,
+  "name": "throw-the-knight",
+  "version": "0.0.0",
+  "license": "BSD-3-Clause",
+  "type": "module",
+  "scripts": {
+    "art": "tsx art/build.ts",
+    "build": "vite build",
+    "deploy": "npm run type-check && npm run lint && devvit upload",
+    "dev": "devvit playtest",
+    "dev:local": "vite --config vite.local.config.ts",
+    "lint": "eslint 'src/**/*.{ts,tsx}' 'scripts/**/*.ts' 'art/**/*.ts'",
+    "login": "devvit login",
+    "prettier": "prettier --write .",
+    "sim-report": "tsx scripts/sim-report.ts",
+    "test": "vitest run",
+    "type-check": "tsc --build",
+    "gba": "tsx art/gba/build.ts",
+    "shots": "tsx scripts/shots.ts",
+    "shots:quick": "tsx scripts/shots.ts --quick"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "dependencies": {
+    "@devvit/analytics": "0.15.3",
+    "@devvit/start": "0.15.3",
+    "@devvit/web": "0.15.3",
+    "@hono/node-server": "2.1.6",
+    "devvit": "0.15.3",
+    "hono": "4.13.17",
+    "phaser": "4.2.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "^24.13.3",
+    "@types/pngjs": "^6.0.5",
+    "eslint": "10.14.0",
+    "gifenc": "^1.0.3",
+    "globals": "17.14.0",
+    "jpeg-js": "^0.4.4",
+    "opentype.js": "^2.0.0",
+    "playwright": "^1.56.1",
+    "pngjs": "^7.0.0",
+    "prettier": "3.9.10",
+    "tsx": "^4.23.15",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.72.2",
+    "vite": "8.3.7",
+    "vitest": "^5.1.0"
+  }
+}

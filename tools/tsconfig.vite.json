@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "../dist/types/tools",
+    "tsBuildInfoFile": "../dist/types/tools/tsconfig.vite.tsbuildinfo",
+    "types": ["node"],
+    "rootDir": ".."
+  },
+  "include": ["../vite.config.ts", "../vitest.config.ts", "../vite.local.config.ts", "../src/shared/days.ts", "../src/shared/sim/rng.ts", "../src/client/gba/sheetRules.ts", "../src/shared/sim/zones.ts"],
+  "exclude": []
+}

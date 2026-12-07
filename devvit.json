@@ -1,0 +1,92 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "throw-the-knight",
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": {
+        "inline": true,
+        "entry": "splash.html"
+      },
+      "game": {
+        "entry": "game.html"
+      }
+    }
+  },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "permissions": {
+    "redis": true,
+    "reddit": {
+      "enable": true,
+      "scope": "user",
+      "asUser": ["SUBMIT_POST", "SUBMIT_COMMENT", "SUBSCRIBE_TO_SUBREDDIT"]
+    },
+    "journeys": true
+  },
+  "scheduler": {
+    "tasks": {
+      "daily-post": {
+        "endpoint": "/internal/scheduler/daily-post",
+        "cron": "5 0 * * *"
+      },
+      "daily-recap": {
+        "endpoint": "/internal/scheduler/daily-recap",
+        "cron": "50 23 * * *"
+      }
+    }
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Create today's Throw the Knight post",
+        "description": "Opens today's post; creates it if the scheduler has not",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/post-create"
+      },
+      {
+        "label": "Delete a player's game data",
+        "description": "Throw the Knight: removes one player's scores and streak",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/delete-user"
+      },
+      {
+        "label": "Review reported player objects",
+        "description": "Throw the Knight: hide name tags or remove pending placements",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/placement-reports"
+      },
+      {
+        "label": "Delete my game data",
+        "description": "Throw the Knight: removes your scores and streak",
+        "location": "post",
+        "forUserType": "user",
+        "postFilter": "currentApp",
+        "endpoint": "/internal/menu/delete-me"
+      }
+    ]
+  },
+  "forms": {
+    "deleteUserForm": "/internal/forms/delete-user",
+    "placementModForm": "/internal/forms/placement-mod"
+  },
+  "triggers": {
+    "onAppInstall": "/internal/triggers/on-app-install",
+    "onAppUpgrade": "/internal/triggers/on-app-upgrade"
+  },
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch"
+  },
+  "dev": {
+    "subreddit": "ThrowTheKnight"
+  },
+  "marketingAssets": {
+    "icon": "assets/marketing/app-icon.png"
+  }
+}

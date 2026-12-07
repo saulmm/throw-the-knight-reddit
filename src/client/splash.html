@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, width=device-width, height=device-height, user-scalable=0"
+    />
+    <title>Throw the Knight</title>
+    <link rel="stylesheet" type="text/css" href="splash.css" />
+  </head>
+  <body>
+    <main class="card" id="card">
+      <canvas class="scene" id="scene" aria-hidden="true"></canvas>
+      <h1 class="logo" id="logo"><span class="sr">Throw the Knight</span><i class="spark" id="spark"></i></h1>
+      <p class="tagline" id="tagline">Fling the knight. Hit bombs. Go far!</p>
+      <p class="day" id="day"><span class="day-num" id="day-num"></span><span class="day-date" id="day-date"></span></p>
+      <p class="tag" id="tag"></p>
+      <section class="dock" id="dock">
+        <p class="challenge" id="challenge"></p>
+        <button class="play" id="play" type="button"><span class="play-txt">Throw!</span></button>
+        <p class="by" id="by"></p>
+      </section>
+    </main>
+    <script type="module" src="splash.ts"></script>
+  </body>
+</html>

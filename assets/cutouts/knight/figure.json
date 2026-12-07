@@ -1,0 +1,139 @@
+{
+  "name": "knight",
+  "source": [
+    "getty_ms-46_fol-77v_horn-blower-snail.jpg",
+    "getty_ms-46_fol-52v_knight-lance-queen.jpg"
+  ],
+  "widthPx": 855,
+  "heightPx": 791,
+  "parts": [
+    {
+      "id": "shell",
+      "file": "shell.png",
+      "x": 0,
+      "y": 251,
+      "w": 608,
+      "h": 540,
+      "pivotX": 323.0,
+      "pivotY": 710.0,
+      "parent": null,
+      "z": 0
+    },
+    {
+      "id": "lance",
+      "file": "lance.png",
+      "x": 253,
+      "y": 0,
+      "w": 112,
+      "h": 404,
+      "pivotX": 305.0,
+      "pivotY": 393.0,
+      "parent": "torso",
+      "z": 1
+    },
+    {
+      "id": "torso",
+      "file": "torso.png",
+      "x": 211,
+      "y": 447,
+      "w": 399,
+      "h": 239,
+      "pivotX": 353.0,
+      "pivotY": 663.0,
+      "parent": "shell",
+      "z": 2
+    },
+    {
+      "id": "helm",
+      "file": "helm.png",
+      "x": 271,
+      "y": 371,
+      "w": 223,
+      "h": 163,
+      "pivotX": 378.0,
+      "pivotY": 518.0,
+      "parent": "torso",
+      "z": 3
+    },
+    {
+      "id": "arm",
+      "file": "arm.png",
+      "x": 489,
+      "y": 415,
+      "w": 366,
+      "h": 173,
+      "pivotX": 515.0,
+      "pivotY": 521.0,
+      "parent": "torso",
+      "z": 4
+    },
+    {
+      "id": "shell_front",
+      "file": "shell_front.png",
+      "x": 54,
+      "y": 646,
+      "w": 554,
+      "h": 145,
+      "pivotX": 323.0,
+      "pivotY": 710.0,
+      "parent": "shell",
+      "z": 5
+    },
+    {
+      "id": "shell_heavy",
+      "file": "shell_heavy.png",
+      "x": 0,
+      "y": 251,
+      "w": 608,
+      "h": 540,
+      "pivotX": 323.0,
+      "pivotY": 710.0,
+      "parent": null,
+      "z": 0,
+      "variant": "heavy"
+    },
+    {
+      "id": "shell_front_heavy",
+      "file": "shell_front_heavy.png",
+      "x": 54,
+      "y": 646,
+      "w": 554,
+      "h": 145,
+      "pivotX": 323.0,
+      "pivotY": 710.0,
+      "parent": "shell",
+      "z": 5,
+      "variant": "heavy"
+    },
+    {
+      "id": "shell_light",
+      "file": "shell_light.png",
+      "x": 0,
+      "y": 251,
+      "w": 608,
+      "h": 540,
+      "pivotX": 323.0,
+      "pivotY": 710.0,
+      "parent": null,
+      "z": 0,
+      "variant": "light"
+    },
+    {
+      "id": "shell_front_light",
+      "file": "shell_front_light.png",
+      "x": 54,
+      "y": 646,
+      "w": 554,
+      "h": 145,
+      "pivotX": 323.0,
+      "pivotY": 710.0,
+      "parent": "shell",
+      "z": 5,
+      "variant": "light"
+    }
+  ],
+  "variants": {
+    "heavy": "use shell_heavy + shell_front_heavy in place of shell + shell_front (tone shift only)",
+    "light": "use shell_light + shell_front_light (tone shift only)"
+  }
+}

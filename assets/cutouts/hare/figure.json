@@ -1,0 +1,61 @@
+{
+  "name": "hare",
+  "source": [
+    "getty_ms-46_fol-92_hare-ape-whip.jpg",
+    "getty_ludwig-xv-1_fol-34_drummer-donkey.jpg"
+  ],
+  "widthPx": 443,
+  "heightPx": 443,
+  "parts": [
+    {
+      "id": "body",
+      "file": "body.png",
+      "x": 0,
+      "y": 165,
+      "w": 307,
+      "h": 231,
+      "pivotX": 157.0,
+      "pivotY": 393.0,
+      "parent": null,
+      "z": 0
+    },
+    {
+      "id": "head",
+      "file": "head.png",
+      "x": 187,
+      "y": 165,
+      "w": 179,
+      "h": 189,
+      "pivotX": 222.0,
+      "pivotY": 298.0,
+      "parent": "body",
+      "z": 1
+    },
+    {
+      "id": "ears",
+      "file": "ears.png",
+      "x": 209,
+      "y": 0,
+      "w": 130,
+      "h": 178,
+      "pivotX": 269.0,
+      "pivotY": 173.0,
+      "parent": "head",
+      "z": 2
+    },
+    {
+      "id": "drum",
+      "file": "drum.png",
+      "x": 294,
+      "y": 264,
+      "w": 149,
+      "h": 179,
+      "pivotX": 367.0,
+      "pivotY": 353.0,
+      "parent": "body",
+      "z": 3,
+      "variant": "drum"
+    }
+  ],
+  "note": "Crouched hare (Bute Psalter). drum is from a 15th-century pen drawing: the hand does not match; polygon mask."
+}

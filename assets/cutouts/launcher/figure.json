@@ -1,0 +1,35 @@
+{
+  "name": "launcher",
+  "source": [
+    "getty_ms-46_fol-66_plank-chest-fighters.jpg"
+  ],
+  "widthPx": 1043,
+  "heightPx": 222,
+  "parts": [
+    {
+      "id": "base",
+      "file": "base.png",
+      "x": 393,
+      "y": 54,
+      "w": 249,
+      "h": 168,
+      "pivotX": 521.0,
+      "pivotY": 221.0,
+      "parent": null,
+      "z": 0
+    },
+    {
+      "id": "beam",
+      "file": "beam.png",
+      "x": 0,
+      "y": 0,
+      "w": 1043,
+      "h": 50,
+      "pivotX": 521.0,
+      "pivotY": 49.0,
+      "parent": "base",
+      "z": 1
+    }
+  ],
+  "note": "No real siege engine exists in the permitted collections. Substitute: see-saw. base = painted chest; beam = top moulding of a painted long chest, doubled by mirroring at its cut end. beam pivots on the chest top."
+}

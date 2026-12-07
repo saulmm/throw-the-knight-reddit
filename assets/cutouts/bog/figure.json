@@ -1,0 +1,23 @@
+{
+  "name": "bog",
+  "source": [
+    "getty_ms-100_fol-5v_adam-animals-snail-frog.jpg"
+  ],
+  "widthPx": 333,
+  "heightPx": 256,
+  "parts": [
+    {
+      "id": "frog",
+      "file": "frog.png",
+      "x": 0,
+      "y": 0,
+      "w": 333,
+      "h": 256,
+      "pivotX": 164.0,
+      "pivotY": 254.0,
+      "parent": null,
+      "z": 0
+    }
+  ],
+  "note": "One frog only. No pond, reeds or bog terrain exists in the sources."
+}

@@ -1,0 +1,54 @@
+/* Armed (armed.ts): after a BOOST, until the next blast or toss, the BOOST button wears a gold ring glow (no badge: a player read the corner mark as an unexplained badge). */
+body #hud button.push-meter.armed {
+  box-shadow: 0 5px 0 #1b192e, 0 0 0 3px #ffd75a, 0 0 12px 4px rgba(255, 215, 90, 0.55);
+}
+body #hud button.push-meter.armed.pressed,
+body #hud button.push-meter.armed:active {
+  box-shadow: 0 1px 0 #1b192e, 0 0 0 3px #ffd75a, 0 0 12px 4px rgba(255, 215, 90, 0.55);
+}
+/* The end card's "Your boosts +312m" (result.ts): a result line in the card's strong ink, as the best line. */
+.ue-boosts {
+  color: #2a2a7a;
+}
+.ue-boosts .ue-label {
+  color: #2a2a7a;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ue-boosts {
+    animation: ue-boosts-in 0.25s ease-out;
+  }
+}
+@keyframes ue-boosts-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+/* The day's hero moment on the end card (result.ts heroLine): the theme icon and the line, in the strong ink. */
+.ue-hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #2a2a7a;
+  font-weight: 700;
+}
+.ue-hero .ue-hero-icon {
+  image-rendering: pixelated;
+}
+/* Missed it: the same line, quieter (the icon dimmed, the ink softer). */
+.ue-hero-miss {
+  color: #6f7894;
+  font-weight: 600;
+}
+.ue-hero-miss .ue-hero-icon {
+  opacity: 0.55;
+  filter: grayscale(0.6);
+}
+/* "· best +312 m" after "Your boosts" (result.ts bestBoostLine, REVIEW-13 #3): kept whole. */
+.ue-best-boost {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}

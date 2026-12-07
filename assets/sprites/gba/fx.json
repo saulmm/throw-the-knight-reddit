@@ -1,0 +1,562 @@
+{
+ "image": "fx.png",
+ "frames": {
+  "dust-0": {
+   "x": 2,
+   "y": 2,
+   "w": 12,
+   "h": 8
+  },
+  "dust-1": {
+   "x": 16,
+   "y": 2,
+   "w": 12,
+   "h": 8
+  },
+  "dust-2": {
+   "x": 30,
+   "y": 2,
+   "w": 12,
+   "h": 8
+  },
+  "dust-3": {
+   "x": 44,
+   "y": 2,
+   "w": 12,
+   "h": 8
+  },
+  "sparkle-0": {
+   "x": 2,
+   "y": 12,
+   "w": 7,
+   "h": 7
+  },
+  "sparkle-1": {
+   "x": 11,
+   "y": 12,
+   "w": 7,
+   "h": 7
+  },
+  "sparkle-2": {
+   "x": 20,
+   "y": 12,
+   "w": 7,
+   "h": 7
+  },
+  "sparkle-3": {
+   "x": 29,
+   "y": 12,
+   "w": 7,
+   "h": 7
+  },
+  "star-burst-0": {
+   "x": 2,
+   "y": 21,
+   "w": 20,
+   "h": 20
+  },
+  "star-burst-1": {
+   "x": 24,
+   "y": 21,
+   "w": 20,
+   "h": 20
+  },
+  "star-burst-2": {
+   "x": 46,
+   "y": 21,
+   "w": 20,
+   "h": 20
+  },
+  "star-burst-3": {
+   "x": 68,
+   "y": 21,
+   "w": 20,
+   "h": 20
+  },
+  "star-burst-4": {
+   "x": 90,
+   "y": 21,
+   "w": 20,
+   "h": 20
+  },
+  "gem-burst-0": {
+   "x": 2,
+   "y": 43,
+   "w": 20,
+   "h": 20
+  },
+  "gem-burst-1": {
+   "x": 24,
+   "y": 43,
+   "w": 20,
+   "h": 20
+  },
+  "gem-burst-2": {
+   "x": 46,
+   "y": 43,
+   "w": 20,
+   "h": 20
+  },
+  "gem-burst-3": {
+   "x": 68,
+   "y": 43,
+   "w": 20,
+   "h": 20
+  },
+  "gem-burst-4": {
+   "x": 90,
+   "y": 43,
+   "w": 20,
+   "h": 20
+  },
+  "speed-0": {
+   "x": 2,
+   "y": 65,
+   "w": 16,
+   "h": 3
+  },
+  "speed-1": {
+   "x": 20,
+   "y": 65,
+   "w": 16,
+   "h": 3
+  },
+  "speed-2": {
+   "x": 38,
+   "y": 65,
+   "w": 16,
+   "h": 3
+  },
+  "fever-0": {
+   "x": 2,
+   "y": 70,
+   "w": 24,
+   "h": 24
+  },
+  "fever-1": {
+   "x": 28,
+   "y": 70,
+   "w": 24,
+   "h": 24
+  },
+  "fever-2": {
+   "x": 54,
+   "y": 70,
+   "w": 24,
+   "h": 24
+  },
+  "fever-3": {
+   "x": 80,
+   "y": 70,
+   "w": 24,
+   "h": 24
+  },
+  "coin-0": {
+   "x": 2,
+   "y": 96,
+   "w": 6,
+   "h": 7
+  },
+  "coin-1": {
+   "x": 10,
+   "y": 96,
+   "w": 6,
+   "h": 7
+  },
+  "coin-2": {
+   "x": 18,
+   "y": 96,
+   "w": 6,
+   "h": 7
+  },
+  "coin-3": {
+   "x": 26,
+   "y": 96,
+   "w": 6,
+   "h": 7
+  },
+  "confetti-0": {
+   "x": 2,
+   "y": 105,
+   "w": 40,
+   "h": 40
+  },
+  "confetti-1": {
+   "x": 44,
+   "y": 105,
+   "w": 40,
+   "h": 40
+  },
+  "confetti-2": {
+   "x": 86,
+   "y": 105,
+   "w": 40,
+   "h": 40
+  },
+  "confetti-3": {
+   "x": 128,
+   "y": 105,
+   "w": 40,
+   "h": 40
+  },
+  "confetti-4": {
+   "x": 170,
+   "y": 105,
+   "w": 40,
+   "h": 40
+  },
+  "confetti-5": {
+   "x": 212,
+   "y": 105,
+   "w": 40,
+   "h": 40
+  },
+  "confetti-6": {
+   "x": 254,
+   "y": 105,
+   "w": 40,
+   "h": 40
+  },
+  "confetti-7": {
+   "x": 296,
+   "y": 105,
+   "w": 40,
+   "h": 40
+  },
+  "firework-red-0": {
+   "x": 2,
+   "y": 147,
+   "w": 48,
+   "h": 48
+  },
+  "firework-red-1": {
+   "x": 52,
+   "y": 147,
+   "w": 48,
+   "h": 48
+  },
+  "firework-red-2": {
+   "x": 102,
+   "y": 147,
+   "w": 48,
+   "h": 48
+  },
+  "firework-red-3": {
+   "x": 152,
+   "y": 147,
+   "w": 48,
+   "h": 48
+  },
+  "firework-red-4": {
+   "x": 202,
+   "y": 147,
+   "w": 48,
+   "h": 48
+  },
+  "firework-red-5": {
+   "x": 252,
+   "y": 147,
+   "w": 48,
+   "h": 48
+  },
+  "firework-red-6": {
+   "x": 302,
+   "y": 147,
+   "w": 48,
+   "h": 48
+  },
+  "firework-red-7": {
+   "x": 352,
+   "y": 147,
+   "w": 48,
+   "h": 48
+  },
+  "firework-blue-0": {
+   "x": 2,
+   "y": 197,
+   "w": 48,
+   "h": 48
+  },
+  "firework-blue-1": {
+   "x": 52,
+   "y": 197,
+   "w": 48,
+   "h": 48
+  },
+  "firework-blue-2": {
+   "x": 102,
+   "y": 197,
+   "w": 48,
+   "h": 48
+  },
+  "firework-blue-3": {
+   "x": 152,
+   "y": 197,
+   "w": 48,
+   "h": 48
+  },
+  "firework-blue-4": {
+   "x": 202,
+   "y": 197,
+   "w": 48,
+   "h": 48
+  },
+  "firework-blue-5": {
+   "x": 252,
+   "y": 197,
+   "w": 48,
+   "h": 48
+  },
+  "firework-blue-6": {
+   "x": 302,
+   "y": 197,
+   "w": 48,
+   "h": 48
+  },
+  "firework-blue-7": {
+   "x": 352,
+   "y": 197,
+   "w": 48,
+   "h": 48
+  },
+  "firework-gold-0": {
+   "x": 2,
+   "y": 247,
+   "w": 48,
+   "h": 48
+  },
+  "firework-gold-1": {
+   "x": 52,
+   "y": 247,
+   "w": 48,
+   "h": 48
+  },
+  "firework-gold-2": {
+   "x": 102,
+   "y": 247,
+   "w": 48,
+   "h": 48
+  },
+  "firework-gold-3": {
+   "x": 152,
+   "y": 247,
+   "w": 48,
+   "h": 48
+  },
+  "firework-gold-4": {
+   "x": 202,
+   "y": 247,
+   "w": 48,
+   "h": 48
+  },
+  "firework-gold-5": {
+   "x": 252,
+   "y": 247,
+   "w": 48,
+   "h": 48
+  },
+  "firework-gold-6": {
+   "x": 302,
+   "y": 247,
+   "w": 48,
+   "h": 48
+  },
+  "firework-gold-7": {
+   "x": 352,
+   "y": 247,
+   "w": 48,
+   "h": 48
+  }
+ },
+ "anims": {
+  "dust": {
+   "frames": [
+    "dust-0",
+    "dust-1",
+    "dust-2",
+    "dust-3"
+   ],
+   "holds": [
+    3,
+    4,
+    4,
+    5
+   ]
+  },
+  "sparkle": {
+   "frames": [
+    "sparkle-0",
+    "sparkle-1",
+    "sparkle-2",
+    "sparkle-3"
+   ],
+   "holds": [
+    3,
+    3,
+    3,
+    3
+   ]
+  },
+  "star-burst": {
+   "frames": [
+    "star-burst-0",
+    "star-burst-1",
+    "star-burst-2",
+    "star-burst-3",
+    "star-burst-4"
+   ],
+   "holds": [
+    2,
+    3,
+    3,
+    4,
+    4
+   ]
+  },
+  "gem-burst": {
+   "frames": [
+    "gem-burst-0",
+    "gem-burst-1",
+    "gem-burst-2",
+    "gem-burst-3",
+    "gem-burst-4"
+   ],
+   "holds": [
+    2,
+    3,
+    3,
+    4,
+    4
+   ]
+  },
+  "speed": {
+   "frames": [
+    "speed-0",
+    "speed-1",
+    "speed-2"
+   ],
+   "holds": [
+    2,
+    2,
+    2
+   ]
+  },
+  "fever": {
+   "frames": [
+    "fever-0",
+    "fever-1",
+    "fever-2",
+    "fever-3"
+   ],
+   "holds": [
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  "coin": {
+   "frames": [
+    "coin-0",
+    "coin-1",
+    "coin-2",
+    "coin-3"
+   ],
+   "holds": [
+    4,
+    3,
+    3,
+    3
+   ]
+  },
+  "confetti": {
+   "frames": [
+    "confetti-0",
+    "confetti-1",
+    "confetti-2",
+    "confetti-3",
+    "confetti-4",
+    "confetti-5",
+    "confetti-6",
+    "confetti-7"
+   ],
+   "holds": [
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6
+   ]
+  },
+  "firework-red": {
+   "frames": [
+    "firework-red-0",
+    "firework-red-1",
+    "firework-red-2",
+    "firework-red-3",
+    "firework-red-4",
+    "firework-red-5",
+    "firework-red-6",
+    "firework-red-7"
+   ],
+   "holds": [
+    5,
+    5,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8
+   ]
+  },
+  "firework-blue": {
+   "frames": [
+    "firework-blue-0",
+    "firework-blue-1",
+    "firework-blue-2",
+    "firework-blue-3",
+    "firework-blue-4",
+    "firework-blue-5",
+    "firework-blue-6",
+    "firework-blue-7"
+   ],
+   "holds": [
+    5,
+    5,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8
+   ]
+  },
+  "firework-gold": {
+   "frames": [
+    "firework-gold-0",
+    "firework-gold-1",
+    "firework-gold-2",
+    "firework-gold-3",
+    "firework-gold-4",
+    "firework-gold-5",
+    "firework-gold-6",
+    "firework-gold-7"
+   ],
+   "holds": [
+    5,
+    5,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8
+   ]
+  }
+ },
+ "points": {}
+}

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <style>
+      /*
+       * The loading screen, painted at once from this file alone (review: a flat blue screen with three tiny squares
+       * read as a freeze): the splash's sky, the logo, the knight hopping above a strip of grass, a progress bar in the
+       * panel style fed by the real load (window.moeLoader.progress), and a line under it. It fades into the game
+       * (moeLoader.done) in 200 ms; the start screen's entrance waits for it to go (start.css), so the two never overlap. After 8 s it offers a reload. The sheet is a data URI (scripts/loader-sheet.ts).
+       */
+      html, body { margin: 0; height: 100%; background: #5584e0; }
+      #loader { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: linear-gradient(#5584e0 0%, #77aee6 52%, #c8ecfa 74%, #75c74c 74.4%, #389447 77%, #d1945e 77.4%, #a8683e 100%); transition: opacity 200ms ease-out; font-family: 'Pixelify Sans', ui-monospace, monospace; color: #1b192e; -webkit-user-select: none; user-select: none; }
+      #loader.out { opacity: 0; pointer-events: none; }
+      #loader .ld-logo, #loader .ld-knight { background-image: /* LOADER-SHEET */url(data:image/png;base64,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); background-repeat: no-repeat; image-rendering: pixelated; }
+      #loader .ld-logo { --k: 4; width: calc(57px * var(--k)); height: calc(30px * var(--k)); background-size: calc(120px * var(--k)) calc(54px * var(--k)); background-position: 0 0; }
+      #loader .ld-stage { position: relative; width: 132px; height: 96px; margin-top: 4px; }
+      #loader .ld-knight { --k: 3; position: absolute; left: calc(50% - 36px); bottom: 18px; width: 72px; height: 72px; background-size: calc(120px * var(--k)) calc(54px * var(--k)); background-position: 0 calc(-30px * var(--k)); animation: ld-fly 500ms steps(5) infinite, ld-hop 900ms ease-in-out infinite; }
+      #loader .ld-grass { position: absolute; left: 0; right: 0; bottom: 0; height: 18px; background: linear-gradient(#75c74c 0 4px, #389447 4px 7px, #d1945e 7px); border-radius: 4px; box-shadow: 0 0 0 3px #1b192e; }
+      #loader .ld-shadow { position: absolute; left: calc(50% - 16px); bottom: 15px; width: 32px; height: 6px; border-radius: 50%; background: rgba(27, 25, 46, 0.3); animation: ld-shadow 900ms ease-in-out infinite; }
+      #loader .ld-bar { width: min(240px, 62vw); height: 14px; border-radius: 7px; background: #fffae6; box-shadow: 0 0 0 3px #1b192e, 0 5px 0 3px #1b192e; overflow: hidden; }
+      #loader .ld-fill { height: 100%; width: 4%; background: linear-gradient(#fff58c 0 40%, #fac832 40%); transition: width 300ms ease-out; }
+      #loader .ld-line { min-height: 20px; font-size: 16px; font-weight: 700; color: #fffae6; text-shadow: 2px 0 #1b192e, -2px 0 #1b192e, 0 2px #1b192e, 0 -2px #1b192e; }
+      #loader .ld-retry { display: none; margin-top: 4px; padding: 10px 18px; border: 3px solid #1b192e; border-radius: 12px; background: #fac832; color: #1b192e; font: inherit; font-size: 16px; font-weight: 700; box-shadow: 0 4px 0 #1b192e; cursor: pointer; }
+      #loader.slow .ld-retry { display: block; }
+      @keyframes ld-fly { to { background-position: calc(-120px * var(--k)) calc(-30px * var(--k)); } }
+      @keyframes ld-hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-22px); } }
+      @keyframes ld-shadow { 0%, 100% { transform: scaleX(1); opacity: 1; } 50% { transform: scaleX(0.6); opacity: 0.6; } }
+      @media (max-height: 560px) { #loader .ld-logo { --k: 3; } }
+      @media (min-width: 900px) and (min-height: 700px) { #loader .ld-logo { --k: 6; } #loader .ld-stage { transform: scale(1.3); } }
+      @media (prefers-reduced-motion: reduce) { #loader .ld-knight, #loader .ld-shadow { animation: none; } }
+    </style>
+    <link rel="stylesheet" href="game.css" />
+    <title>Throw the Knight</title>
+  </head>
+
+  <body>
+    <div id="loader" role="status" aria-label="Loading">
+      <div class="ld-logo" aria-label="Throw the Knight"></div>
+      <div class="ld-stage"><div class="ld-shadow"></div><div class="ld-knight"></div><div class="ld-grass"></div></div>
+      <div class="ld-bar"><div class="ld-fill"></div></div>
+      <div class="ld-line">Oiling the catapult…</div>
+      <button class="ld-retry" type="button">Still loading… tap to retry</button>
+    </div>
+    <script>
+      // The loader's hooks for the game: progress(0..1) moves the bar and the line; done() fades it out.
+      (function () {
+        var el = document.getElementById('loader');
+        var fill = el.querySelector('.ld-fill');
+        var line = el.querySelector('.ld-line');
+        var LINES = ['Oiling the catapult…', 'Counting bombs…', 'Polishing helmets…', 'Aiming at the horizon…'];
+        var shown = 0;
+        var finished = false;
+        var slow = setTimeout(function () { if (!finished) el.classList.add('slow'); }, 8000);
+        var retry = el.querySelector('.ld-retry');
+        // A desktop pointer clicks the button; a phone taps it.
+        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) retry.textContent = 'Still loading… click to retry';
+        retry.addEventListener('click', function () { location.reload(); });
+        // Before the game's own progress arrives (the script still downloading), the bar creeps gently toward 12%.
+        var t0 = Date.now();
+        var creep = setInterval(function () {
+          if (finished) return clearInterval(creep);
+          var v = 0.12 * (1 - Math.exp(-(Date.now() - t0) / 2500));
+          if (v > shown) window.moeLoader.progress(v);
+        }, 200);
+        window.moeLoader = {
+          progress: function (v) {
+            v = Math.max(shown, Math.min(1, v));
+            shown = v;
+            fill.style.width = Math.round(4 + 96 * v) + '%';
+            line.textContent = LINES[Math.min(LINES.length - 1, Math.floor(v * LINES.length))];
+          },
+          done: function () {
+            if (finished) return;
+            finished = true;
+            clearTimeout(slow);
+            this.progress(1);
+            el.classList.add('out');
+            setTimeout(function () { el.remove(); }, 220);
+          },
+        };
+      })();
+    </script>
+    <div id="app">
+      <div id="game-container"></div>
+      <div id="hud"></div>
+    </div>
+    <script type="module" src="game.ts"></script>
+  </body>
+</html>

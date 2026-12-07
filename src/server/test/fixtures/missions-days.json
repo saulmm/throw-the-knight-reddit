@@ -1,0 +1,512 @@
+{
+ "2026-11-25": {
+  "missions": [
+   {
+    "kind": "combo",
+    "target": 6,
+    "label": "Make a combo of 6"
+   },
+   {
+    "kind": "zone",
+    "target": 6,
+    "label": "Reach The Ember Foothills"
+   },
+   {
+    "kind": "stars",
+    "target": 111,
+    "label": "Collect 111 stars"
+   }
+  ],
+  "summaries": [
+   {
+    "distance": 1066.9,
+    "zone": 5,
+    "stars": 25,
+    "bestCombo": 4,
+    "slams": 0,
+    "rockets": 0,
+    "rides": 0,
+    "golden": false,
+    "perfect": false
+   },
+   {
+    "distance": 938.6,
+    "zone": 5,
+    "stars": 18,
+    "bestCombo": 5,
+    "slams": 0,
+    "rockets": 0,
+    "rides": 0,
+    "golden": false,
+    "perfect": true
+   },
+   {
+    "distance": 909.4,
+    "zone": 5,
+    "stars": 18,
+    "bestCombo": 9,
+    "slams": 0,
+    "rockets": 0,
+    "rides": 0,
+    "golden": false,
+    "perfect": false
+   },
+   {
+    "distance": 1044.4,
+    "zone": 5,
+    "stars": 12,
+    "bestCombo": 4,
+    "slams": 0,
+    "rockets": 0,
+    "rides": 0,
+    "golden": false,
+    "perfect": false
+   },
+   {
+    "distance": 826.6,
+    "zone": 4,
+    "stars": 20,
+    "bestCombo": 2,
+    "slams": 0,
+    "rockets": 0,
+    "rides": 0,
+    "golden": false,
+    "perfect": true
+   }
+  ],
+  "evaluated": {
+   "missions": [
+    {
+     "kind": "combo",
+     "target": 6,
+     "label": "Make a combo of 6",
+     "value": 9,
+     "done": true
+    },
+    {
+     "kind": "zone",
+     "target": 6,
+     "label": "Reach The Ember Foothills",
+     "value": 5,
+     "done": false
+    },
+    {
+     "kind": "stars",
+     "target": 111,
+     "label": "Collect 111 stars",
+     "value": 93,
+     "done": false
+    }
+   ],
+   "crown": false
+  }
+ },
+ "2026-12-06": {
+  "missions": [
+   {
+    "kind": "perfect",
+    "target": 3,
+    "label": "Make 3 PERFECT launches"
+   },
+   {
+    "kind": "stars",
+    "target": 97,
+    "label": "Collect 97 stars"
+   },
+   {
+    "kind": "rocket",
+    "target": 5,
+    "label": "Ride 5 rockets, cannons or pads"
+   }
+  ],
+  "summaries": [
+   {
+    "distance": 1545.7,
+    "zone": 6,
+    "stars": 30,
+    "bestCombo": 5,
+    "slams": 0,
+    "rockets": 0,
+    "rides": 1,
+    "golden": false,
+    "perfect": false
+   },
+   {
+    "distance": 1071.6,
+    "zone": 5,
+    "stars": 21,
+    "bestCombo": 4,
+    "slams": 0,
+    "rockets": 0,
+    "rides": 0,
+    "golden": false,
+    "perfect": true
+   },
+   {
+    "distance": 1420.7,
+    "zone": 6,
+    "stars": 26,
+    "bestCombo": 6,
+    "slams": 0,
+    "rockets": 0,
+    "rides": 0,
+    "golden": false,
+    "perfect": false
+   },
+   {
+    "distance": 1082.1,
+    "zone": 5,
+    "stars": 17,
+    "bestCombo": 11,
+    "slams": 0,
+    "rockets": 0,
+    "rides": 0,
+    "golden": true,
+    "perfect": false
+   },
+   {
+    "distance": 1422.6,
+    "zone": 6,
+    "stars": 19,
+    "bestCombo": 7,
+    "slams": 0,
+    "rockets": 0,
+    "rides": 1,
+    "golden": false,
+    "perfect": true
+   }
+  ],
+  "evaluated": {
+   "missions": [
+    {
+     "kind": "perfect",
+     "target": 3,
+     "label": "Make 3 PERFECT launches",
+     "value": 2,
+     "done": false
+    },
+    {
+     "kind": "stars",
+     "target": 97,
+     "label": "Collect 97 stars",
+     "value": 113,
+     "done": true
+    },
+    {
+     "kind": "rocket",
+     "target": 5,
+     "label": "Ride 5 rockets, cannons or pads",
+     "value": 2,
+     "done": false
+    }
+   ],
+   "crown": false
+  }
+ },
+ "2026-12-07": {
+  "missions": [
+   {
+    "kind": "zone",
+    "target": 5,
+    "label": "Reach The Fen"
+   },
+   {
+    "kind": "perfect",
+    "target": 3,
+    "label": "Make 3 PERFECT launches"
+   },
+   {
+    "kind": "golden",
+    "target": 1,
+    "label": "Hit the golden bomb"
+   }
+  ],
+  "summaries": [
+   {
+    "distance": 1011.3,
+    "zone": 5,
+    "stars": 15,
+    "bestCombo": 4,
+    "slams": 0,
+    "rockets": 0,
+    "rides": 0,
+    "golden": true,
+    "perfect": false
+   },
+   {
+    "distance": 967.4,
+    "zone": 5,
+    "stars": 18,
+    "bestCombo": 13,
+    "slams": 0,
+    "rockets": 0,
+    "rides": 0,
+    "golden": false,
+    "perfect": true
+   },
+   {
+    "distance": 1498.8,
+    "zone": 6,
+    "stars": 28,
+    "bestCombo": 9,
+    "slams": 0,
+    "rockets": 0,
+    "rides": 0,
+    "golden": false,
+    "perfect": false
+   },
+   {
+    "distance": 1103.8,
+    "zone": 5,
+    "stars": 12,
+    "bestCombo": 8,
+    "slams": 0,
+    "rockets": 0,
+    "rides": 1,
+    "golden": false,
+    "perfect": false
+   },
+   {
+    "distance": 1470.9,
+    "zone": 6,
+    "stars": 18,
+    "bestCombo": 3,
+    "slams": 0,
+    "rockets": 0,
+    "rides": 0,
+    "golden": false,
+    "perfect": true
+   }
+  ],
+  "evaluated": {
+   "missions": [
+    {
+     "kind": "zone",
+     "target": 5,
+     "label": "Reach The Fen",
+     "value": 6,
+     "done": true
+    },
+    {
+     "kind": "perfect",
+     "target": 3,
+     "label": "Make 3 PERFECT launches",
+     "value": 2,
+     "done": false
+    },
+    {
+     "kind": "golden",
+     "target": 1,
+     "label": "Hit the golden bomb",
+     "value": 1,
+     "done": true
+    }
+   ],
+   "crown": false
+  }
+ },
+ "2026-12-08": {
+  "missions": [
+   {
+    "kind": "stars",
+    "target": 81,
+    "label": "Collect 81 stars"
+   },
+   {
+    "kind": "rocket",
+    "target": 3,
+    "label": "Ride 3 rockets, cannons or pads"
+   },
+   {
+    "kind": "combo",
+    "target": 9,
+    "label": "Make a combo of 9"
+   }
+  ],
+  "summaries": [
+   {
+    "distance": 851,
+    "zone": 4,
+    "stars": 18,
+    "bestCombo": 2,
+    "slams": 0,
+    "rockets": 0,
+    "rides": 0,
+    "golden": false,
+    "perfect": false
+   },
+   {
+    "distance": 1573.2,
+    "zone": 6,
+    "stars": 25,
+    "bestCombo": 2,
+    "slams": 0,
+    "rockets": 0,
+    "rides": 0,
+    "golden": false,
+    "perfect": true
+   },
+   {
+    "distance": 1231.9,
+    "zone": 5,
+    "stars": 13,
+    "bestCombo": 5,
+    "slams": 0,
+    "rockets": 0,
+    "rides": 0,
+    "golden": true,
+    "perfect": false
+   },
+   {
+    "distance": 1254.4,
+    "zone": 5,
+    "stars": 17,
+    "bestCombo": 5,
+    "slams": 0,
+    "rockets": 0,
+    "rides": 1,
+    "golden": true,
+    "perfect": false
+   },
+   {
+    "distance": 1004.7,
+    "zone": 5,
+    "stars": 15,
+    "bestCombo": 3,
+    "slams": 0,
+    "rockets": 0,
+    "rides": 0,
+    "golden": false,
+    "perfect": true
+   }
+  ],
+  "evaluated": {
+   "missions": [
+    {
+     "kind": "stars",
+     "target": 81,
+     "label": "Collect 81 stars",
+     "value": 88,
+     "done": true
+    },
+    {
+     "kind": "rocket",
+     "target": 3,
+     "label": "Ride 3 rockets, cannons or pads",
+     "value": 1,
+     "done": false
+    },
+    {
+     "kind": "combo",
+     "target": 9,
+     "label": "Make a combo of 9",
+     "value": 5,
+     "done": false
+    }
+   ],
+   "crown": false
+  }
+ },
+ "2026-12-09": {
+  "missions": [
+   {
+    "kind": "combo",
+    "target": 6,
+    "label": "Make a combo of 6"
+   },
+   {
+    "kind": "zone",
+    "target": 6,
+    "label": "Reach The Sunken Reef"
+   },
+   {
+    "kind": "golden",
+    "target": 1,
+    "label": "Hit the golden bomb"
+   }
+  ],
+  "summaries": [
+   {
+    "distance": 896.2,
+    "zone": 5,
+    "stars": 9,
+    "bestCombo": 3,
+    "slams": 0,
+    "rockets": 0,
+    "rides": 2,
+    "golden": false,
+    "perfect": false
+   },
+   {
+    "distance": 1546.4,
+    "zone": 6,
+    "stars": 42,
+    "bestCombo": 4,
+    "slams": 0,
+    "rockets": 0,
+    "rides": 0,
+    "golden": false,
+    "perfect": true
+   },
+   {
+    "distance": 1464.8,
+    "zone": 6,
+    "stars": 16,
+    "bestCombo": 4,
+    "slams": 0,
+    "rockets": 0,
+    "rides": 0,
+    "golden": false,
+    "perfect": false
+   },
+   {
+    "distance": 925.7,
+    "zone": 5,
+    "stars": 16,
+    "bestCombo": 3,
+    "slams": 0,
+    "rockets": 0,
+    "rides": 0,
+    "golden": false,
+    "perfect": false
+   },
+   {
+    "distance": 1026.9,
+    "zone": 5,
+    "stars": 17,
+    "bestCombo": 2,
+    "slams": 0,
+    "rockets": 0,
+    "rides": 1,
+    "golden": false,
+    "perfect": true
+   }
+  ],
+  "evaluated": {
+   "missions": [
+    {
+     "kind": "combo",
+     "target": 6,
+     "label": "Make a combo of 6",
+     "value": 4,
+     "done": false
+    },
+    {
+     "kind": "zone",
+     "target": 6,
+     "label": "Reach The Sunken Reef",
+     "value": 6,
+     "done": true
+    },
+    {
+     "kind": "golden",
+     "target": 1,
+     "label": "Hit the golden bomb",
+     "value": 0,
+     "done": false
+    }
+   ],
+   "crown": false
+  }
+ }
+}

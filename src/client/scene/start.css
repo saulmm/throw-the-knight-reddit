@@ -1,0 +1,922 @@
+/*
+ * The start screen, the leaderboard sheet, and the how-to sheet (start.ts).
+ * --st-k is the art scale: CSS px per art pixel (2 or 3), set by start.ts.
+ * The pixel frames are 9-slices from art/start (assets/sprites/gba/start).
+ */
+
+.st-art {
+  display: block;
+  flex: none;
+  image-rendering: pixelated;
+}
+
+/* While the start screen is up the aim HUD stays away; the toggles stay on top. */
+#hud.st-holding .fliers,
+#hud.st-holding .missions,
+#hud.st-holding .practice-tag,
+#hud.st-holding .push-meter {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+#hud.st-holding button.icon {
+  z-index: 7;
+}
+
+/* ------------------------------------------------------------------ root */
+.st-root {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: calc(env(safe-area-inset-top, 0px) + 6px) 12px calc(env(safe-area-inset-bottom, 0px) + 14px);
+  box-sizing: border-box;
+  pointer-events: none;
+  font-family: 'Pixelify Sans', monospace;
+  font-variant-ligatures: none;
+  color: #2a2a7a;
+  transition: filter 200ms ease-out;
+}
+.st-root.st-dim {
+  filter: brightness(0.85);
+}
+/* Soft shade at the bottom, under the buttons: the scene stays alive above. */
+.st-shade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 36%;
+  background: linear-gradient(to bottom, rgba(27, 25, 46, 0) 0%, rgba(27, 25, 46, 0.28) 55%, rgba(27, 25, 46, 0.5) 100%);
+  pointer-events: none;
+}
+
+.st-top {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  /* On a wide desktop the whole block is zoomed (start.ts zoom); a percentage width stays the screen's. */
+  zoom: var(--st-z, 1);
+  width: 100%;
+}
+
+/* The day: a framed capital with the date beside it, top left (the toggles hold the top right). */
+.st-day {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 46px;
+}
+.st-cap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  box-sizing: border-box;
+  min-height: 42px;
+  padding: 0 4px;
+  border: 10px solid transparent;
+  border-image-slice: 5 fill;
+  border-image-width: 10px;
+  image-rendering: pixelated;
+}
+.st-cap-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #943b1e;
+  letter-spacing: 1px;
+}
+.st-date {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fffae6;
+  text-shadow: 2px 0 0 #1b192e, -2px 0 0 #1b192e, 0 2px 0 #1b192e, 0 -2px 0 #1b192e, 2px 2px 0 #1b192e;
+}
+
+.st-title {
+  position: relative;
+  margin-top: 2px;
+  filter: drop-shadow(0 3px 0 rgba(27, 25, 46, 0.35));
+}
+.st-spark {
+  position: absolute;
+  animation: st-spark 260ms steps(3) infinite;
+}
+@keyframes st-spark {
+  50% { transform: scale(1.2) rotate(30deg); }
+}
+
+.st-line {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  color: #fffae6;
+  text-shadow: 2px 0 0 #1b192e, -2px 0 0 #1b192e, 0 2px 0 #1b192e, 0 -2px 0 #1b192e, 2px 2px 0 #1b192e, -2px 2px 0 #1b192e, 2px -2px 0 #1b192e, -2px -2px 0 #1b192e;
+  padding: 0 8px;
+}
+
+/* ------------------------------------------------------------------ badges */
+.st-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 6px;
+  margin-top: 2px;
+}
+.st-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  box-sizing: border-box;
+  min-height: 34px;
+  padding: 0 4px 2px;
+  border: 8px solid transparent;
+  border-image-slice: 4 fill;
+  border-image-width: 8px;
+  border-bottom-width: 10px;
+  image-rendering: pixelated;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.st-hidden {
+  display: none;
+}
+.st-b-label {
+  line-height: 1;
+}
+.st-b-name {
+  max-width: 7.5em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #943b1e;
+}
+.st-quiet {
+  color: #6f7894;
+}
+.st-helmets {
+  display: flex;
+  gap: 1px;
+}
+.st-helmets .st-used {
+  filter: grayscale(1) brightness(0.8);
+  opacity: 0.55;
+}
+
+/* ------------------------------------------------------------------ buttons */
+.st-actions {
+  position: relative;
+  /* Half the top's zoom: larger buttons would cover the catapult and the knight above them. */
+  zoom: var(--st-za, 1);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas: 'go go' 'lb how';
+  align-items: stretch;
+  gap: 10px;
+  width: min(100%, 400px);
+}
+.st-throw {
+  grid-area: go;
+}
+.st-lb-btn {
+  grid-area: lb;
+}
+.st-how-btn {
+  grid-area: how;
+}
+.st-wd-btn {
+  grid-area: wd;
+  position: relative;
+}
+
+/* Short screens: the small buttons sit beside THROW as square icon buttons, so the catapult stays in view. */
+.st-short .st-actions {
+  grid-template-columns: 60px 1fr 60px;
+  grid-template-areas: 'lb go how';
+  gap: 8px;
+}
+.st-short .st-small-label {
+  display: none;
+}
+#hud .st-short .st-small {
+  min-height: 0;
+  padding: 0 0 3px;
+}
+#hud .st-short .st-throw {
+  min-height: 64px;
+  font-size: 26px;
+}
+/* A large desktop window: everything one step bigger. */
+.st-big .st-actions {
+  width: 520px;
+}
+#hud .st-big .st-throw {
+  min-height: 92px;
+  font-size: 40px;
+}
+#hud .st-big .st-small {
+  min-height: 64px;
+  font-size: 20px;
+}
+.st-route {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  margin: 2px 0 0;
+}
+.st-route-dot {
+  width: 4px;
+  height: 4px;
+  background: #fffae6;
+  box-shadow: 0 0 0 2px #1b192e;
+}
+.st-route-mark {
+  filter: drop-shadow(2px 0 0 #1b192e) drop-shadow(-2px 0 0 #1b192e) drop-shadow(0 2px 0 #1b192e) drop-shadow(0 -2px 0 #1b192e);
+}
+.st-big .st-line {
+  font-size: 22px;
+}
+.st-big .st-badge {
+  font-size: 17px;
+  min-height: 40px;
+}
+.st-big .st-date {
+  font-size: 18px;
+}
+/* Wide windows: the 2 px outline filled the word gaps ("Mon23Nov" on a tablet). */
+@media (min-width: 700px) {
+  .st-date {
+    word-spacing: 4px;
+  }
+}
+#hud .st-btn {
+  pointer-events: auto;
+  appearance: none;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  margin: 0;
+  font-family: 'Pixelify Sans', monospace;
+  font-variant-ligatures: none;
+  image-rendering: pixelated;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #2a2a7a;
+  -webkit-tap-highlight-color: transparent;
+}
+#hud .st-throw {
+  min-height: 72px;
+  padding: 0 10px 4px;
+  border: 12px solid transparent;
+  border-image: url('../../../assets/sprites/gba/start/btn-throw.png') 6 6 10 6 fill / 12px 12px 20px 12px stretch;
+  border-bottom-width: 20px;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #fffae6;
+  text-shadow: 0 3px 0 #731d48;
+  animation: st-bob 1.8s ease-in-out infinite;
+}
+#hud .st-throw:active,
+#hud .st-throw.st-pressed {
+  border-image-source: url('../../../assets/sprites/gba/start/btn-throw-down.png');
+  border-image-slice: 6 6 6 6 fill;
+  transform: translateY(8px);
+  border-bottom-width: 12px;
+  margin-bottom: 8px;
+  animation: none;
+}
+#hud .st-throw.st-first {
+  animation: st-pulse 1.1s ease-in-out infinite;
+}
+.st-throw-icon {
+  filter: drop-shadow(0 2px 0 #731d48);
+  margin-left: -6px;
+}
+.st-throw-label {
+  line-height: 1;
+}
+@keyframes st-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes st-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035) translateY(-2px); }
+}
+#hud .st-small {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 52px;
+  padding: 0 4px 3px;
+  border: 8px solid transparent;
+  border-image: url('../../../assets/sprites/gba/start/btn-small.png') 4 4 7 4 fill / 8px 8px 14px 8px stretch;
+  border-bottom-width: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+#hud .st-small:active {
+  border-image-source: url('../../../assets/sprites/gba/start/btn-small-down.png');
+  border-image-slice: 4 4 4 4 fill;
+  border-bottom-width: 8px;
+  transform: translateY(6px);
+  margin-bottom: 6px;
+}
+#hud .st-back {
+  position: absolute;
+  left: 8px;
+  top: calc(env(safe-area-inset-top, 0px) + 6px);
+  flex: none;
+  padding: 0 14px 3px;
+  z-index: 6;
+}
+
+/* The first-time glove: it taps the THROW button from the lower right. */
+.st-hand {
+  position: absolute;
+  right: 6%;
+  top: 46px;
+  pointer-events: none;
+  animation: st-tap 0.9s ease-in-out infinite;
+  filter: drop-shadow(0 2px 0 rgba(27, 25, 46, 0.5));
+}
+@keyframes st-tap {
+  0%, 100% { transform: translate(0, 0); }
+  40%, 55% { transform: translate(-4px, -6px); }
+}
+
+/* ------------------------------------------------------------------ leaving and entering */
+.st-root .st-top {
+  animation: st-in-top 360ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+.st-root .st-actions {
+  animation: st-in-bottom 360ms cubic-bezier(0.2, 0.8, 0.3, 1) 80ms both;
+}
+.st-root.st-still .st-top,
+.st-root.st-still .st-actions {
+  animation: none;
+}
+@keyframes st-in-top {
+  from { opacity: 0; transform: translateY(-18px); }
+}
+@keyframes st-in-bottom {
+  from { opacity: 0; transform: translateY(24px); }
+}
+.st-root.st-out .st-top {
+  animation: st-out-top 300ms ease-in both;
+}
+.st-root.st-out .st-actions {
+  animation: st-out-bottom 300ms ease-in both;
+}
+.st-root.st-out .st-shade {
+  transition: opacity 300ms ease-in;
+  opacity: 0;
+}
+.st-root.st-out .st-btn {
+  pointer-events: none;
+}
+@keyframes st-out-top {
+  to { opacity: 0; transform: translateY(-28px); }
+}
+@keyframes st-out-bottom {
+  to { opacity: 0; transform: translateY(40px); }
+}
+
+/* ------------------------------------------------------------------ sheets */
+.st-sheet-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+  font-family: 'Pixelify Sans', monospace;
+  font-variant-ligatures: none;
+  color: #2a2a7a;
+}
+.st-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(27, 25, 46, 0.45);
+  pointer-events: auto;
+  animation: st-fade 220ms ease-out both;
+}
+.st-sheet {
+  position: relative;
+  box-sizing: border-box;
+  width: min(100% - 12px, 440px);
+  max-height: calc(100% - 56px);
+  margin-bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
+  display: flex;
+  flex-direction: column;
+  border: 21px solid transparent;
+  border-image-slice: 7 7 10 7 fill;
+  border-image-width: 21px 21px 30px 21px;
+  border-bottom-width: 30px;
+  image-rendering: pixelated;
+  padding: 0 2px;
+  pointer-events: auto;
+  animation: st-sheet-in 300ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+.st-sheet-wrap.st-sheet-out .st-sheet {
+  animation: st-sheet-out 220ms ease-in both;
+}
+.st-sheet-wrap.st-sheet-out .st-backdrop {
+  animation: st-fade 220ms ease-in reverse both;
+}
+.st-sheet-wrap.st-still .st-sheet,
+.st-sheet-wrap.st-still .st-backdrop {
+  animation: none;
+}
+@keyframes st-fade {
+  from { opacity: 0; }
+}
+@keyframes st-sheet-in {
+  from { opacity: 0; transform: translateY(60px); }
+}
+@keyframes st-sheet-out {
+  to { opacity: 0; transform: translateY(60px); }
+}
+.st-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: -10px -8px 6px -6px;
+}
+.st-sheet-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.st-tab {
+  font-size: 22px;
+  font-weight: 700;
+}
+#hud .st-close {
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: #eb493b;
+  box-shadow: inset 0 3px 0 #ffa273, inset 0 -3px 0 #b2243c, 0 0 0 3px #1b192e, 0 4px 0 3px #1b192e;
+  border-radius: 6px;
+  margin: 2px 2px 6px;
+}
+#hud .st-close:active {
+  transform: translateY(3px);
+  box-shadow: inset 0 3px 0 #ffa273, inset 0 -3px 0 #b2243c, 0 0 0 3px #1b192e;
+}
+
+/* ------------------------------------------------------------------ the board */
+.st-board-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  overflow-y: auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+.st-pinned:not(:empty) {
+  display: flex;
+  flex-direction: column;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 2px dashed #afb7c7;
+}
+.st-loading,
+.st-count {
+  text-align: center;
+  font-size: 13px;
+  color: #6f7894;
+  padding: 6px 0 2px;
+}
+.st-lrow {
+  display: grid;
+  grid-template-columns: 34px auto 1fr auto 44px;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 0 0 4px;
+  border-radius: 6px;
+  background: rgba(175, 183, 199, 0.22);
+  font-size: 16px;
+  font-weight: 700;
+}
+.st-lrow.st-top1 {
+  background: rgba(250, 200, 50, 0.32);
+}
+.st-lrow.st-top2 {
+  background: rgba(173, 189, 204, 0.38);
+}
+.st-lrow.st-top3 {
+  background: rgba(209, 148, 94, 0.3);
+}
+.st-lrow.st-mine {
+  background: #fff58c;
+  box-shadow: inset 0 0 0 2px #d97d21, 0 2px 0 #943b1e;
+}
+.st-no-watch .st-lrow {
+  grid-template-columns: 34px auto 1fr auto;
+  padding-right: 8px;
+}
+.st-no-watch .st-watch-none {
+  display: none;
+}
+.st-place {
+  display: grid;
+  place-items: center;
+}
+.st-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.st-dist {
+  justify-self: end;
+}
+#hud .st-watch {
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: #fffae6;
+  box-shadow: inset 0 0 0 2px #1b192e, 0 3px 0 #1b192e;
+  justify-self: center;
+}
+#hud .st-watch:active {
+  transform: translateY(2px);
+  box-shadow: inset 0 0 0 2px #1b192e;
+}
+.st-gap {
+  text-align: center;
+  color: #6f7894;
+  letter-spacing: 4px;
+  line-height: 12px;
+}
+.st-empty {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  padding: 10px 6px 14px;
+}
+.st-empty p {
+  margin: 0;
+}
+/* The board's line when the player is alone on it (start.ts soloNote). */
+.st-solo {
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  padding: 8px 6px 2px;
+}
+.st-solo p {
+  margin: 0;
+}
+#hud .st-throw-mini {
+  min-height: 64px;
+  font-size: 26px;
+  animation: none;
+}
+
+/* ------------------------------------------------------------------ how to play */
+.st-how-strip {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 8px;
+  overflow-y: auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+.st-how-cell {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.st-how-frame {
+  width: 100%;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 0 0 2px #1b192e, 0 3px 0 2px #1b192e;
+  line-height: 0;
+}
+.st-how-cv {
+  width: 100%;
+  aspect-ratio: 96 / 64;
+  display: block;
+}
+.st-how-cap {
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.15;
+  color: #1b192e;
+}
+.st-keys {
+  display: flex;
+  gap: 4px;
+}
+.st-key {
+  font-family: 'Pixelify Sans', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 1px 6px 2px;
+  border-radius: 4px;
+  background: #fffae6;
+  color: #2a2a7a;
+  box-shadow: inset 0 0 0 2px #2a2a7a, 0 2px 0 #2a2a7a;
+}
+@media (min-width: 900px) {
+  .st-how .st-how-cap { font-size: 18px; }
+}
+@media (max-width: 360px) {
+  .st-how-cap { font-size: 13px; }
+}
+
+/* ------------------------------------------------------------------ small screens */
+.st-root.st-short .st-line {
+  font-size: 14px;
+}
+.st-root.st-short .st-top {
+  gap: 4px;
+}
+.st-root.st-short .st-day {
+  height: 44px;
+}
+@media (max-width: 360px) {
+  #hud .st-throw { font-size: 26px; }
+  .st-lrow { font-size: 14px; gap: 4px; }
+  #hud .st-small { font-size: 14px; }
+  .st-badge { font-size: 13px; }
+}
+
+/* Reduced motion: no bob, pulse, tap, or slides. */
+#hud.ui-reduced .st-throw,
+#hud.ui-reduced .st-hand,
+#hud.ui-reduced .st-spark {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #hud .st-throw, .st-hand, .st-spark, .st-sheet, .st-backdrop, .st-root .st-top, .st-root .st-actions { animation: none !important; }
+}
+.st-short .st-hand {
+  right: 76px;
+  top: 34px;
+}
+#hud .st-throw {
+  min-width: 0;
+}
+#hud .st-throw.st-long {
+  font-size: 24px;
+}
+#hud .st-short .st-throw.st-long {
+  font-size: 20px;
+}
+@media (max-width: 360px) {
+  .st-short .st-throw-icon { display: none; }
+}
+
+/* ------------------------------------------------------------------ avatars, total, chip */
+.st-avatar {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+}
+.st-avatar > .st-ring {
+  position: absolute;
+  inset: 0;
+}
+.st-avatar-img {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #99d4ff;
+}
+.st-avatar .st-row-helmet {
+  margin-top: 2px;
+}
+.st-total {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #4a4f6e;
+  margin: -2px 0 6px;
+}
+.st-total:empty {
+  display: none;
+}
+#hud button.st-chip {
+  right: 86px;
+}
+#hud button.st-chip.st-help {
+  right: 130px;
+}
+#hud button.st-chip[hidden] {
+  display: none;
+}
+#hud.st-first-throw .fliers {
+  display: none;
+}
+#hud .st-watch {
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+}
+.st-lrow {
+  grid-template-columns: 34px 32px 1fr auto 48px;
+}
+.st-no-watch .st-lrow {
+  grid-template-columns: 34px 32px 1fr auto;
+}
+.st-sheet.st-how {
+  width: min(100% - 12px, 620px);
+}
+
+/* A large desktop window: the board one step bigger, its art at 3x. */
+.st-sheet.st-big {
+  width: min(100% - 12px, 600px);
+}
+.st-big .st-tab {
+  font-size: 30px;
+}
+.st-big .st-total {
+  font-size: 18px;
+}
+.st-big .st-lrow {
+  grid-template-columns: 48px 48px 1fr auto 60px;
+  min-height: 56px;
+  font-size: 22px;
+  gap: 10px;
+}
+.st-big.st-no-watch .st-lrow,
+.st-big .st-no-watch .st-lrow {
+  grid-template-columns: 48px 48px 1fr auto;
+}
+.st-big .st-avatar {
+  width: 48px;
+  height: 48px;
+}
+.st-big .st-avatar-img {
+  width: 39px;
+  height: 39px;
+}
+#hud .st-big .st-watch {
+  width: 52px;
+  height: 52px;
+}
+/* The ring's inside: a pale sky disc behind the helmet or the snoovatar. */
+.st-avatar::before {
+  content: '';
+  position: absolute;
+  inset: 12.5%;
+  border-radius: 50%;
+  background: #c9ecff;
+}
+.st-avatar > .st-row-helmet,
+.st-avatar > .st-avatar-img {
+  position: relative;
+}
+.st-avatar > .st-ring {
+  z-index: 1;
+}
+
+/* The castle button on the result card's row: icon only, square. */
+#hud .uc-row .uc-btn.uc-home {
+  flex: 0 0 48px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+
+/* The day's twist under today's road. */
+.st-twist-row {
+  display: flex;
+  justify-content: center;
+  margin: 4px 0 0;
+}
+.st-twist {
+  margin-left: 0;
+}
+/* Today's featured land beside its mark. */
+.st-route-name {
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #2a2a7a;
+  box-shadow: 0 0 0 2px #1b192e;
+  color: #fffae6;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Today's top 3 on tall phones: a small cream panel in the sky band under the badges. */
+.st-preview {
+  width: min(330px, calc(100% - 32px));
+  margin: 10px auto 0;
+  padding: 4px 8px 6px;
+  border: 2px solid #2a2a7a;
+  border-radius: 8px;
+  background: rgba(255, 250, 230, 0.94);
+  box-shadow: 0 2px 0 #2a2a7a;
+  pointer-events: auto;
+}
+.st-preview.st-hidden {
+  display: none;
+}
+.st-preview-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #2a2a7a;
+  margin-bottom: 2px;
+}
+.st-preview-empty {
+  font-size: 13px;
+  color: #6f7894;
+  text-align: center;
+  padding: 4px 0;
+}
+.st-preview .st-lrow {
+  min-height: 30px;
+}
+
+/* The wardrobe: a small icon at the top, left of the sound button, with a red dot after an unlock. */
+#hud .st-root button.st-wd-chip {
+  right: 86px;
+  pointer-events: auto;
+}
+.st-wd-dot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid #1b192e;
+  border-radius: 50%;
+  background: #e8463c;
+}
+
+/* Join the subreddit and set my flair: small links under the board (moved off the result card, review 3). */
+.st-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  flex: 0 0 auto;
+  margin-top: 4px;
+}
+.st-links .st-link {
+  min-height: 44px;
+  padding: 0 12px;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: #323ba6;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.st-links .st-link:disabled {
+  opacity: 0.7;
+  text-decoration: none;
+}
+
+/* "Join r/<sub>" in the board's header, beside the close button (result.ts joinLink). */
+.st-sheet-head .st-join {
+  margin-left: auto;
+  font-size: 13px;
+}
+/* The start screen enters only once the loader has faded and gone (game.html): no 0.4 s of both at once. */
+#loader ~ #app .st-root .st-top,
+#loader ~ #app .st-root .st-actions {
+  animation-play-state: paused;
+}
+#loader ~ #app .st-root.st-still .st-top,
+#loader ~ #app .st-root.st-still .st-actions {
+  visibility: hidden;
+}

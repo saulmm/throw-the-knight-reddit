@@ -1,0 +1,308 @@
+{
+ "2026-11-12": {
+  "order": "camp,village,fields,dunes,ridge,ember,crystal,edge,beyond",
+  "field": "3f64857acc368b50",
+  "vary": [
+   "275a218c125a2299",
+   "3026c9d59967de32",
+   "33b5910285ebfa9a",
+   "0b6e021b0994b878"
+  ],
+  "throws": [
+   "879.8/2500/f9126ddd0d296739",
+   "1541.4/5057/8bfcd077ac9134d7",
+   "819.7/2683/ce012e1f632173ec",
+   "812.8/2600/4ea8ceea59ccc8e1",
+   "820.8/3273/d87cee8144b04276",
+   "688.7/2741/0add0f65cacb5b84"
+  ]
+ },
+ "2026-11-13": {
+  "order": "camp,wood,village,fields,ember,crystal,fen,edge,beyond",
+  "field": "d45d5b369e5561bb",
+  "vary": [
+   "706a3e5bbb13774e",
+   "d0e223e35a5ee608",
+   "33ffc67d724f944a",
+   "bcc23f469b44186d"
+  ],
+  "throws": [
+   "1056.2/2788/0dbe3ae4b7840ccd",
+   "470.8/1527/e0e4f1d7597ec646",
+   "996.1/3049/aac5506c94acecc4",
+   "998.2/3946/e62e231fb8111468",
+   "465.8/1564/174e197a9808e2c2",
+   "960/4499/1b473324f48f9ca8"
+  ]
+ },
+ "2026-11-14": {
+  "order": "camp,dunes,wood,village,crystal,fen,moor,edge,beyond",
+  "field": "ce6d08eacecb829a",
+  "vary": [
+   "40cd63fe8f32f193",
+   "be33ced7a815da15",
+   "a6f9e6204f0c1794",
+   "20f7703549c245a8"
+  ],
+  "throws": [
+   "667.7/1801/3a4a43bd6afe6ee4",
+   "879.8/2618/95e235dcd9e67937",
+   "879.8/2694/4c1dc136e5ae3e04",
+   "1118.6/3494/f3ad7a037591c1b1",
+   "1035.1/3302/c80fe9cd2a6fc24d",
+   "808/3858/082fb190cc7b1bbb"
+  ]
+ },
+ "2026-11-15": {
+  "order": "camp,fields,village,wood,fen,coast,ridge,edge,beyond",
+  "field": "1bd28ef59bab885a",
+  "vary": [
+   "044583680736624b",
+   "1592055d2b22317a",
+   "3072b086aab08376",
+   "6484c3775bc09a1e"
+  ],
+  "throws": [
+   "955.1/3922/6f2f049bab6ed5cc",
+   "951.8/3343/ef7af38761493e2c",
+   "955.9/3439/b4aa4b15dd6eed8b",
+   "915.9/3117/3e6391305d2cef62",
+   "758.6/2831/cafad34cecf02700",
+   "909.4/3726/ce7800b916213cb2"
+  ]
+ },
+ "2026-11-16": {
+  "order": "camp,village,wood,dunes,moor,grove,ember,edge,beyond",
+  "field": "0c26ed775fdad69b",
+  "vary": [
+   "3734bb98b70ea732",
+   "294d3a071caec96c",
+   "69336b39cf2fcd49",
+   "a622e58c813bfdf8"
+  ],
+  "throws": [
+   "1136.3/4032/87ac24746b1a5410",
+   "904.9/3225/bf150ca9f02fcb1a",
+   "1143/3862/5e546e35f5674448",
+   "934.9/3189/276786664521dfa7",
+   "1133.7/4246/c7d787d13569feb8",
+   "411.2/1629/4f4036389c7d4daf"
+  ]
+ },
+ "2026-11-17": {
+  "order": "camp,wood,dunes,fields,coast,ridge,crystal,edge,beyond",
+  "field": "b58e02efafa5ec96",
+  "vary": [
+   "05addc7fc741bd51",
+   "4f87aa836b76646b",
+   "c7163ebd9efba03a",
+   "53b942f5519152ff"
+  ],
+  "throws": [
+   "873.5/2376/45ca04333b4b477c",
+   "783.5/3139/0c2d335d25a7cd6c",
+   "1169/3215/2170397491bd485b",
+   "1541.1/4203/aa3630a783026e4d",
+   "1509.9/4166/780138109069555b",
+   "1466.4/4445/da2bf9449b4c7e45"
+  ]
+ },
+ "2026-11-18": {
+  "order": "camp,dunes,fields,village,grove,ember,fen,edge,beyond",
+  "field": "db404f19b7e60749",
+  "vary": [
+   "190b3b5e4c6c01d0",
+   "6f09d8e3af90b7b0",
+   "738e53a8cbbd87df",
+   "eb0549581cacd328"
+  ],
+  "throws": [
+   "1159.8/2984/aad520f7b0580fef",
+   "1021.9/3195/95d0d3b9a45ebf5a",
+   "1187.8/2851/e62514b36ce2e5c0",
+   "570.3/1725/69455d4a5cca1484",
+   "897.2/3304/44266a83140d1623",
+   "543/1794/876067c6ae69d0ba"
+  ]
+ },
+ "2026-11-19": {
+  "order": "camp,fields,dunes,wood,ridge,crystal,moor,edge,beyond",
+  "field": "74271bca37f39929",
+  "vary": [
+   "0d0a33c962321aa1",
+   "bf7716f433e1e81b",
+   "8fd747ec107f5d3d",
+   "da7b674e235aa7a6"
+  ],
+  "throws": [
+   "1085.4/3411/75b5315639e211b9",
+   "923.6/2180/7c7e55195a180e35",
+   "834.4/3097/35b8b77d346be526",
+   "922.5/2968/112310e580c67136",
+   "928.3/2224/f88695b4f5dcf542",
+   "1094.3/3051/c15a1cb88625fa95"
+  ]
+ },
+ "2026-11-20": {
+  "order": "camp,village,fields,dunes,ember,fen,coast,edge,beyond",
+  "field": "badfaf8152bcb7ac",
+  "vary": [
+   "fd99903795461574",
+   "b4e339484819321a",
+   "4bd174cb09e27b78",
+   "ac9a1d6b579188a3"
+  ],
+  "throws": [
+   "1050.1/3224/120581a292da2b03",
+   "1002.8/3722/90109732af45901b",
+   "1032.6/3719/d563b0f848624c44",
+   "1005.3/3657/36bb6556a6eea1c4",
+   "1081.1/3363/7090f9efed59b8a7",
+   "945.9/4273/b3e66a1acd967cec"
+  ]
+ },
+ "2026-11-21": {
+  "order": "camp,wood,village,fields,crystal,moor,grove,edge,beyond",
+  "field": "e001fd00c2231e9a",
+  "vary": [
+   "0079f45c1d792d01",
+   "d5cad0b05972a813",
+   "f29e4278fada81d5",
+   "ef0213e02f2f2f7d"
+  ],
+  "throws": [
+   "1472.7/3868/3dba2df125774532",
+   "1130.5/3550/944e8315d6f75ac7",
+   "1173.5/2904/7f618a50adce7fea",
+   "1171.6/2926/3949116a453fae2c",
+   "1130.5/3566/78c77cbbf973372f",
+   "1125.1/3210/d58ba45d5837f1ca"
+  ]
+ },
+ "2026-11-22": {
+  "order": "camp,dunes,wood,village,fen,moor,coast,edge,beyond",
+  "field": "b14ba24249d1c713",
+  "vary": [
+   "c791fe627c21161a",
+   "1a2c6358aa0ba50c",
+   "54c462e4d0092c89",
+   "7aaa57cee87adc9a"
+  ],
+  "throws": [
+   "1458.6/4390/3d2ecd6bf4389291",
+   "818.2/2952/6f6f681497f201f7",
+   "816.8/3371/23b3f2e552818ee4",
+   "1039.6/4197/46c5869acbadba62",
+   "818.2/3115/c34dd83f88058f9f",
+   "832.7/3071/1ff0686dffb2a57d"
+  ]
+ },
+ "2026-11-23": {
+  "order": "camp,fields,village,wood,moor,coast,grove,edge,beyond",
+  "field": "ff264fecbf4e73b8",
+  "vary": [
+   "4135b2f529b13271",
+   "3d00b4bd4e2b847a",
+   "88a53dc4d5baaa76",
+   "b00f25d876e19df7"
+  ],
+  "throws": [
+   "1435.9/3986/2bc43fd48ff03b7e",
+   "1044.6/2994/bd8e939c433a8e5e",
+   "1094.3/3397/ccebf7f2ae1eabb6",
+   "1508.9/3713/606ff21ac13d904c",
+   "1436.1/3948/146f819ef082c2ba",
+   "1017.6/2661/834f581360807aa1"
+  ]
+ },
+ "2026-11-24": {
+  "order": "camp,village,wood,dunes,coast,grove,ridge,edge,beyond",
+  "field": "ff66ef4c832f418e",
+  "vary": [
+   "4e1548967b1bb8f2",
+   "a8472f059f77a3bb",
+   "b127674456f61412",
+   "79ff7bf4b5ba8a11"
+  ],
+  "throws": [
+   "1565.8/4150/7eabcdadc53c8520",
+   "1201.8/3093/3d220297b7c543d1",
+   "1164/3573/5e10882a489c7a33",
+   "861.4/2717/b1df6ef23f42a5a0",
+   "930.1/2491/8c709415ef2db76b",
+   "1129.4/3843/0f92290a7f5e53b3"
+  ]
+ },
+ "2026-11-25": {
+  "order": "camp,wood,dunes,fields,grove,ridge,ember,edge,beyond",
+  "field": "cde5571a67ac0f42",
+  "vary": [
+   "088548a287b3deea",
+   "30740c581db5fd1f",
+   "37f3f5a42ff54a1e",
+   "9a8f18e278c37bb0"
+  ],
+  "throws": [
+   "1066.9/3469/f535da3d2d5c3435",
+   "938.6/3169/bf01f052124620f2",
+   "1060.2/3306/6e1c12ca646314ed",
+   "925.1/2828/1a22da34f8268ec9",
+   "826.6/3206/159f837b473832fe",
+   "893/3255/cb0cb8a902150a1b"
+  ]
+ },
+ "2026-11-26": {
+  "order": "camp,dunes,fields,village,ridge,ember,crystal,edge,beyond",
+  "field": "a621c904d5ff5f54",
+  "vary": [
+   "82effae438e79645",
+   "0cb160c44c38243f",
+   "1109468ced1570b3",
+   "32c112d385e3524e"
+  ],
+  "throws": [
+   "804.7/2498/75e8f5c85f0ad5e2",
+   "1195.8/3615/7ac9658c5ff41126",
+   "1168.1/3546/6c2df91fd4a04fa8",
+   "1185.9/3438/4dbf18436a57053b",
+   "1165/3628/096a134933573dfd",
+   "1017.6/2946/1de23f857656e5a8"
+  ]
+ },
+ "2026-11-27": {
+  "order": "camp,fields,dunes,wood,ember,crystal,fen,edge,beyond",
+  "field": "807c00e00fe142f9",
+  "vary": [
+   "78220b69ce8fc1f6",
+   "6d104d85cf077dc7",
+   "6042cee4cfbfa7c4",
+   "8e4f3ff5344259ad"
+  ],
+  "throws": [
+   "1466.4/3025/37ae397a33974ccc",
+   "1005.9/2896/4a70f2fc13ee8ae8",
+   "1042.6/2825/b2b1d268df7548a6",
+   "2073.5/4006/c60c912fd4617273",
+   "2073.5/4633/c8a3c80afaddd6cb",
+   "951.6/2887/cde780be68c128d8"
+  ]
+ },
+ "2026-11-28": {
+  "order": "camp,village,wood,dunes,reef,fen,grove,edge,beyond",
+  "field": "a090c5ac2289896b",
+  "vary": [
+   "56b116db132b00af",
+   "719fbee408d7e690",
+   "211290da6ea9a632",
+   "780b52c08d3daa51"
+  ],
+  "throws": [
+   "948.3/2173/36dd5c754d334502",
+   "1573.2/3704/6426a7e261af63b4",
+   "938/2876/042b78acb5860490",
+   "991.4/3669/77d11f26b0310316",
+   "852.6/2638/f68c318ea20b0551",
+   "967.1/3001/3f091379b7d57cf2"
+  ]
+ }
+}

@@ -1,0 +1,154 @@
+/* Sound audition page. Palette: docs/gba-art-research.md section 6. */
+/* Pixelify in the same three weight ranges as the digit faces below: Chrome joins faces by unicode-range only when
+   their weight descriptors match. */
+@font-face {
+  font-family: 'Pixelify Sans';
+  src: url('../../../assets/fonts/PixelifySans-wght.ttf') format('truetype');
+  font-weight: 100 549;
+  unicode-range: U+0000-002F, U+003A-0041, U+0044-0046, U+0048-0059, U+005B-0062, U+0064-10FFFF;
+}
+@font-face {
+  font-family: 'Pixelify Sans';
+  src: url('../../../assets/fonts/PixelifySans-wght.ttf') format('truetype');
+  font-weight: 550 649;
+  unicode-range: U+0000-002F, U+003A-0041, U+0044-0046, U+0048-0059, U+005B-0062, U+0064-10FFFF;
+}
+@font-face {
+  font-family: 'Pixelify Sans';
+  src: url('../../../assets/fonts/PixelifySans-wght.ttf') format('truetype');
+  font-weight: 650 900;
+  unicode-range: U+0000-002F, U+003A-0041, U+0044-0046, U+0048-0059, U+005B-0062, U+0064-10FFFF;
+}
+/* The digits: the game's own pixel numerals (scripts/digit-font.py), because Pixelify's 2 and 5 read as 8 and S; also B, Z, C and G, which read as G, 2, O and B. */
+@font-face {
+  font-family: 'Pixelify Sans';
+  src: url('../../../assets/fonts/MoeDigits-400.ttf') format('truetype');
+  font-weight: 100 549;
+  unicode-range: U+0030-0039, U+0042-0043, U+0047, U+005A, U+0063;
+}
+@font-face {
+  font-family: 'Pixelify Sans';
+  src: url('../../../assets/fonts/MoeDigits-600.ttf') format('truetype');
+  font-weight: 550 649;
+  unicode-range: U+0030-0039, U+0042-0043, U+0047, U+005A, U+0063;
+}
+@font-face {
+  font-family: 'Pixelify Sans';
+  src: url('../../../assets/fonts/MoeDigits-700.ttf') format('truetype');
+  font-weight: 650 900;
+  unicode-range: U+0030-0039, U+0042-0043, U+0047, U+005A, U+0063;
+}
+
+:root {
+  --ink: #1b192e;
+  --ink2: #363247;
+  --cream: #fffae6;
+  --sky: #5584e0;
+  --sky2: #77aee6;
+  --gold: #fac832;
+  --gold-dark: #d97d21;
+  --grass: #75c74c;
+  --grass-dark: #389447;
+  --red: #eb493b;
+  --red-dark: #b2243c;
+  --stone: #afb7c7;
+  --blue-dark: #323ba6;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: linear-gradient(var(--sky) 0, var(--sky2) 420px, var(--sky2));
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: 'Pixelify Sans', monospace;
+  -webkit-tap-highlight-color: transparent;
+}
+
+main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 16px 16px 48px;
+}
+
+h1 {
+  margin: 4px 0 2px;
+  font-size: 28px;
+  color: var(--cream);
+  text-shadow: 2px 2px 0 var(--ink);
+}
+
+.sub { margin: 0 0 14px; color: var(--cream); text-shadow: 1px 1px 0 var(--ink); font-size: 15px; }
+
+.panel {
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 2px #fff, 0 4px 0 var(--ink);
+  padding: 12px;
+  margin: 0 0 16px;
+}
+
+.panel h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--blue-dark);
+}
+
+.top { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+button {
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  background: var(--gold);
+  box-shadow: 0 4px 0 var(--ink);
+  min-height: 48px;
+  padding: 6px 12px;
+  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.5);
+  touch-action: manipulation;
+}
+button:active, button.on:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+
+#power { font-size: 24px; min-height: 64px; min-width: 200px; background: var(--stone); }
+#power.on { background: var(--grass); }
+
+.vol { display: flex; align-items: center; gap: 8px; flex: 1 1 200px; font-size: 16px; }
+
+.scenes { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+.scenes button { min-height: 60px; font-size: 18px; background: var(--sky2); }
+.scenes button.stop { background: var(--red); color: var(--cream); text-shadow: 1px 1px 0 var(--ink); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+
+.card {
+  border: 2px solid var(--ink2);
+  border-radius: 8px;
+  background: #fff;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.card button { width: 100%; text-align: left; font-size: 15px; padding: 6px 8px; overflow-wrap: anywhere; }
+.card button.loop { background: var(--sky2); }
+.card button.loop.on { background: var(--grass); }
+.card button.extra { min-height: 40px; font-size: 14px; background: #fff58c; box-shadow: 0 3px 0 var(--ink); }
+.card .what { font-size: 13px; color: var(--ink2); line-height: 1.25; }
+
+label.slider { display: grid; grid-template-columns: 40px 1fr 30px; align-items: center; gap: 6px; font-size: 14px; }
+label.slider output { text-align: right; }
+
+input[type='range'] {
+  width: 100%;
+  height: 32px;
+  accent-color: var(--gold-dark);
+  touch-action: manipulation;
+}
+
+.hint { font-size: 14px; color: var(--ink2); margin: 8px 0 0; }

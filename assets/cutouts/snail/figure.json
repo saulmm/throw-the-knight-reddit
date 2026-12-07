@@ -1,0 +1,46 @@
+{
+  "name": "snail",
+  "source": [
+    "getty_ms-46_fol-77v_horn-blower-snail.jpg"
+  ],
+  "widthPx": 608,
+  "heightPx": 540,
+  "parts": [
+    {
+      "id": "foot",
+      "file": "foot.png",
+      "x": 178,
+      "y": 379,
+      "w": 430,
+      "h": 161,
+      "pivotX": 323.0,
+      "pivotY": 509.0,
+      "parent": null,
+      "z": 0
+    },
+    {
+      "id": "shell",
+      "file": "shell.png",
+      "x": 0,
+      "y": 0,
+      "w": 523,
+      "h": 537,
+      "pivotX": 323.0,
+      "pivotY": 439.0,
+      "parent": "foot",
+      "z": 1
+    },
+    {
+      "id": "horn",
+      "file": "horn.png",
+      "x": 383,
+      "y": 63,
+      "w": 62,
+      "h": 89,
+      "pivotX": 415.0,
+      "pivotY": 149.0,
+      "parent": "shell",
+      "z": 2
+    }
+  ]
+}

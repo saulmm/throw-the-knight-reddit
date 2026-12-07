@@ -1,0 +1,199 @@
+/* The first-play tutorial (tutorial.ts): one label at a time with a pointer, a small Skip, and Replay in How to play. */
+#hud .tut-label {
+  position: fixed;
+  z-index: 8;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  max-width: calc(100vw - 16px);
+  padding: 6px 12px 7px;
+  border: 3px solid #2a2a7a;
+  border-radius: 10px;
+  background: #fffae6;
+  box-shadow: 0 3px 0 #2a2a7a;
+  color: #2a2a7a;
+  font: 700 19px 'Pixelify Sans', monospace;
+  font-variant-ligatures: none;
+  line-height: 1.1;
+  white-space: nowrap;
+  text-align: center;
+  pointer-events: none;
+  --tut-tip: 50%;
+}
+#hud .tut-label[hidden] {
+  display: none;
+}
+/* The pointer under the label: an ink triangle with a cream one inside. */
+#hud .tut-label::before,
+#hud .tut-label::after {
+  content: '';
+  position: absolute;
+  left: var(--tut-tip);
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  transform: translateX(-50%);
+}
+#hud .tut-label::before {
+  top: 100%;
+  border-top: 12px solid #2a2a7a;
+  margin-top: 1px;
+}
+#hud .tut-label::after {
+  top: 100%;
+  border-top: 8px solid #fffae6;
+  border-left-width: 7px;
+  border-right-width: 7px;
+  margin-top: -1px;
+}
+/* Under the point: the pointer on top. */
+#hud .tut-label.tut-below::before {
+  top: auto;
+  bottom: 100%;
+  border-top: none;
+  border-bottom: 12px solid #2a2a7a;
+  margin: 0 0 1px;
+}
+#hud .tut-label.tut-below::after {
+  top: auto;
+  bottom: 100%;
+  border-top: none;
+  border-bottom: 8px solid #fffae6;
+  margin: 0 0 -1px;
+}
+#hud .tut-label.tut-bomb.tut-below::after {
+  border-bottom-color: #fff58c;
+}
+/* BOOST and the bomb: the gold of the BOOST button and the ring. */
+#hud .tut-label.tut-boost,
+#hud .tut-label.tut-bomb {
+  background: #fff58c;
+}
+#hud .tut-label.tut-boost::after,
+#hud .tut-label.tut-bomb::after {
+  border-top-color: #fff58c;
+}
+#hud .tut-label.tut-pop {
+  animation: tut-pop 260ms ease-out both;
+}
+@keyframes tut-pop {
+  0% { opacity: 0; transform: translateY(6px) scale(0.92); }
+  100% { opacity: 1; transform: none; }
+}
+#hud.ui-reduced .tut-label.tut-pop {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  #hud .tut-label.tut-pop { animation: none; }
+}
+
+/* The first throws' "TAP to BOOST!" gives way to the tutorial's own label while it runs. */
+#hud.tut-on .push-meter .boost-label {
+  display: none;
+}
+
+/* Skip: small, top right under the sound and settings buttons, out of the thumb zone; only during the tutorial throw. */
+#hud button.tut-skip {
+  position: absolute;
+  z-index: 8;
+  top: calc(env(safe-area-inset-top, 0px) + 46px);
+  right: 4px;
+  min-height: 44px;
+  /* Two short lines, right of the distance readout: the readout's numerals stay clear. */
+  max-width: 72px;
+  padding: 2px 8px;
+  border: none;
+  background: none;
+  box-shadow: none;
+  color: #fffae6;
+  font: 700 13px 'Pixelify Sans', monospace;
+  line-height: 1.15;
+  text-align: right;
+  white-space: normal;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-shadow: -2px 0 #1b192e, 2px 0 #1b192e, 0 -2px #1b192e, 0 2px #1b192e;
+  pointer-events: auto;
+}
+#hud button.tut-skip[hidden] {
+  display: none;
+}
+
+/* The end card's combo line: the unused-boosts tip's look (ui.css .ue-tip) with a bomb. */
+.tut-tip .ui-art {
+  flex: none;
+  image-rendering: pixelated;
+}
+
+/* Replay tutorial, at the end of How to play. */
+#hud button.tut-replay {
+  grid-column: 1 / -1;
+  justify-self: center;
+  min-height: 44px;
+  margin: 2px 0 4px;
+  padding: 0 16px;
+  border: 2px solid #2a2a7a;
+  border-radius: 8px;
+  background: #fffae6;
+  box-shadow: 0 3px 0 #2a2a7a;
+  color: #2a2a7a;
+  font: 700 15px 'Pixelify Sans', monospace;
+  pointer-events: auto;
+}
+#hud button.tut-replay:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+/* The BOOST step: the button bounces and glows until the tap (advisor, 2026-11-17: most first-timers must boost once). */
+#hud.tut-boost .push-meter:not(.aim) {
+  animation: tut-boost 520ms ease-in-out infinite alternate;
+}
+@keyframes tut-boost {
+  from { scale: 1; box-shadow: 0 5px 0 #2a2a7a, 0 0 0 0 rgba(255, 216, 74, 0.9); }
+  to { scale: 1.07; box-shadow: 0 5px 0 #2a2a7a, 0 0 0 9px rgba(255, 216, 74, 0.55); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hud.tut-boost .push-meter:not(.aim) {
+    animation: none;
+    box-shadow: 0 5px 0 #2a2a7a, 0 0 0 6px rgba(255, 216, 74, 0.7);
+  }
+}
+
+/* A slow moment (tutorial.ts): a soft vignette and thin letterbox bars, faded with the slow motion (opacity set per
+   frame), so the slow motion reads as deliberate and never as a frame drop. */
+#hud .tut-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse at 50% 45%, rgba(27, 25, 46, 0) 55%, rgba(27, 25, 46, 0.42) 100%);
+}
+#hud .tut-veil::before,
+#hud .tut-veil::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 5%;
+  background: rgba(27, 25, 46, 0.55);
+}
+#hud .tut-veil::before {
+  top: 0;
+}
+#hud .tut-veil::after {
+  bottom: 0;
+}
+/* The BOOST words rise over a name sign or post board (tutorial.ts liftOverBoards); off the button, no pointer. */
+#hud .tut-label.tut-boost {
+  transition: translate 120ms ease-out;
+}
+#hud .tut-label.tut-lifted::before,
+#hud .tut-label.tut-lifted::after {
+  display: none;
+}
+#hud.ui-reduced .tut-label.tut-boost {
+  transition: none;
+}

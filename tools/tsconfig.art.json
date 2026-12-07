@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "../dist/types/art",
+    "tsBuildInfoFile": "../dist/types/art/tsconfig.tsbuildinfo",
+    "types": [
+      "node"
+    ],
+    "rootDir": "../art"
+  },
+  "include": [
+    "../art/**/*"
+  ],
+  "exclude": []
+}

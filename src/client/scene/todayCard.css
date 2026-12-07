@@ -1,0 +1,171 @@
+/* The Today card on the start screen and the "Every day" section of How to play (todayCard.ts). */
+.td-card {
+  box-sizing: border-box;
+  width: min(100% - 8px, 360px);
+  margin: 2px auto 0;
+  padding: 4px 8px 5px;
+  border: 2px solid #2a2a7a;
+  border-radius: 8px;
+  background: rgba(255, 250, 230, 0.95);
+  box-shadow: 0 3px 0 #2a2a7a;
+  color: #2a2a7a;
+  font-family: 'Pixelify Sans', monospace;
+  font-variant-ligatures: none;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+}
+.td-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 24px;
+}
+.td-tag {
+  flex: none;
+  padding: 1px 6px 2px;
+  border-radius: 4px;
+  background: #eb493b;
+  box-shadow: 0 0 0 2px #731d48;
+  color: #fffae6;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1.1;
+}
+.td-twist {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.1;
+}
+.td-twist b {
+  color: #943b1e;
+}
+.td-twist-icon {
+  flex: none;
+  image-rendering: pixelated;
+}
+.td-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+}
+.td-landbox,
+.td-guestbox {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.td-landbox {
+  align-items: flex-start;
+  min-width: 0;
+}
+.td-guestbox {
+  align-items: center;
+  flex: none;
+}
+.td-lands,
+.td-guests {
+  display: flex;
+  align-items: center;
+}
+.td-guests {
+  gap: 3px;
+}
+.td-land,
+.td-head-art {
+  flex: none;
+  image-rendering: pixelated;
+}
+.td-arrow {
+  flex: none;
+  width: 0;
+  height: 0;
+  margin: 0 2px;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 4px solid #2a2a7a;
+}
+.td-names,
+.td-small {
+  font-size: 12px;
+  line-height: 1.1;
+  color: #6f7894;
+  white-space: nowrap;
+}
+.td-line {
+  padding-top: 3px;
+  border-top: 2px dotted rgba(42, 42, 122, 0.3);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  color: #2a2a7a;
+}
+.st-big .td-card {
+  width: 460px;
+  padding: 8px 14px;
+}
+.st-big .td-twist {
+  font-size: 18px;
+}
+.st-big .td-line {
+  font-size: 16px;
+}
+@media (max-width: 360px) {
+  .td-twist { font-size: 13px; }
+  .td-line { font-size: 12px; }
+}
+
+/* ------------------------------------------------------------------ How to play: Every day */
+.td-section {
+  grid-column: 1 / -1;
+  margin: 4px 0 0;
+  padding-top: 8px;
+  border-top: 2px dotted rgba(42, 42, 122, 0.35);
+  color: #1b192e;
+  font-family: 'Pixelify Sans', monospace;
+}
+.td-h {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #943b1e;
+}
+.td-every {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.td-every li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.td-li-icon {
+  flex: none;
+  width: 36px;
+  display: flex;
+  justify-content: center;
+}
+.td-li-art {
+  image-rendering: pixelated;
+}
+.td-section .td-card {
+  width: 100%;
+  background: #fffae6;
+}
+@media (max-width: 360px) {
+  .td-every li { font-size: 13px; }
+}

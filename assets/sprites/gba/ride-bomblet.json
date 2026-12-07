@@ -1,0 +1,44 @@
+{
+ "image": "ride-bomblet.png",
+ "frames": {
+  "idle-0": {
+   "x": 2,
+   "y": 2,
+   "w": 7,
+   "h": 9
+  },
+  "idle-1": {
+   "x": 11,
+   "y": 2,
+   "w": 7,
+   "h": 9
+  },
+  "pop-0": {
+   "x": 2,
+   "y": 13,
+   "w": 7,
+   "h": 9
+  }
+ },
+ "anims": {
+  "idle": {
+   "frames": [
+    "idle-0",
+    "idle-1"
+   ],
+   "holds": [
+    5,
+    5
+   ]
+  },
+  "pop": {
+   "frames": [
+    "pop-0"
+   ],
+   "holds": [
+    4
+   ]
+  }
+ },
+ "points": {}
+}

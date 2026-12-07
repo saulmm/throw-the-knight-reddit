@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env*
+.DS_Store
+*.log
+.devvit/
+
+# Raw museum scans stay local. The ledger records each source URL.
+assets/source/*.jpg
+assets/source/*.tif
+assets/source/landscape/
+.telegram-state.json
+docs/telegram-in/

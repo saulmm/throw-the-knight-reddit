@@ -1,0 +1,171 @@
+{
+ "image": "start.png",
+ "frames": {
+  "logo-0": {
+   "x": 2,
+   "y": 2,
+   "w": 57,
+   "h": 30
+  },
+  "spark-0": {
+   "x": 2,
+   "y": 34,
+   "w": 5,
+   "h": 5
+  },
+  "spark-1": {
+   "x": 9,
+   "y": 34,
+   "w": 5,
+   "h": 5
+  },
+  "spark-2": {
+   "x": 16,
+   "y": 34,
+   "w": 5,
+   "h": 5
+  },
+  "trophy-0": {
+   "x": 2,
+   "y": 41,
+   "w": 13,
+   "h": 12
+  },
+  "scroll-0": {
+   "x": 2,
+   "y": 55,
+   "w": 12,
+   "h": 13
+  },
+  "medal-0": {
+   "x": 2,
+   "y": 70,
+   "w": 11,
+   "h": 15
+  },
+  "medal-1": {
+   "x": 15,
+   "y": 70,
+   "w": 11,
+   "h": 15
+  },
+  "medal-2": {
+   "x": 28,
+   "y": 70,
+   "w": 11,
+   "h": 15
+  },
+  "play-0": {
+   "x": 2,
+   "y": 87,
+   "w": 6,
+   "h": 7
+  },
+  "close-0": {
+   "x": 2,
+   "y": 96,
+   "w": 9,
+   "h": 9
+  },
+  "home-0": {
+   "x": 2,
+   "y": 107,
+   "w": 13,
+   "h": 12
+  },
+  "ring-0": {
+   "x": 2,
+   "y": 121,
+   "w": 16,
+   "h": 16
+  }
+ },
+ "anims": {
+  "logo": {
+   "frames": [
+    "logo-0"
+   ],
+   "holds": [
+    1
+   ]
+  },
+  "spark": {
+   "frames": [
+    "spark-0",
+    "spark-1",
+    "spark-2"
+   ],
+   "holds": [
+    4,
+    3,
+    5
+   ]
+  },
+  "trophy": {
+   "frames": [
+    "trophy-0"
+   ],
+   "holds": [
+    1
+   ]
+  },
+  "scroll": {
+   "frames": [
+    "scroll-0"
+   ],
+   "holds": [
+    1
+   ]
+  },
+  "medal": {
+   "frames": [
+    "medal-0",
+    "medal-1",
+    "medal-2"
+   ],
+   "holds": [
+    1,
+    1,
+    1
+   ]
+  },
+  "play": {
+   "frames": [
+    "play-0"
+   ],
+   "holds": [
+    1
+   ]
+  },
+  "close": {
+   "frames": [
+    "close-0"
+   ],
+   "holds": [
+    1
+   ]
+  },
+  "home": {
+   "frames": [
+    "home-0"
+   ],
+   "holds": [
+    1
+   ]
+  },
+  "ring": {
+   "frames": [
+    "ring-0"
+   ],
+   "holds": [
+    1
+   ]
+  }
+ },
+ "points": {
+  "logoSpark": [
+   31,
+   2
+  ]
+ }
+}

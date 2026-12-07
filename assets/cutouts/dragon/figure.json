@@ -1,0 +1,71 @@
+{
+  "name": "dragon",
+  "source": [
+    "getty_ms-46_fol-309v_border-dragon.jpg"
+  ],
+  "widthPx": 1181,
+  "heightPx": 615,
+  "parts": [
+    {
+      "id": "tail",
+      "file": "tail.png",
+      "x": 875,
+      "y": 282,
+      "w": 306,
+      "h": 218,
+      "pivotX": 885.0,
+      "pivotY": 381.0,
+      "parent": "body",
+      "z": 0
+    },
+    {
+      "id": "body",
+      "file": "body.png",
+      "x": 504,
+      "y": 259,
+      "w": 617,
+      "h": 356,
+      "pivotX": 700.0,
+      "pivotY": 501.0,
+      "parent": null,
+      "z": 1
+    },
+    {
+      "id": "wing",
+      "file": "wing.png",
+      "x": 526,
+      "y": 167,
+      "w": 494,
+      "h": 167,
+      "pivotX": 560.0,
+      "pivotY": 316.0,
+      "parent": "body",
+      "z": 2
+    },
+    {
+      "id": "jaw",
+      "file": "jaw.png",
+      "x": 27,
+      "y": 281,
+      "w": 164,
+      "h": 70,
+      "pivotX": 178.0,
+      "pivotY": 306.0,
+      "parent": "head_neck",
+      "z": 3
+    },
+    {
+      "id": "head_neck",
+      "file": "head_neck.png",
+      "x": 0,
+      "y": 0,
+      "w": 526,
+      "h": 467,
+      "pivotX": 510.0,
+      "pivotY": 459.0,
+      "parent": "body",
+      "z": 4
+    }
+  ],
+  "note": "Border dragon; the tail continues into the page border and is cut straight at its right end."
+}

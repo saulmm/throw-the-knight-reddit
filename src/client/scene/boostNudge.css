@@ -1,0 +1,48 @@
+/* The BOOST nudge (boostNudge.ts, G1-6): a short, small word over the button and one ring pulse. */
+#hud .push-meter .boost-nudge {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 6px;
+  font: 700 17px 'Pixelify Sans', monospace;
+  color: #fff58c;
+  text-shadow: -2px 0 #1b192e, 2px 0 #1b192e, 0 -2px #1b192e, 0 2px #1b192e;
+  pointer-events: none;
+  animation: boost-nudge 1300ms ease-out both;
+}
+#hud .push-meter .boost-nudge[hidden] {
+  display: none;
+}
+#hud button.push-meter.nudge::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border: 3px solid #fffae6;
+  border-radius: 18px;
+  box-shadow: 0 0 0 2px #2a2a7a;
+  pointer-events: none;
+  animation: hint-tap 650ms ease-out 2;
+}
+@keyframes boost-nudge {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.8);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0) scale(1.05);
+  }
+  25%,
+  80% {
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hud .push-meter .boost-nudge,
+  #hud button.push-meter.nudge::after {
+    animation: none;
+  }
+}

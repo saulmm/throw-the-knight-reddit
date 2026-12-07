@@ -1,0 +1,57 @@
+{
+ "image": "fx-splash.png",
+ "frames": {
+  "splash-0": {
+   "x": 2,
+   "y": 2,
+   "w": 32,
+   "h": 20
+  },
+  "splash-1": {
+   "x": 36,
+   "y": 2,
+   "w": 32,
+   "h": 20
+  },
+  "splash-2": {
+   "x": 70,
+   "y": 2,
+   "w": 32,
+   "h": 20
+  },
+  "splash-3": {
+   "x": 104,
+   "y": 2,
+   "w": 32,
+   "h": 20
+  },
+  "splash-4": {
+   "x": 138,
+   "y": 2,
+   "w": 32,
+   "h": 20
+  }
+ },
+ "anims": {
+  "splash": {
+   "frames": [
+    "splash-0",
+    "splash-1",
+    "splash-2",
+    "splash-3",
+    "splash-4"
+   ],
+   "holds": [
+    3,
+    3,
+    4,
+    4,
+    6
+   ]
+  }
+ },
+ "points": {
+  "base": 19,
+  "upscale": 4
+ }
+}

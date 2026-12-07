@@ -1,0 +1,47 @@
+{
+  "name": "jackpot",
+  "source": [
+    "getty_ludwig-ix-3_fol-75_golden-kneeling-figure.jpg"
+  ],
+  "widthPx": 260,
+  "heightPx": 420,
+  "parts": [
+    {
+      "id": "body",
+      "file": "body.png",
+      "x": 43,
+      "y": 71,
+      "w": 217,
+      "h": 349,
+      "pivotX": 135.0,
+      "pivotY": 413.0,
+      "parent": null,
+      "z": 0
+    },
+    {
+      "id": "arms",
+      "file": "arms.png",
+      "x": 0,
+      "y": 56,
+      "w": 92,
+      "h": 90,
+      "pivotX": 71.0,
+      "pivotY": 131.0,
+      "parent": "body",
+      "z": 1
+    },
+    {
+      "id": "head",
+      "file": "head.png",
+      "x": 79,
+      "y": 0,
+      "w": 95,
+      "h": 116,
+      "pivotX": 133.0,
+      "pivotY": 105.0,
+      "parent": "body",
+      "z": 2
+    }
+  ],
+  "note": "Kneeling figure in a gold-leaf robe (Ruskin Hours). Human, not a creature."
+}

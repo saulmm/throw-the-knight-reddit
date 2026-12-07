@@ -1,0 +1,146 @@
+[
+ {
+  "name": "320x320-2026-11-14-played-light",
+  "problems": [],
+  "button": {
+   "w": 250,
+   "h": 46
+  },
+  "firstPaintMs": 56
+ },
+ {
+  "name": "320x320-2026-11-15-played-light",
+  "problems": [],
+  "button": {
+   "w": 250,
+   "h": 46
+  },
+  "firstPaintMs": -1
+ },
+ {
+  "name": "360x480-2026-11-14-played-light",
+  "problems": [],
+  "button": {
+   "w": 250,
+   "h": 58
+  },
+  "firstPaintMs": 32
+ },
+ {
+  "name": "360x480-2026-11-15-played-light",
+  "problems": [],
+  "button": {
+   "w": 250,
+   "h": 58
+  },
+  "firstPaintMs": 36
+ },
+ {
+  "name": "400x520-2026-11-14-played-light",
+  "problems": [],
+  "button": {
+   "w": 250,
+   "h": 58
+  },
+  "firstPaintMs": 36
+ },
+ {
+  "name": "400x520-2026-11-15-played-light",
+  "problems": [],
+  "button": {
+   "w": 250,
+   "h": 58
+  },
+  "firstPaintMs": -1
+ },
+ {
+  "name": "720x512-2026-11-14-played-light",
+  "problems": [],
+  "button": {
+   "w": 250,
+   "h": 58
+  },
+  "firstPaintMs": 36
+ },
+ {
+  "name": "720x512-2026-11-15-played-light",
+  "problems": [],
+  "button": {
+   "w": 250,
+   "h": 58
+  },
+  "firstPaintMs": 68
+ },
+ {
+  "name": "320x320-2026-11-14-played-dark",
+  "problems": [],
+  "button": {
+   "w": 250,
+   "h": 46
+  },
+  "firstPaintMs": -1
+ },
+ {
+  "name": "320x320-2026-11-15-played-dark",
+  "problems": [],
+  "button": {
+   "w": 250,
+   "h": 46
+  },
+  "firstPaintMs": 40
+ },
+ {
+  "name": "360x480-2026-11-14-played-dark",
+  "problems": [],
+  "button": {
+   "w": 250,
+   "h": 58
+  },
+  "firstPaintMs": 20
+ },
+ {
+  "name": "360x480-2026-11-15-played-dark",
+  "problems": [],
+  "button": {
+   "w": 250,
+   "h": 58
+  },
+  "firstPaintMs": 36
+ },
+ {
+  "name": "400x520-2026-11-14-played-dark",
+  "problems": [],
+  "button": {
+   "w": 250,
+   "h": 58
+  },
+  "firstPaintMs": 32
+ },
+ {
+  "name": "400x520-2026-11-15-played-dark",
+  "problems": [],
+  "button": {
+   "w": 250,
+   "h": 58
+  },
+  "firstPaintMs": 40
+ },
+ {
+  "name": "720x512-2026-11-14-played-dark",
+  "problems": [],
+  "button": {
+   "w": 250,
+   "h": 58
+  },
+  "firstPaintMs": 32
+ },
+ {
+  "name": "720x512-2026-11-15-played-dark",
+  "problems": [],
+  "button": {
+   "w": 250,
+   "h": 58
+  },
+  "firstPaintMs": -1
+ }
+]

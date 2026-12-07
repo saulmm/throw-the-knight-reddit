@@ -1,0 +1,1335 @@
+{
+ "image": "ui.png",
+ "frames": {
+  "crown-0": {
+   "x": 2,
+   "y": 2,
+   "w": 11,
+   "h": 8
+  },
+  "crown-big-0": {
+   "x": 2,
+   "y": 12,
+   "w": 16,
+   "h": 12
+  },
+  "star-0": {
+   "x": 2,
+   "y": 26,
+   "w": 9,
+   "h": 9
+  },
+  "star-dim-0": {
+   "x": 2,
+   "y": 37,
+   "w": 9,
+   "h": 9
+  },
+  "tick-0": {
+   "x": 2,
+   "y": 48,
+   "w": 9,
+   "h": 9
+  },
+  "box-0": {
+   "x": 2,
+   "y": 59,
+   "w": 9,
+   "h": 9
+  },
+  "mystery-0": {
+   "x": 2,
+   "y": 70,
+   "w": 18,
+   "h": 18
+  },
+  "peak-0": {
+   "x": 2,
+   "y": 90,
+   "w": 11,
+   "h": 10
+  },
+  "bomb-0": {
+   "x": 2,
+   "y": 102,
+   "w": 10,
+   "h": 10
+  },
+  "flame-0": {
+   "x": 2,
+   "y": 114,
+   "w": 10,
+   "h": 14
+  },
+  "flame-1": {
+   "x": 14,
+   "y": 114,
+   "w": 10,
+   "h": 14
+  },
+  "flame-2": {
+   "x": 26,
+   "y": 114,
+   "w": 10,
+   "h": 14
+  },
+  "flame-3": {
+   "x": 38,
+   "y": 114,
+   "w": 10,
+   "h": 14
+  },
+  "shard-0": {
+   "x": 2,
+   "y": 130,
+   "w": 5,
+   "h": 4
+  },
+  "shard-1": {
+   "x": 9,
+   "y": 130,
+   "w": 5,
+   "h": 5
+  },
+  "shard-2": {
+   "x": 16,
+   "y": 130,
+   "w": 4,
+   "h": 4
+  },
+  "conf-red-0": {
+   "x": 2,
+   "y": 137,
+   "w": 6,
+   "h": 5
+  },
+  "conf-red-1": {
+   "x": 10,
+   "y": 137,
+   "w": 6,
+   "h": 5
+  },
+  "conf-red-2": {
+   "x": 18,
+   "y": 137,
+   "w": 6,
+   "h": 5
+  },
+  "conf-red-3": {
+   "x": 26,
+   "y": 137,
+   "w": 6,
+   "h": 5
+  },
+  "conf-gold-0": {
+   "x": 2,
+   "y": 144,
+   "w": 6,
+   "h": 5
+  },
+  "conf-gold-1": {
+   "x": 10,
+   "y": 144,
+   "w": 6,
+   "h": 5
+  },
+  "conf-gold-2": {
+   "x": 18,
+   "y": 144,
+   "w": 6,
+   "h": 5
+  },
+  "conf-gold-3": {
+   "x": 26,
+   "y": 144,
+   "w": 6,
+   "h": 5
+  },
+  "conf-blue-0": {
+   "x": 2,
+   "y": 151,
+   "w": 6,
+   "h": 5
+  },
+  "conf-blue-1": {
+   "x": 10,
+   "y": 151,
+   "w": 6,
+   "h": 5
+  },
+  "conf-blue-2": {
+   "x": 18,
+   "y": 151,
+   "w": 6,
+   "h": 5
+  },
+  "conf-blue-3": {
+   "x": 26,
+   "y": 151,
+   "w": 6,
+   "h": 5
+  },
+  "conf-green-0": {
+   "x": 2,
+   "y": 158,
+   "w": 6,
+   "h": 5
+  },
+  "conf-green-1": {
+   "x": 10,
+   "y": 158,
+   "w": 6,
+   "h": 5
+  },
+  "conf-green-2": {
+   "x": 18,
+   "y": 158,
+   "w": 6,
+   "h": 5
+  },
+  "conf-green-3": {
+   "x": 26,
+   "y": 158,
+   "w": 6,
+   "h": 5
+  },
+  "conf-pink-0": {
+   "x": 2,
+   "y": 165,
+   "w": 6,
+   "h": 5
+  },
+  "conf-pink-1": {
+   "x": 10,
+   "y": 165,
+   "w": 6,
+   "h": 5
+  },
+  "conf-pink-2": {
+   "x": 18,
+   "y": 165,
+   "w": 6,
+   "h": 5
+  },
+  "conf-pink-3": {
+   "x": 26,
+   "y": 165,
+   "w": 6,
+   "h": 5
+  },
+  "conf-sky-0": {
+   "x": 2,
+   "y": 172,
+   "w": 6,
+   "h": 5
+  },
+  "conf-sky-1": {
+   "x": 10,
+   "y": 172,
+   "w": 6,
+   "h": 5
+  },
+  "conf-sky-2": {
+   "x": 18,
+   "y": 172,
+   "w": 6,
+   "h": 5
+  },
+  "conf-sky-3": {
+   "x": 26,
+   "y": 172,
+   "w": 6,
+   "h": 5
+  },
+  "ribbon-gold-0": {
+   "x": 2,
+   "y": 179,
+   "w": 14,
+   "h": 18
+  },
+  "ribbon-gold-1": {
+   "x": 18,
+   "y": 179,
+   "w": 4,
+   "h": 18
+  },
+  "ribbon-gold-2": {
+   "x": 24,
+   "y": 179,
+   "w": 14,
+   "h": 18
+  },
+  "ribbon-record-0": {
+   "x": 2,
+   "y": 199,
+   "w": 14,
+   "h": 18
+  },
+  "ribbon-record-1": {
+   "x": 18,
+   "y": 199,
+   "w": 4,
+   "h": 18
+  },
+  "ribbon-record-2": {
+   "x": 24,
+   "y": 199,
+   "w": 14,
+   "h": 18
+  },
+  "ribbon-fire-0": {
+   "x": 2,
+   "y": 219,
+   "w": 14,
+   "h": 18
+  },
+  "ribbon-fire-1": {
+   "x": 18,
+   "y": 219,
+   "w": 4,
+   "h": 18
+  },
+  "ribbon-fire-2": {
+   "x": 24,
+   "y": 219,
+   "w": 14,
+   "h": 18
+  },
+  "ribbon-blue-0": {
+   "x": 2,
+   "y": 239,
+   "w": 14,
+   "h": 18
+  },
+  "ribbon-blue-1": {
+   "x": 18,
+   "y": 239,
+   "w": 4,
+   "h": 18
+  },
+  "ribbon-blue-2": {
+   "x": 24,
+   "y": 239,
+   "w": 14,
+   "h": 18
+  },
+  "firework-gold-0": {
+   "x": 2,
+   "y": 259,
+   "w": 64,
+   "h": 64
+  },
+  "firework-gold-1": {
+   "x": 68,
+   "y": 259,
+   "w": 64,
+   "h": 64
+  },
+  "firework-gold-2": {
+   "x": 134,
+   "y": 259,
+   "w": 64,
+   "h": 64
+  },
+  "firework-gold-3": {
+   "x": 200,
+   "y": 259,
+   "w": 64,
+   "h": 64
+  },
+  "firework-gold-4": {
+   "x": 266,
+   "y": 259,
+   "w": 64,
+   "h": 64
+  },
+  "firework-gold-5": {
+   "x": 332,
+   "y": 259,
+   "w": 64,
+   "h": 64
+  },
+  "firework-gold-6": {
+   "x": 398,
+   "y": 259,
+   "w": 64,
+   "h": 64
+  },
+  "firework-gold-7": {
+   "x": 464,
+   "y": 259,
+   "w": 64,
+   "h": 64
+  },
+  "firework-gold-8": {
+   "x": 530,
+   "y": 259,
+   "w": 64,
+   "h": 64
+  },
+  "firework-gold-9": {
+   "x": 596,
+   "y": 259,
+   "w": 64,
+   "h": 64
+  },
+  "firework-red-0": {
+   "x": 2,
+   "y": 325,
+   "w": 64,
+   "h": 64
+  },
+  "firework-red-1": {
+   "x": 68,
+   "y": 325,
+   "w": 64,
+   "h": 64
+  },
+  "firework-red-2": {
+   "x": 134,
+   "y": 325,
+   "w": 64,
+   "h": 64
+  },
+  "firework-red-3": {
+   "x": 200,
+   "y": 325,
+   "w": 64,
+   "h": 64
+  },
+  "firework-red-4": {
+   "x": 266,
+   "y": 325,
+   "w": 64,
+   "h": 64
+  },
+  "firework-red-5": {
+   "x": 332,
+   "y": 325,
+   "w": 64,
+   "h": 64
+  },
+  "firework-red-6": {
+   "x": 398,
+   "y": 325,
+   "w": 64,
+   "h": 64
+  },
+  "firework-red-7": {
+   "x": 464,
+   "y": 325,
+   "w": 64,
+   "h": 64
+  },
+  "firework-red-8": {
+   "x": 530,
+   "y": 325,
+   "w": 64,
+   "h": 64
+  },
+  "firework-red-9": {
+   "x": 596,
+   "y": 325,
+   "w": 64,
+   "h": 64
+  },
+  "firework-blue-0": {
+   "x": 2,
+   "y": 391,
+   "w": 64,
+   "h": 64
+  },
+  "firework-blue-1": {
+   "x": 68,
+   "y": 391,
+   "w": 64,
+   "h": 64
+  },
+  "firework-blue-2": {
+   "x": 134,
+   "y": 391,
+   "w": 64,
+   "h": 64
+  },
+  "firework-blue-3": {
+   "x": 200,
+   "y": 391,
+   "w": 64,
+   "h": 64
+  },
+  "firework-blue-4": {
+   "x": 266,
+   "y": 391,
+   "w": 64,
+   "h": 64
+  },
+  "firework-blue-5": {
+   "x": 332,
+   "y": 391,
+   "w": 64,
+   "h": 64
+  },
+  "firework-blue-6": {
+   "x": 398,
+   "y": 391,
+   "w": 64,
+   "h": 64
+  },
+  "firework-blue-7": {
+   "x": 464,
+   "y": 391,
+   "w": 64,
+   "h": 64
+  },
+  "firework-blue-8": {
+   "x": 530,
+   "y": 391,
+   "w": 64,
+   "h": 64
+  },
+  "firework-blue-9": {
+   "x": 596,
+   "y": 391,
+   "w": 64,
+   "h": 64
+  },
+  "zone-0-0": {
+   "x": 2,
+   "y": 457,
+   "w": 14,
+   "h": 14
+  },
+  "zone-0-1": {
+   "x": 18,
+   "y": 457,
+   "w": 14,
+   "h": 14
+  },
+  "zone-1-0": {
+   "x": 2,
+   "y": 473,
+   "w": 14,
+   "h": 14
+  },
+  "zone-1-1": {
+   "x": 18,
+   "y": 473,
+   "w": 14,
+   "h": 14
+  },
+  "zone-2-0": {
+   "x": 2,
+   "y": 489,
+   "w": 14,
+   "h": 14
+  },
+  "zone-2-1": {
+   "x": 18,
+   "y": 489,
+   "w": 14,
+   "h": 14
+  },
+  "zone-3-0": {
+   "x": 2,
+   "y": 505,
+   "w": 14,
+   "h": 14
+  },
+  "zone-3-1": {
+   "x": 18,
+   "y": 505,
+   "w": 14,
+   "h": 14
+  },
+  "zone-4-0": {
+   "x": 2,
+   "y": 521,
+   "w": 14,
+   "h": 14
+  },
+  "zone-4-1": {
+   "x": 18,
+   "y": 521,
+   "w": 14,
+   "h": 14
+  },
+  "zone-5-0": {
+   "x": 2,
+   "y": 537,
+   "w": 14,
+   "h": 14
+  },
+  "zone-5-1": {
+   "x": 18,
+   "y": 537,
+   "w": 14,
+   "h": 14
+  },
+  "zone-6-0": {
+   "x": 2,
+   "y": 553,
+   "w": 14,
+   "h": 14
+  },
+  "zone-6-1": {
+   "x": 18,
+   "y": 553,
+   "w": 14,
+   "h": 14
+  },
+  "zone-7-0": {
+   "x": 2,
+   "y": 569,
+   "w": 14,
+   "h": 14
+  },
+  "zone-7-1": {
+   "x": 18,
+   "y": 569,
+   "w": 14,
+   "h": 14
+  },
+  "zone-8-0": {
+   "x": 2,
+   "y": 585,
+   "w": 14,
+   "h": 14
+  },
+  "zone-8-1": {
+   "x": 18,
+   "y": 585,
+   "w": 14,
+   "h": 14
+  },
+  "zone-9-0": {
+   "x": 2,
+   "y": 601,
+   "w": 14,
+   "h": 14
+  },
+  "zone-9-1": {
+   "x": 18,
+   "y": 601,
+   "w": 14,
+   "h": 14
+  },
+  "zone-10-0": {
+   "x": 2,
+   "y": 617,
+   "w": 14,
+   "h": 14
+  },
+  "zone-10-1": {
+   "x": 18,
+   "y": 617,
+   "w": 14,
+   "h": 14
+  },
+  "zone-11-0": {
+   "x": 2,
+   "y": 633,
+   "w": 14,
+   "h": 14
+  },
+  "zone-11-1": {
+   "x": 18,
+   "y": 633,
+   "w": 14,
+   "h": 14
+  },
+  "zone-12-0": {
+   "x": 2,
+   "y": 649,
+   "w": 14,
+   "h": 14
+  },
+  "zone-12-1": {
+   "x": 18,
+   "y": 649,
+   "w": 14,
+   "h": 14
+  },
+  "zone-13-0": {
+   "x": 2,
+   "y": 665,
+   "w": 14,
+   "h": 14
+  },
+  "zone-13-1": {
+   "x": 18,
+   "y": 665,
+   "w": 14,
+   "h": 14
+  },
+  "zone-14-0": {
+   "x": 2,
+   "y": 681,
+   "w": 14,
+   "h": 14
+  },
+  "zone-14-1": {
+   "x": 18,
+   "y": 681,
+   "w": 14,
+   "h": 14
+  },
+  "zone-15-0": {
+   "x": 2,
+   "y": 697,
+   "w": 14,
+   "h": 14
+  },
+  "zone-15-1": {
+   "x": 18,
+   "y": 697,
+   "w": 14,
+   "h": 14
+  },
+  "zone-16-0": {
+   "x": 2,
+   "y": 713,
+   "w": 14,
+   "h": 14
+  },
+  "zone-16-1": {
+   "x": 18,
+   "y": 713,
+   "w": 14,
+   "h": 14
+  },
+  "zone-17-0": {
+   "x": 2,
+   "y": 729,
+   "w": 14,
+   "h": 14
+  },
+  "zone-17-1": {
+   "x": 18,
+   "y": 729,
+   "w": 14,
+   "h": 14
+  }
+ },
+ "anims": {
+  "crown": {
+   "frames": [
+    "crown-0"
+   ],
+   "holds": [
+    1
+   ]
+  },
+  "crown-big": {
+   "frames": [
+    "crown-big-0"
+   ],
+   "holds": [
+    1
+   ]
+  },
+  "star": {
+   "frames": [
+    "star-0"
+   ],
+   "holds": [
+    1
+   ]
+  },
+  "star-dim": {
+   "frames": [
+    "star-dim-0"
+   ],
+   "holds": [
+    1
+   ]
+  },
+  "tick": {
+   "frames": [
+    "tick-0"
+   ],
+   "holds": [
+    1
+   ]
+  },
+  "box": {
+   "frames": [
+    "box-0"
+   ],
+   "holds": [
+    1
+   ]
+  },
+  "mystery": {
+   "frames": [
+    "mystery-0"
+   ],
+   "holds": [
+    1
+   ]
+  },
+  "peak": {
+   "frames": [
+    "peak-0"
+   ],
+   "holds": [
+    1
+   ]
+  },
+  "bomb": {
+   "frames": [
+    "bomb-0"
+   ],
+   "holds": [
+    1
+   ]
+  },
+  "flame": {
+   "frames": [
+    "flame-0",
+    "flame-1",
+    "flame-2",
+    "flame-3"
+   ],
+   "holds": [
+    7,
+    5,
+    8,
+    5
+   ]
+  },
+  "shard": {
+   "frames": [
+    "shard-0",
+    "shard-1",
+    "shard-2"
+   ],
+   "holds": [
+    1,
+    1,
+    1
+   ]
+  },
+  "conf-red": {
+   "frames": [
+    "conf-red-0",
+    "conf-red-1",
+    "conf-red-2",
+    "conf-red-3"
+   ],
+   "holds": [
+    4,
+    3,
+    3,
+    3
+   ]
+  },
+  "conf-gold": {
+   "frames": [
+    "conf-gold-0",
+    "conf-gold-1",
+    "conf-gold-2",
+    "conf-gold-3"
+   ],
+   "holds": [
+    4,
+    3,
+    3,
+    3
+   ]
+  },
+  "conf-blue": {
+   "frames": [
+    "conf-blue-0",
+    "conf-blue-1",
+    "conf-blue-2",
+    "conf-blue-3"
+   ],
+   "holds": [
+    4,
+    3,
+    3,
+    3
+   ]
+  },
+  "conf-green": {
+   "frames": [
+    "conf-green-0",
+    "conf-green-1",
+    "conf-green-2",
+    "conf-green-3"
+   ],
+   "holds": [
+    4,
+    3,
+    3,
+    3
+   ]
+  },
+  "conf-pink": {
+   "frames": [
+    "conf-pink-0",
+    "conf-pink-1",
+    "conf-pink-2",
+    "conf-pink-3"
+   ],
+   "holds": [
+    4,
+    3,
+    3,
+    3
+   ]
+  },
+  "conf-sky": {
+   "frames": [
+    "conf-sky-0",
+    "conf-sky-1",
+    "conf-sky-2",
+    "conf-sky-3"
+   ],
+   "holds": [
+    4,
+    3,
+    3,
+    3
+   ]
+  },
+  "ribbon-gold": {
+   "frames": [
+    "ribbon-gold-0",
+    "ribbon-gold-1",
+    "ribbon-gold-2"
+   ],
+   "holds": [
+    1,
+    1,
+    1
+   ]
+  },
+  "ribbon-record": {
+   "frames": [
+    "ribbon-record-0",
+    "ribbon-record-1",
+    "ribbon-record-2"
+   ],
+   "holds": [
+    1,
+    1,
+    1
+   ]
+  },
+  "ribbon-fire": {
+   "frames": [
+    "ribbon-fire-0",
+    "ribbon-fire-1",
+    "ribbon-fire-2"
+   ],
+   "holds": [
+    1,
+    1,
+    1
+   ]
+  },
+  "ribbon-blue": {
+   "frames": [
+    "ribbon-blue-0",
+    "ribbon-blue-1",
+    "ribbon-blue-2"
+   ],
+   "holds": [
+    1,
+    1,
+    1
+   ]
+  },
+  "firework-gold": {
+   "frames": [
+    "firework-gold-0",
+    "firework-gold-1",
+    "firework-gold-2",
+    "firework-gold-3",
+    "firework-gold-4",
+    "firework-gold-5",
+    "firework-gold-6",
+    "firework-gold-7",
+    "firework-gold-8",
+    "firework-gold-9"
+   ],
+   "holds": [
+    5,
+    5,
+    3,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10
+   ]
+  },
+  "firework-red": {
+   "frames": [
+    "firework-red-0",
+    "firework-red-1",
+    "firework-red-2",
+    "firework-red-3",
+    "firework-red-4",
+    "firework-red-5",
+    "firework-red-6",
+    "firework-red-7",
+    "firework-red-8",
+    "firework-red-9"
+   ],
+   "holds": [
+    5,
+    5,
+    3,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10
+   ]
+  },
+  "firework-blue": {
+   "frames": [
+    "firework-blue-0",
+    "firework-blue-1",
+    "firework-blue-2",
+    "firework-blue-3",
+    "firework-blue-4",
+    "firework-blue-5",
+    "firework-blue-6",
+    "firework-blue-7",
+    "firework-blue-8",
+    "firework-blue-9"
+   ],
+   "holds": [
+    5,
+    5,
+    3,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10
+   ]
+  },
+  "zone-0": {
+   "frames": [
+    "zone-0-0",
+    "zone-0-1"
+   ],
+   "holds": [
+    1,
+    1
+   ]
+  },
+  "zone-1": {
+   "frames": [
+    "zone-1-0",
+    "zone-1-1"
+   ],
+   "holds": [
+    1,
+    1
+   ]
+  },
+  "zone-2": {
+   "frames": [
+    "zone-2-0",
+    "zone-2-1"
+   ],
+   "holds": [
+    1,
+    1
+   ]
+  },
+  "zone-3": {
+   "frames": [
+    "zone-3-0",
+    "zone-3-1"
+   ],
+   "holds": [
+    1,
+    1
+   ]
+  },
+  "zone-4": {
+   "frames": [
+    "zone-4-0",
+    "zone-4-1"
+   ],
+   "holds": [
+    1,
+    1
+   ]
+  },
+  "zone-5": {
+   "frames": [
+    "zone-5-0",
+    "zone-5-1"
+   ],
+   "holds": [
+    1,
+    1
+   ]
+  },
+  "zone-6": {
+   "frames": [
+    "zone-6-0",
+    "zone-6-1"
+   ],
+   "holds": [
+    1,
+    1
+   ]
+  },
+  "zone-7": {
+   "frames": [
+    "zone-7-0",
+    "zone-7-1"
+   ],
+   "holds": [
+    1,
+    1
+   ]
+  },
+  "zone-8": {
+   "frames": [
+    "zone-8-0",
+    "zone-8-1"
+   ],
+   "holds": [
+    1,
+    1
+   ]
+  },
+  "zone-9": {
+   "frames": [
+    "zone-9-0",
+    "zone-9-1"
+   ],
+   "holds": [
+    1,
+    1
+   ]
+  },
+  "zone-10": {
+   "frames": [
+    "zone-10-0",
+    "zone-10-1"
+   ],
+   "holds": [
+    1,
+    1
+   ]
+  },
+  "zone-11": {
+   "frames": [
+    "zone-11-0",
+    "zone-11-1"
+   ],
+   "holds": [
+    1,
+    1
+   ]
+  },
+  "zone-12": {
+   "frames": [
+    "zone-12-0",
+    "zone-12-1"
+   ],
+   "holds": [
+    1,
+    1
+   ]
+  },
+  "zone-13": {
+   "frames": [
+    "zone-13-0",
+    "zone-13-1"
+   ],
+   "holds": [
+    1,
+    1
+   ]
+  },
+  "zone-14": {
+   "frames": [
+    "zone-14-0",
+    "zone-14-1"
+   ],
+   "holds": [
+    1,
+    1
+   ]
+  },
+  "zone-15": {
+   "frames": [
+    "zone-15-0",
+    "zone-15-1"
+   ],
+   "holds": [
+    1,
+    1
+   ]
+  },
+  "zone-16": {
+   "frames": [
+    "zone-16-0",
+    "zone-16-1"
+   ],
+   "holds": [
+    1,
+    1
+   ]
+  },
+  "zone-17": {
+   "frames": [
+    "zone-17-0",
+    "zone-17-1"
+   ],
+   "holds": [
+    1,
+    1
+   ]
+  }
+ },
+ "points": {
+  "zoneRamps": [
+   "red",
+   "gold",
+   "purple",
+   "leaf",
+   "sky",
+   "purple",
+   "blue",
+   "blue",
+   "purple",
+   "earth",
+   "skin",
+   "sky",
+   "fire",
+   "teal",
+   "coral",
+   "brass",
+   "red",
+   "lime"
+  ],
+  "zoneColours": [
+   [
+    "#731d48",
+    "#b2243c",
+    "#eb493b",
+    "#ffa273"
+   ],
+   [
+    "#943b1e",
+    "#d97d21",
+    "#fac832",
+    "#fff58c"
+   ],
+   [
+    "#411f59",
+    "#804394",
+    "#cc76cc",
+    "#f5b0e4"
+   ],
+   [
+    "#1b484c",
+    "#2e735c",
+    "#479e5d",
+    "#74c763"
+   ],
+   [
+    "#4662b8",
+    "#77aee6",
+    "#afe3fa",
+    "#e0faff"
+   ],
+   [
+    "#411f59",
+    "#804394",
+    "#cc76cc",
+    "#f5b0e4"
+   ],
+   [
+    "#261a66",
+    "#323ba6",
+    "#5584e0",
+    "#99d4ff"
+   ],
+   [
+    "#261a66",
+    "#323ba6",
+    "#5584e0",
+    "#99d4ff"
+   ],
+   [
+    "#411f59",
+    "#804394",
+    "#cc76cc",
+    "#f5b0e4"
+   ],
+   [
+    "#662e3c",
+    "#9e5942",
+    "#d1945e",
+    "#f2d08d"
+   ],
+   [
+    "#9e474e",
+    "#d98271",
+    "#fac3a2",
+    "#ffecd1"
+   ],
+   [
+    "#4662b8",
+    "#77aee6",
+    "#afe3fa",
+    "#e0faff"
+   ],
+   [
+    "#cc1f3c",
+    "#fa5119",
+    "#ffb726",
+    "#fff9b2"
+   ],
+   [
+    "#0c4f5c",
+    "#17928f",
+    "#36d1bd",
+    "#a6fbe8"
+   ],
+   [
+    "#741638",
+    "#c8304c",
+    "#ff624e",
+    "#ffa07a"
+   ],
+   [
+    "#5e320e",
+    "#b0701c",
+    "#eaae30",
+    "#ffe070"
+   ],
+   [
+    "#731d48",
+    "#b2243c",
+    "#eb493b",
+    "#ffa273"
+   ],
+   [
+    "#3c7e3a",
+    "#78b850",
+    "#a6d25a",
+    "#e2f27a"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,128 @@
+/* FRENZY (frenzy.ts): the BOOST button turns gold, with an infinity badge whose ring drains with the time left. */
+/* `body` in front lifts these over the plain and empty button rules in game.css. */
+body #hud button.push-meter.frenzy {
+  background: linear-gradient(#ffd75a, #f5a623);
+  border-color: #7a3d00;
+  box-shadow: 0 5px 0 #7a3d00, 0 0 0 3px rgba(255, 246, 176, 0.7);
+}
+body #hud button.push-meter.frenzy.pressed,
+body #hud button.push-meter.frenzy:active {
+  background: linear-gradient(#ffe88a, #ffc23d);
+  box-shadow: 0 1px 0 #7a3d00, 0 0 0 3px rgba(255, 246, 176, 0.7);
+}
+body #hud button.push-meter.frenzy .push-label {
+  color: #5a2a00;
+}
+body #hud button.push-meter.frenzy .boost-arrow {
+  opacity: 1;
+}
+/* The charges show as full while every boost is free. */
+body #hud button.push-meter.frenzy .socket {
+  background: #c97a10;
+  box-shadow: inset 0 2px 0 #7a3d00;
+}
+body #hud button.push-meter.frenzy .socket .gem-art {
+  opacity: 1;
+  filter: none;
+}
+#hud .frenzy-badge {
+  display: none;
+}
+/* Review 6: in FRENZY every boost is free, so the first-throws hint and the nudge say nothing new; they stacked on the word. */
+body #hud button.push-meter.frenzy .boost-label,
+body #hud button.push-meter.frenzy .boost-nudge {
+  display: none;
+}
+/* Centred on the button's top-left corner, clear of the BOOST arrow (review 6: it sat half under the button's left edge). */
+body #hud button.push-meter.frenzy .frenzy-badge {
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 3px solid #2a2a7a;
+  /* The ring: light gold for the time left, dark for the time spent, drained clockwise from the top. */
+  background: conic-gradient(#fff6b0 0deg calc(var(--frenzy-left, 1) * 360deg), #7a3d00 0deg);
+  box-shadow: 0 3px 0 #2a2a7a;
+  pointer-events: none;
+}
+#hud .frenzy-disc {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #ffd75a;
+  box-shadow: inset 0 -3px 0 #e79a1c;
+}
+#hud .frenzy-disc .icon-art {
+  display: block;
+  image-rendering: pixelated;
+}
+/* The last second: a soft pulse of the whole button. */
+body #hud button.push-meter.frenzy.frenzy-last {
+  animation: frenzy-pulse 260ms ease-in-out infinite alternate;
+}
+@keyframes frenzy-pulse {
+  from { scale: 1; }
+  to { scale: 1.06; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body #hud button.push-meter.frenzy.frenzy-last { animation: none; }
+}
+body.reduced-motion #hud button.push-meter.frenzy.frenzy-last { animation: none; }
+
+/* On the dragon: BOOST is its one free fire dash (hud.ts dragonMode), then greys until the ride ends. */
+body #hud button.push-meter.dragon {
+  background: linear-gradient(#ffa273, #eb493b);
+  border-color: #731d48;
+  box-shadow: 0 5px 0 #731d48;
+}
+body #hud button.push-meter.dragon .push-label {
+  color: #fffae6;
+}
+body #hud button.push-meter.dragon-used {
+  background: rgba(175, 183, 199, 0.92);
+}
+body #hud button.push-meter.dragon-used .push-label {
+  color: #6f7894;
+}
+body #hud button.push-meter.dragon-used .boost-arrow {
+  opacity: 0.35;
+}
+body #hud button.push-meter.dragon-used .socket {
+  background: #6f7894;
+}
+body #hud button.push-meter.dragon-used .socket .gem-art {
+  opacity: 0.35;
+  filter: grayscale(0.7);
+}
+
+/* A ride's action word (hud.ts dragonMode): a small tag on the button's top edge; the button itself always reads BOOST. */
+#hud button.push-meter .ride-tag {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 8px 2px;
+  border: 2px solid #731d48;
+  border-radius: 7px;
+  background: #fff58c;
+  color: #b2243c;
+  font: 700 12px 'Pixelify Sans', monospace;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#hud button.push-meter .ride-tag[hidden] {
+  display: none;
+}
+body #hud button.push-meter.dragon-used .ride-tag {
+  border-color: #6f7894;
+  background: #dfe3ec;
+  color: #6f7894;
+}

@@ -1,0 +1,465 @@
+/* Inline splash. Taps only: nothing here may block the feed scroll. */
+@font-face {
+  font-family: 'Pixelify Splash';
+  src: url('./splash/pixelify.woff') format('woff');
+  font-weight: 600;
+  font-display: block;
+  unicode-range: U+0000-002F, U+003A-0041, U+0044-0046, U+0048-0059, U+005B-0062, U+0064-10FFFF;
+}
+/* The digits: the game's own pixel numerals (scripts/digit-font.py), because Pixelify's 2 and 5 read as 8 and S; also B, Z, C and G, which read as G, 2, O and B. */
+@font-face {
+  font-family: 'Pixelify Splash';
+  src: url('../../assets/fonts/MoeDigits-600.ttf') format('truetype');
+  font-weight: 600;
+  font-display: block;
+  unicode-range: U+0030-0039, U+0042-0043, U+0047, U+005A, U+0063;
+}
+
+:root {
+  /* One art pixel in CSS px; set by splash.ts. */
+  --u: 2px;
+  --ink: #1b192e;
+  --ink-2: #363247;
+  --cream: #fffae6;
+  --red: #eb493b;
+  --red-shade: #b2243c;
+  --red-deep: #731d48;
+  --red-light: #ffa273;
+  --gold: #fac832;
+  --sky: #afe3fa;
+  --grass: #75c74c;
+  color-scheme: light;
+}
+
+/* Pixelify Sans draws "fl" (and similar pairs) as one odd glyph: "Set my flair" read "Set my Alair".
+   Every element, form controls included: a button's UA font shorthand resets the inherited setting. */
+*,
+*::before,
+*::after {
+  font-variant-ligatures: none;
+  font-feature-settings:
+    'liga' 0,
+    'clig' 0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  /* The bright scene in both Reddit themes: no white or black around it. */
+  background: linear-gradient(var(--sky) 0 70%, var(--grass) 70%);
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Pixelify Splash', monospace;
+  font-weight: 600;
+  color: var(--ink);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.card {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+/* Review mode (?w=&h=): a card of a fixed size on a neutral page. */
+.review body,
+html.review {
+  background: #6f7894;
+}
+.review .card {
+  inset: auto;
+  left: 0;
+  top: 0;
+}
+/* A big viewport: the feed-card layout enlarged by a whole factor (splash.ts sets the size and scale). */
+.card.zoomed {
+  inset: auto;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+
+.scene {
+  position: absolute;
+  left: 0;
+  top: 0;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+/* Sprites cut from the atlas; splash.ts sets size and position. */
+.spr,
+.logo,
+.spark,
+.digit {
+  display: inline-block;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  flex: none;
+}
+
+/* Text straight on the picture: cream with a dark pixel outline, no boxes. */
+.tagline,
+.day,
+.by {
+  position: absolute;
+  color: var(--cream);
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow:
+    1px 0 0 var(--ink),
+    -1px 0 0 var(--ink),
+    0 1px 0 var(--ink),
+    0 -1px 0 var(--ink),
+    1px 1px 0 var(--ink),
+    -1px 1px 0 var(--ink),
+    1px -1px 0 var(--ink),
+    -1px -1px 0 var(--ink),
+    0 2px 0 var(--ink),
+    1px 2px 0 var(--ink),
+    -1px 2px 0 var(--ink);
+}
+
+.logo {
+  position: absolute;
+  /* A soft ground shadow so the title sits on the sky, not pasted over it. */
+  filter: drop-shadow(0 3px 0 rgb(27 25 46 / 28%));
+}
+
+.spark {
+  position: absolute;
+}
+
+.tagline {
+  font-size: 13px;
+  line-height: 13px;
+  letter-spacing: 0.3px;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+  line-height: 12px;
+  letter-spacing: 0.5px;
+}
+.day-num {
+  font-size: 15px;
+  line-height: 15px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+.right {
+  align-items: flex-end;
+  text-align: right;
+}
+
+/* Today's one thing: the twist or the featured land, as a small cream tag. */
+.tag {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 2px 7px 2px 3px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--cream);
+  box-shadow: 0 2px 0 var(--ink);
+  color: var(--ink);
+  font-size: 11px;
+  line-height: 11px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.tag canvas {
+  display: block;
+  image-rendering: pixelated;
+}
+.tag:empty {
+  display: none;
+}
+.twist-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.twist-chip .twist-icon {
+  display: block;
+  image-rendering: pixelated;
+}
+.twist-chip .twist-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 1px 0;
+}
+/* The twist's rule under its name, in smaller type (review 6, R6-9; as the aim chip). */
+.twist-chip .twist-chip-rule {
+  font-size: 10px;
+  line-height: 10px;
+  color: #6a3a8a;
+}
+
+.dock {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px 6px;
+}
+.compact .dock {
+  gap: 6px;
+  padding-bottom: 4px;
+}
+
+/* The one challenge line: a cream panel with a pixel outline, the leader's face at the left. */
+.challenge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  height: 26px;
+  padding: 0 9px 0 4px;
+  font-size: 13px;
+  line-height: 13px;
+  white-space: nowrap;
+  background: var(--cream);
+  box-shadow:
+    inset 0 -2px 0 #f2d08d,
+    0 -2px 0 var(--ink),
+    0 2px 0 var(--ink),
+    -2px 0 0 var(--ink),
+    2px 0 0 var(--ink),
+    0 4px 0 rgb(27 25 46 / 35%);
+}
+.challenge:empty {
+  visibility: hidden;
+}
+.challenge.no-face {
+  padding-left: 9px;
+}
+.challenge b {
+  font-weight: 600;
+  color: var(--red-shade);
+}
+.challenge .txt {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.compact .challenge {
+  height: 22px;
+  font-size: 12px;
+  line-height: 12px;
+}
+
+/* The play control: a big pixel button with a gentle hop and a shine across its face. */
+.play {
+  --b: 3px;
+  position: relative;
+  appearance: none;
+  border: 0;
+  font: inherit;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--cream);
+  text-shadow: 0 var(--b) 0 var(--red-deep);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: min(250px, calc(100vw - 56px));
+  height: 58px;
+  padding: 0 30px 3px;
+  margin-bottom: calc(var(--b) * 3);
+  cursor: pointer;
+  touch-action: manipulation;
+  background: var(--red);
+  box-shadow:
+    inset 0 calc(var(--b) * -2) 0 var(--red-shade),
+    inset 0 var(--b) 0 var(--red-light),
+    0 calc(var(--b) * -1) 0 var(--ink),
+    calc(var(--b) * -1) 0 0 var(--ink),
+    var(--b) 0 0 var(--ink),
+    0 calc(var(--b) * 2) 0 var(--red-deep),
+    calc(var(--b) * -1) calc(var(--b) * 2) 0 var(--ink),
+    var(--b) calc(var(--b) * 2) 0 var(--ink),
+    0 calc(var(--b) * 3) 0 var(--ink);
+  animation: hop 2.4s steps(1, end) infinite;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+.compact .play {
+  --b: 2px;
+  font-size: 24px;
+  height: 46px;
+}
+/* The shine: a pale band sweeps across the face of the button with the hop. It stays inside the
+   button (overflow: hidden clips it), so no ring shows around the button, the beat line, or the footer. */
+.play::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -40%;
+  width: 18%;
+  transform: skewX(-20deg);
+  background: rgb(255 250 230 / 32%);
+  pointer-events: none;
+  opacity: 0;
+  animation: shine 2.4s steps(1, end) infinite;
+}
+.play-txt {
+  display: block;
+}
+.play:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 8px;
+}
+.play:active,
+.play.pressed {
+  animation: none;
+  transform: translateY(calc(var(--b) * 2));
+  box-shadow:
+    inset 0 calc(var(--b) * -1) 0 var(--red-shade),
+    inset 0 var(--b) 0 var(--red-light),
+    0 calc(var(--b) * -1) 0 var(--ink),
+    calc(var(--b) * -1) 0 0 var(--ink),
+    var(--b) 0 0 var(--ink),
+    0 var(--b) 0 var(--ink);
+}
+.play:active::before,
+.play.pressed::before {
+  animation: none;
+  opacity: 0;
+}
+
+@keyframes hop {
+  0%,
+  62% {
+    transform: translateY(0);
+  }
+  66% {
+    transform: translateY(calc(var(--b) * -1));
+  }
+  70% {
+    transform: translateY(calc(var(--b) * -2));
+  }
+  76% {
+    transform: translateY(calc(var(--b) * -1));
+  }
+  80% {
+    transform: translateY(0);
+  }
+}
+@keyframes shine {
+  0%,
+  62% {
+    opacity: 0;
+    left: -40%;
+  }
+  64% {
+    opacity: 1;
+    left: -10%;
+  }
+  67% {
+    left: 15%;
+  }
+  70% {
+    left: 40%;
+  }
+  73% {
+    left: 65%;
+  }
+  76% {
+    left: 90%;
+  }
+  79%,
+  100% {
+    opacity: 0;
+    left: 120%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .play,
+  .play::before {
+    animation: none;
+  }
+}
+
+.by {
+  position: static;
+  font-size: 10px;
+  line-height: 10px;
+  letter-spacing: 0.4px;
+}
+
+/* A round face in the HUD's dark outline: the snoovatar, or the knight's helmet. */
+.face {
+  position: relative;
+  flex: 0 0 auto;
+  display: block;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--sky);
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.face img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Not verified on Reddit: a full-body snoovatar has its head in the upper middle. */
+.face img.face-body {
+  left: -30%;
+  width: 160%;
+  height: auto;
+  top: 2%;
+}
+.face.face-none {
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+.face-helmet {
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+

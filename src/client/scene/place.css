@@ -1,0 +1,379 @@
+/* Players shape tomorrow: the placement screen (place.ts) and the result card's entry button. */
+
+.pl-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: auto;
+  font-family: 'Pixelify Sans', monospace;
+  font-variant-ligatures: none;
+  touch-action: none;
+}
+.pl-shade {
+  position: absolute;
+  inset: 0;
+  background: rgba(27, 25, 46, 0.62);
+  animation: pl-fade 220ms ease-out both;
+}
+.pl {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(520px, calc(100% - 12px));
+  max-height: calc(100% - 12px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 16px solid transparent;
+  border-image-slice: 8 fill;
+  border-image-width: 16px;
+  border-image-repeat: stretch;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 5px 0 #1b192e);
+  padding: 0 0 2px;
+  color: #2a2a7a;
+  text-align: center;
+  animation: pl-in 360ms cubic-bezier(0.25, 0.9, 0.35, 1) both;
+}
+.pl-head {
+  margin: -9px -10px 0;
+  padding: 5px 10px 6px;
+  background: var(--z2);
+  border-bottom: 3px solid var(--z0);
+  border-radius: 5px 5px 0 0;
+  box-shadow: inset 0 2px 0 var(--z3);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-weight: 700;
+  font-size: 17px;
+  color: #fffae6;
+  text-shadow:
+    2px 0 0 #1b192e,
+    -2px 0 0 #1b192e,
+    0 2px 0 #1b192e,
+    0 -2px 0 #1b192e;
+}
+.pl-date {
+  font-size: 14px;
+}
+/* The one line: what to do now, large and dark; red when the spot under the finger is blocked. */
+.pl-line {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 22px;
+  min-height: 22px;
+  color: #2a2a7a;
+  max-width: 100%;
+  text-wrap: balance;
+}
+.pl-line.pl-warn {
+  color: #b2243c;
+}
+/* The one strip: tomorrow's whole field. */
+.pl-strip {
+  position: relative;
+  flex: 0 1 auto;
+  height: clamp(118px, 21vh, 170px);
+  min-height: 112px;
+  border: 3px solid #1b192e;
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+}
+.pl-strip:active {
+  cursor: grabbing;
+}
+.pl-cv {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+/* The live preview: the bomb in tomorrow's real land at the chosen spot, with the player's tag. */
+.pl-view {
+  position: relative;
+  flex: 0 0 auto;
+  height: clamp(132px, 25vh, 190px);
+  border: 3px solid #1b192e;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.pl-done .pl-view {
+  height: clamp(170px, 34vh, 250px);
+}
+.pl-view[hidden],
+.pl-strip[hidden],
+.pl-explain[hidden] {
+  display: none;
+}
+.pl-pv {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+.pl-view-note {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  padding: 1px 6px 2px;
+  border-radius: 4px;
+  background: rgba(27, 25, 46, 0.7);
+  color: #fffae6;
+  font-size: 12px;
+  font-weight: 700;
+  pointer-events: none;
+}
+/* The first-time explainer: three pictures side by side, each with a numbered line. */
+.pl-explain {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  flex: 0 0 auto;
+}
+.pl-step {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  animation: pl-step-in 380ms cubic-bezier(0.25, 0.9, 0.35, 1) both;
+}
+.pl-step:nth-child(2) {
+  animation-delay: 450ms;
+}
+.pl-step:nth-child(3) {
+  animation-delay: 900ms;
+}
+.pl-still .pl-step {
+  animation: none;
+}
+.pl-step-cv {
+  width: 100%;
+  aspect-ratio: 1 / 1.05;
+  border: 3px solid #1b192e;
+  border-radius: 4px;
+  box-sizing: border-box;
+  image-rendering: pixelated;
+}
+.pl-step-words {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 15px;
+  color: #2a2a7a;
+}
+.pl-step-n {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin-right: 3px;
+  border-radius: 8px;
+  background: #fac832;
+  border: 2px solid #1b192e;
+  font-size: 11px;
+  line-height: 1;
+  vertical-align: 1px;
+}
+@keyframes pl-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+/* The owner's tag over the dropped bomb: the in-game tag look (tags.ts), bigger, with a pop. */
+.pl-tag {
+  position: absolute;
+  transform: translate(-50%, -100%) scale(0.4);
+  padding: 2px 7px 3px;
+  border-radius: 6px;
+  background: #fffae6;
+  border: 2px solid #1b192e;
+  box-shadow: 0 2px 0 #1b192e;
+  color: #2a2a7a;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+.pl-tag.pl-tag-in {
+  opacity: 1;
+  transform: translate(-50%, -100%) scale(1);
+  transition:
+    transform 260ms cubic-bezier(0.3, 1.6, 0.5, 1),
+    opacity 120ms ease-out;
+}
+.pl-kinds {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+#hud .pl-kind:disabled {
+  cursor: default;
+}
+#hud .pl-kind:disabled:not(.pl-on) {
+  opacity: 0.3;
+}
+#hud .pl-kind {
+  width: 56px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 10px solid transparent;
+  border-image: url('../../../assets/sprites/gba/ui/button-alt.png') 5 5 7 5 fill / 10px 10px 14px 10px stretch;
+  image-rendering: pixelated;
+  background: none;
+  padding: 0;
+  opacity: 0.6;
+}
+#hud .pl-kind.pl-on {
+  opacity: 1;
+  border-image-source: url('../../../assets/sprites/gba/ui/button-main.png');
+}
+.pl-kind-art {
+  image-rendering: pixelated;
+  margin-top: -4px;
+}
+.pl-kinds[hidden] {
+  display: none;
+}
+/* One main button, full width, and a small text button under it. */
+.pl-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex: 0 0 auto;
+}
+#hud .pl-actions .uc-main {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  font-size: 20px;
+}
+.pl-main-icon {
+  flex: 0 0 auto;
+}
+#hud .pl-actions .uc-btn.pl-small {
+  min-height: 44px;
+  min-width: 132px;
+  padding: 0 16px;
+  border: none;
+  border-image: none;
+  background: none;
+  box-shadow: none;
+  font-size: 15px;
+  color: #6f7894;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#hud .pl-actions .uc-btn.pl-small:active {
+  transform: none;
+  color: #2a2a7a;
+}
+.pl-out .pl {
+  animation: pl-out 200ms ease-in both;
+}
+.pl-out .pl-shade {
+  animation: pl-fade 200ms ease-in reverse both;
+}
+.pl-still .pl,
+.pl-still .pl-shade {
+  animation: none;
+}
+@keyframes pl-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pl-in {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 40px));
+  }
+  60% {
+    opacity: 1;
+    transform: translate(-50%, calc(-50% - 4px));
+  }
+  100% {
+    transform: translate(-50%, -50%);
+  }
+}
+@keyframes pl-out {
+  to {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 30px));
+  }
+}
+
+/* The result card's invitation: the player's bomb with their tag, one line, and one button. */
+.pl-invite {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px 4px 2px;
+  border: 2px solid #d97d21;
+  border-radius: 6px;
+  background: #fff3c4;
+  box-shadow: inset 0 -3px 0 #fac832;
+  text-align: left;
+}
+.pl-invite[hidden] {
+  display: none;
+}
+.pl-invite-art {
+  flex: 0 0 auto;
+  width: 58px;
+  height: 50px;
+  image-rendering: pixelated;
+}
+.pl-invite-words {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 15px;
+  color: #2a2a7a;
+}
+.pl-invite-col {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+#hud .pl-invite .uc-btn.pl-entry {
+  min-height: 44px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.pl-invite-set {
+  border-color: #389447;
+  background: #eaf7d5;
+  box-shadow: inset 0 -3px 0 #75c74c;
+}
+
+/* The start screen's counter line. */
+.st-builder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fffae6;
+  text-shadow:
+    1px 0 0 #1b192e,
+    -1px 0 0 #1b192e,
+    0 1px 0 #1b192e,
+    0 -1px 0 #1b192e;
+}

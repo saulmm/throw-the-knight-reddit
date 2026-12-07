@@ -1,0 +1,77 @@
+{
+  "image": "background.png",
+  "frames": {
+    "sky-0": {
+      "x": 2,
+      "y": 2,
+      "w": 195,
+      "h": 350
+    },
+    "clouds-0": {
+      "x": 2,
+      "y": 354,
+      "w": 384,
+      "h": 70
+    },
+    "far-0": {
+      "x": 2,
+      "y": 426,
+      "w": 384,
+      "h": 190
+    },
+    "mid-0": {
+      "x": 2,
+      "y": 618,
+      "w": 448,
+      "h": 80
+    },
+    "near-0": {
+      "x": 2,
+      "y": 700,
+      "w": 544,
+      "h": 60
+    }
+  },
+  "animations": {
+    "sky": {
+      "frames": [
+        "sky-0"
+      ],
+      "holds": [
+        5
+      ]
+    },
+    "clouds": {
+      "frames": [
+        "clouds-0"
+      ],
+      "holds": [
+        5
+      ]
+    },
+    "far": {
+      "frames": [
+        "far-0"
+      ],
+      "holds": [
+        5
+      ]
+    },
+    "mid": {
+      "frames": [
+        "mid-0"
+      ],
+      "holds": [
+        5
+      ]
+    },
+    "near": {
+      "frames": [
+        "near-0"
+      ],
+      "holds": [
+        5
+      ]
+    }
+  }
+}

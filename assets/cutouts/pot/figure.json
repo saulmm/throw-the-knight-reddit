@@ -1,0 +1,39 @@
+{
+  "name": "pot",
+  "source": [
+    "getty_ludwig-ix-3_fol-3v_february-cauldron-fire.jpg"
+  ],
+  "widthPx": 149,
+  "heightPx": 190,
+  "parts": [
+    {
+      "id": "flame",
+      "file": "flame.png",
+      "x": 0,
+      "y": 131,
+      "w": 149,
+      "h": 59,
+      "pivotX": 74.0,
+      "pivotY": 185.0,
+      "parent": "pot",
+      "z": 0,
+      "variant": "lit"
+    },
+    {
+      "id": "pot",
+      "file": "pot.png",
+      "x": 1,
+      "y": 0,
+      "w": 148,
+      "h": 154,
+      "pivotX": 74.0,
+      "pivotY": 155.0,
+      "parent": null,
+      "z": 1
+    }
+  ],
+  "note": "A cauldron, not an ink pot: no ink pot exists in the sources. Polygon mask on a gold-leaf ground. flame is the lit variant (drawn in previews-lit only).",
+  "variants": {
+    "lit": "add flame under pot"
+  }
+}
